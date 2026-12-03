@@ -1,0 +1,6 @@
+﻿exp_id,test_weather,auprc_mean,auprc_sd,recall10_mean,recall10_sd,acc_gain_10pct,n_seeds
+O1,dense_fog,0.5837,0.0147,0.2615,0.003,0.029,3
+O1,snow,0.6967,0.0289,0.273,0.0162,0.0286,3
+O1,rain,0.706,0.0077,0.29,0.0128,0.0287,3
+O1,light_fog,0.6222,0.0137,0.2411,0.0079,0.0266,3
+A8,dense_fog,0.5304,0.0103,0.2922,0.0068,0.0319,3
