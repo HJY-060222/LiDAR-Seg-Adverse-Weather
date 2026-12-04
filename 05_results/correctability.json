@@ -1,0 +1,16 @@
+{
+ "n_boot": 10000,
+ "unit": "frame",
+ "branches": [
+  "B1",
+  "B2c",
+  "B5"
+ ],
+ "ref_unc": "O1",
+ "detail": {
+  "dense_fog/oracle_B1_miou": 0.21326,
+  "snow/oracle_B1_miou": 0.14617,
+  "rain/oracle_B1_miou": 0.14455,
+  "light_fog/oracle_B1_miou": 0.17339
+ }
+}

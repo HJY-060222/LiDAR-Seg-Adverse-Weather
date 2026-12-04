@@ -1,0 +1,7 @@
+数据集,子集,bin帧数,label帧数,点云维度,标签类别数,状态
+SemanticSTF,dense_fog,637,637,4,15,可读取
+SemanticSTF,light_fog,631,631,4,12,可读取
+SemanticSTF,rain,114,114,4,15,可读取
+SemanticSTF,snow,694,694,4,15,可读取
+SemanticKITTI,全部(00-10),23201,23201,4,15,可读取
+WADS,20序列,1829,1936,-,-,已解压

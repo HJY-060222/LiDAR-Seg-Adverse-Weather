@@ -1,0 +1,4 @@
+﻿train_weather,test_weather,auroc,auroc_ci_lo,auroc_ci_hi,n_frames,note
+dense_fog,snow,0.6733,0.6594,0.6868,156,
+dense_fog,rain,0.6978,0.6756,0.7191,32,
+dense_fog,light_fog,0.6963,0.6837,0.7083,156,
