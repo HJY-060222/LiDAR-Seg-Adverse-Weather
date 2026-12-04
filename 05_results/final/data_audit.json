@@ -1,0 +1,1297 @@
+{
+ "generated": "2026-12-04 12:07:05",
+ "checks": {
+  "projection": {
+   "generated": "2026-12-03 11:20:30",
+   "check_only": false,
+   "configs_sha256": {
+    "datasets": "902b0040238e3ad528b4701afc30c9edfceafce1da8d46e8a61b2119e7a0504e",
+    "evaluation": "be05860902f702f76b91ae1f9f7d58bdb67e0a7852b6a33c29160b3f2812c392"
+   },
+   "code_sha256": "d3cd9d34529866508603972226672c87f39d2537d59aa84b959c5f1679aba924",
+   "diagnostics": [
+    {
+     "group": "dense_fog",
+     "dataset": "SemanticSTF",
+     "frames": 637,
+     "pitch_quantiles": {
+      "0": -24.74,
+      "1": -22.33,
+      "50": -7.47,
+      "99": 3.61,
+      "100": 10.65
+     },
+     "intensity_quantiles": {
+      "0": 0.004,
+      "1": 0.032,
+      "50": 0.413,
+      "99": 1.0,
+      "100": 1.0
+     },
+     "row_count_min": 239047,
+     "row_count_max": 497417,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 310615,
+      "row_last": 240375
+     }
+    },
+    {
+     "group": "light_fog",
+     "dataset": "SemanticSTF",
+     "frames": 631,
+     "pitch_quantiles": {
+      "0": -24.75,
+      "1": -22.23,
+      "50": -7.17,
+      "99": 8.89,
+      "100": 11.44
+     },
+     "intensity_quantiles": {
+      "0": 0.004,
+      "1": 0.083,
+      "50": 0.557,
+      "99": 1.0,
+      "100": 1.0
+     },
+     "row_count_min": 426730,
+     "row_count_max": 549494,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 458723,
+      "row_last": 426730
+     }
+    },
+    {
+     "group": "rain",
+     "dataset": "SemanticSTF",
+     "frames": 114,
+     "pitch_quantiles": {
+      "0": -24.73,
+      "1": -22.24,
+      "50": -6.69,
+      "99": 8.47,
+      "100": 10.73
+     },
+     "intensity_quantiles": {
+      "0": 0.004,
+      "1": 0.057,
+      "50": 0.49,
+      "99": 1.0,
+      "100": 1.0
+     },
+     "row_count_min": 67624,
+     "row_count_max": 95423,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 91519,
+      "row_last": 67624
+     }
+    },
+    {
+     "group": "snow",
+     "dataset": "SemanticSTF",
+     "frames": 694,
+     "pitch_quantiles": {
+      "0": -24.76,
+      "1": -22.15,
+      "50": -6.98,
+      "99": 8.5,
+      "100": 10.74
+     },
+     "intensity_quantiles": {
+      "0": 0.004,
+      "1": 0.094,
+      "50": 0.845,
+      "99": 1.0,
+      "100": 1.0
+     },
+     "row_count_min": 538623,
+     "row_count_max": 606659,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 580517,
+      "row_last": 538623
+     }
+    },
+    {
+     "group": "wads_11",
+     "dataset": "WADS",
+     "frames": 102,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.58,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.255,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1417945,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 139350,
+      "row_last": 132120
+     }
+    },
+    {
+     "group": "wads_12",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.58,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.165,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1408542,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 120924,
+      "row_last": 130031
+     }
+    },
+    {
+     "group": "wads_13",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.58,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.18,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1407299,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 157620,
+      "row_last": 128710
+     }
+    },
+    {
+     "group": "wads_14",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.176,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1416204,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 213028,
+      "row_last": 129614
+     }
+    },
+    {
+     "group": "wads_15",
+     "dataset": "WADS",
+     "frames": 102,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.173,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1432262,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 227172,
+      "row_last": 131000
+     }
+    },
+    {
+     "group": "wads_16",
+     "dataset": "WADS",
+     "frames": 102,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.169,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1425233,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 190024,
+      "row_last": 130330
+     }
+    },
+    {
+     "group": "wads_17",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.173,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1426545,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 213492,
+      "row_last": 129779
+     }
+    },
+    {
+     "group": "wads_18",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.196,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1418891,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 163434,
+      "row_last": 129396
+     }
+    },
+    {
+     "group": "wads_20",
+     "dataset": "WADS",
+     "frames": 1,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.74,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.016,
+      "99": 0.129,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 9412,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 1000,
+      "row_last": 996
+     }
+    },
+    {
+     "group": "wads_22",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -3.08,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.016,
+      "99": 0.192,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1199174,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 121604,
+      "row_last": 127037
+     }
+    },
+    {
+     "group": "wads_23",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -3.25,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.012,
+      "99": 0.173,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1140773,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 128028,
+      "row_last": 126143
+     }
+    },
+    {
+     "group": "wads_24",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.74,
+      "99": 8.02,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.027,
+      "99": 0.149,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1320392,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 85316,
+      "row_last": 125894
+     }
+    },
+    {
+     "group": "wads_26",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.58,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.02,
+      "99": 0.153,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1367820,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 145448,
+      "row_last": 126568
+     }
+    },
+    {
+     "group": "wads_28",
+     "dataset": "WADS",
+     "frames": 102,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.173,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1436994,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 178690,
+      "row_last": 129618
+     }
+    },
+    {
+     "group": "wads_30",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.027,
+      "99": 0.224,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1437072,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 259172,
+      "row_last": 129854
+     }
+    },
+    {
+     "group": "wads_34",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.204,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1407193,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 256448,
+      "row_last": 129572
+     }
+    },
+    {
+     "group": "wads_35",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.173,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1405842,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 250608,
+      "row_last": 129309
+     }
+    },
+    {
+     "group": "wads_36",
+     "dataset": "WADS",
+     "frames": 102,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.18,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1422391,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 231586,
+      "row_last": 131149
+     }
+    },
+    {
+     "group": "wads_37",
+     "dataset": "WADS",
+     "frames": 101,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 10.99,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.031,
+      "99": 0.161,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 1414533,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 200522,
+      "row_last": 129739
+     }
+    },
+    {
+     "group": "wads_76",
+     "dataset": "WADS",
+     "frames": 5,
+     "pitch_quantiles": {
+      "0": -24.94,
+      "1": -18.93,
+      "50": -2.4,
+      "99": 14.84,
+      "100": 14.84
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.035,
+      "99": 0.141,
+      "100": 1.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 70388,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 13176,
+      "row_last": 6421
+     }
+    },
+    {
+     "group": "kitti_00",
+     "dataset": "SemanticKITTI",
+     "frames": 4541,
+     "pitch_quantiles": {
+      "0": -26.52,
+      "1": -23.35,
+      "50": -7.0,
+      "99": 3.28,
+      "100": 9.23
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.66,
+      "100": 0.99
+     },
+     "row_count_min": 193233,
+     "row_count_max": 12449218,
+     "dropped_out_of_fov": 8697844,
+     "dropped_ratio": 0.01577,
+     "edge_row_hits": {
+      "row0": 7330142,
+      "row_last": 193233
+     }
+    },
+    {
+     "group": "kitti_01",
+     "dataset": "SemanticKITTI",
+     "frames": 1101,
+     "pitch_quantiles": {
+      "0": -29.63,
+      "1": -24.18,
+      "50": -9.69,
+      "99": 1.84,
+      "100": 5.53
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.25,
+      "99": 0.56,
+      "100": 0.99
+     },
+     "row_count_min": 129200,
+     "row_count_max": 3171753,
+     "dropped_out_of_fov": 482280,
+     "dropped_ratio": 0.00414,
+     "edge_row_hits": {
+      "row0": 129200,
+      "row_last": 299790
+     }
+    },
+    {
+     "group": "kitti_02",
+     "dataset": "SemanticKITTI",
+     "frames": 4661,
+     "pitch_quantiles": {
+      "0": -26.87,
+      "1": -23.45,
+      "50": -7.14,
+      "99": 3.41,
+      "100": 7.83
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.62,
+      "100": 0.99
+     },
+     "row_count_min": 367286,
+     "row_count_max": 13069013,
+     "dropped_out_of_fov": 10340082,
+     "dropped_ratio": 0.01766,
+     "edge_row_hits": {
+      "row0": 7656553,
+      "row_last": 367286
+     }
+    },
+    {
+     "group": "kitti_03",
+     "dataset": "SemanticKITTI",
+     "frames": 801,
+     "pitch_quantiles": {
+      "0": -25.8,
+      "1": -23.35,
+      "50": -7.36,
+      "99": 2.99,
+      "100": 6.7
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.59,
+      "100": 0.99
+     },
+     "row_count_min": 24332,
+     "row_count_max": 2376969,
+     "dropped_out_of_fov": 983405,
+     "dropped_ratio": 0.0099,
+     "edge_row_hits": {
+      "row0": 920536,
+      "row_last": 24332
+     }
+    },
+    {
+     "group": "kitti_04",
+     "dataset": "SemanticKITTI",
+     "frames": 271,
+     "pitch_quantiles": {
+      "0": -27.03,
+      "1": -23.64,
+      "50": -7.54,
+      "99": 2.85,
+      "100": 7.17
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.6,
+      "100": 0.99
+     },
+     "row_count_min": 29960,
+     "row_count_max": 886709,
+     "dropped_out_of_fov": 312611,
+     "dropped_ratio": 0.00918,
+     "edge_row_hits": {
+      "row0": 296122,
+      "row_last": 29960
+     }
+    },
+    {
+     "group": "kitti_05",
+     "dataset": "SemanticKITTI",
+     "frames": 2761,
+     "pitch_quantiles": {
+      "0": -26.11,
+      "1": -23.34,
+      "50": -7.17,
+      "99": 3.22,
+      "100": 10.4
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.31,
+      "99": 0.68,
+      "100": 0.99
+     },
+     "row_count_min": 117161,
+     "row_count_max": 7837023,
+     "dropped_out_of_fov": 4863200,
+     "dropped_ratio": 0.01409,
+     "edge_row_hits": {
+      "row0": 4050937,
+      "row_last": 117161
+     }
+    },
+    {
+     "group": "kitti_06",
+     "dataset": "SemanticKITTI",
+     "frames": 1101,
+     "pitch_quantiles": {
+      "0": -26.58,
+      "1": -23.45,
+      "50": -7.61,
+      "99": 2.73,
+      "100": 10.06
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.31,
+      "99": 0.64,
+      "100": 0.99
+     },
+     "row_count_min": 84396,
+     "row_count_max": 3419932,
+     "dropped_out_of_fov": 999785,
+     "dropped_ratio": 0.00742,
+     "edge_row_hits": {
+      "row0": 806498,
+      "row_last": 84396
+     }
+    },
+    {
+     "group": "kitti_07",
+     "dataset": "SemanticKITTI",
+     "frames": 1101,
+     "pitch_quantiles": {
+      "0": -26.0,
+      "1": -23.32,
+      "50": -7.0,
+      "99": 3.29,
+      "100": 9.2
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.66,
+      "100": 0.99
+     },
+     "row_count_min": 29064,
+     "row_count_max": 3049316,
+     "dropped_out_of_fov": 2155594,
+     "dropped_ratio": 0.01614,
+     "edge_row_hits": {
+      "row0": 1829921,
+      "row_last": 29064
+     }
+    },
+    {
+     "group": "kitti_08",
+     "dataset": "SemanticKITTI",
+     "frames": 4071,
+     "pitch_quantiles": {
+      "0": -26.89,
+      "1": -23.33,
+      "50": -7.12,
+      "99": 3.16,
+      "100": 9.7
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.66,
+      "100": 0.99
+     },
+     "row_count_min": 165468,
+     "row_count_max": 11479610,
+     "dropped_out_of_fov": 6489147,
+     "dropped_ratio": 0.013,
+     "edge_row_hits": {
+      "row0": 5742853,
+      "row_last": 165468
+     }
+    },
+    {
+     "group": "kitti_09",
+     "dataset": "SemanticKITTI",
+     "frames": 1591,
+     "pitch_quantiles": {
+      "0": -26.96,
+      "1": -23.43,
+      "50": -7.26,
+      "99": 3.0,
+      "100": 8.34
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.64,
+      "100": 0.99
+     },
+     "row_count_min": 110992,
+     "row_count_max": 4489499,
+     "dropped_out_of_fov": 2086122,
+     "dropped_ratio": 0.01054,
+     "edge_row_hits": {
+      "row0": 2158041,
+      "row_last": 110992
+     }
+    },
+    {
+     "group": "kitti_10",
+     "dataset": "SemanticKITTI",
+     "frames": 1201,
+     "pitch_quantiles": {
+      "0": -26.72,
+      "1": -23.28,
+      "50": -7.01,
+      "99": 4.16,
+      "100": 10.1
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.3,
+      "99": 0.64,
+      "100": 0.99
+     },
+     "row_count_min": 45215,
+     "row_count_max": 3318715,
+     "dropped_out_of_fov": 4160573,
+     "dropped_ratio": 0.02751,
+     "edge_row_hits": {
+      "row0": 2097742,
+      "row_last": 45215
+     }
+    },
+    {
+     "group": "kitti_11",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_12",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_13",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_14",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_15",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_16",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_17",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_18",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_19",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_20",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    },
+    {
+     "group": "kitti_21",
+     "dataset": "SemanticKITTI",
+     "frames": 0,
+     "pitch_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "intensity_quantiles": {
+      "0": 0.0,
+      "1": 0.0,
+      "50": 0.0,
+      "99": 0.0,
+      "100": 0.0
+     },
+     "row_count_min": 0,
+     "row_count_max": 0,
+     "dropped_out_of_fov": 0,
+     "dropped_ratio": 0.0,
+     "edge_row_hits": {
+      "row0": 0,
+      "row_last": 0
+     }
+    }
+   ]
+  },
+  "split_manifests_sha256": {
+   "dense_fog_manifest.json": "b6a8c0b0b77df0ac2a1a70f2396e3dd581046d4c7269afdb53b8dca5ef83e745",
+   "kitti_00_manifest.json": "e241bd50786dfa05e5dfce9fafee506f755ffb36c9beb8cb890b29cabfb2bb93",
+   "kitti_01_manifest.json": "dc3ec6314e71b4f1c5870122fbdab80de103df37c66db4ef03fc183e5994aaf5",
+   "kitti_02_manifest.json": "344d6256100f856d89181829fa4c32564ccda66075ff229af3bf26b487a66f1f",
+   "kitti_03_manifest.json": "c84e7bafe2048f0e2753d057a88ed41f67932630fb5a2d4bdc0936b88f8baa98",
+   "kitti_04_manifest.json": "9ebca7efed9261044c5ba78c14cf9f4eaad9ecdc2dfaf9a2ab62263c658a0dc5",
+   "kitti_05_manifest.json": "01ca1f68a0007a56ef5274547716ab6264f5127d2a65a71f0fa39bc56da2802a",
+   "kitti_06_manifest.json": "274d37b4e319b7096ba50dfaaa53e3440df88f29fefa87af086f8c4bab10700a",
+   "kitti_07_manifest.json": "683d538c319365ce67688c1dd65ad44d1b796e09754257302e33bd66ab0013d2",
+   "kitti_08_manifest.json": "cfc3355f8ed4c585d3e77eddd1e324dfe4276245e0b84024efa3864807b93396",
+   "kitti_09_manifest.json": "847f1cd328e22d4ccde859147bafab6e641e8c7a660fa22086d2756b6be416b3",
+   "kitti_10_manifest.json": "1770e008b5b8c58d805f42e4816aa40e8b77639b9f46c8175a00602f8e3bf78a",
+   "light_fog_manifest.json": "720b3982bc87523cddc0dd7ac957c1cc3c3ae7a163969a61443614d1f8e638ce",
+   "rain_manifest.json": "b2e2e53bdf6c0b1a22e7061b71c4e051eb394bb4ddf592a19a675d4e6d7d56af",
+   "snow_manifest.json": "1d87a9f2cc5cbc5d4fcc304bc5fdab3aacfbcdce7a5784fa8a97ea611d6ccbf0",
+   "wads_11_manifest.json": "e0c93fc17eac57f0dc67a8993a1e2dabe2b6df7a27fa146a297ac27bec9e1bbe",
+   "wads_12_manifest.json": "3c11e16ce675a582b31ce84565d3ef6354b5f478881f7db9b4040784b6e337dd",
+   "wads_13_manifest.json": "ae9cdb5712c177125fc4c56f8643374253d05bcc5182473c89e867305569bff7",
+   "wads_14_manifest.json": "c8fd9720a0b587db7267292973c527418bc33d4f41b081c5dcb76cd28f7718c3",
+   "wads_15_manifest.json": "614e20567e20799d44fc5445711a256ffdcdc6464174517d715902a22a3b3a81",
+   "wads_16_manifest.json": "a65994b41588f4d9d8fb6489792a0ca43150836ced7cc42efb36f574c1e46618",
+   "wads_17_manifest.json": "990d2d33ca9270b0ebdae8087182faff20d1af0a828c047269b3b275b0665e2a",
+   "wads_18_manifest.json": "e30bcfebe614abf0d050e8c15d841753a3995f31a040486abd44433db6490d80",
+   "wads_20_manifest.json": "a1c6224e8906f67ca8c79a91bdecee81cafed8294168caba46045a271c0f4611",
+   "wads_22_manifest.json": "8c5c1625719ebca6c8389693029aaf148d2901bfce69e8a5d91d7c551ae288c5",
+   "wads_23_manifest.json": "292f1dd6dc372a6456358545fa04f699c61cbecb22c642505db96bb564367c2e",
+   "wads_24_manifest.json": "d32842c2dc6f1cc233008534ca094500872912a192dc2967e65f1cd3004031e6",
+   "wads_26_manifest.json": "6ae806b19109b520e8d7c181fb753ab6aa73179293dd324d87707c17d03fb46d",
+   "wads_28_manifest.json": "94af43c04fb14a52ab0ab3790dae47c9f1ea18aa2aa9b5372f120c7816205338",
+   "wads_30_manifest.json": "9c588fb0ea9145067e96014a6eac898538d1df7f2df6c7e73225530a4acd54f0",
+   "wads_34_manifest.json": "2ae5151476dc8a70cde9d901c9f59e7b15f2bd66cfad2aff8fb7b1dec21a6cca",
+   "wads_35_manifest.json": "fcd6e2f996973368838c35063f2c7141139498ff884f9ab5fcae558db470588c",
+   "wads_36_manifest.json": "62e001db48d68ca6df248ef507cb15a0e51f2fb6329b4960a04ad87c22df1e4c",
+   "wads_37_manifest.json": "4533a09ee75f29a94ae159b76fcc07b5eab6c5eb9c6383493669f5b38fb27d9c",
+   "wads_76_manifest.json": "ae52d4e846528ab9530125d408f09fe01fd9027adba50ed08f846f7ff44de969"
+  },
+  "splits_freeze_sha256_file": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\dense_fog_split.json\nb6a8c0b0b77df0ac2a1a70f2396e3dd581046d4c7269afdb53b8dca5ef83e745  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\dense_fog_manifest.json\n5acf7fbe8221bc040fc29c4b197ac6a9e45bc1698098a0b57fe6f41197f2e1ec  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_00_split.json\ne241bd50786dfa05e5dfce9fafee506f755ffb36c9beb8cb890b29cabfb2bb93  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_00_manifest.json\nf4dcca5dc3751094a6602a139dd737eaa6c6e963139a6b77255f910b71f1e3e9  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_01_split.json\ndc3ec6314e71b4f1c5870122fbdab80de103df37c66db4ef03fc183e5994aaf5  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_01_manifest.json\n4ae0537bb8a159a74ff8671bd447b63e0f2b8b0e4930c7702639ba4fa9b2e533  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_02_split.json\n344d6256100f856d89181829fa4c32564ccda66075ff229af3bf26b487a66f1f  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_02_manifest.json\n97ae19154d89ac44253fb6b0186df79a06b3fe455ce9fcce07b8fd505424877c  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_03_split.json\nc84e7bafe2048f0e2753d057a88ed41f67932630fb5a2d4bdc0936b88f8baa98  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_03_manifest.json\n9252138f2e8312ddad28d58fb523e1c711543baf365b548517aeb9c5769770a3  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_04_split.json\n9ebca7efed9261044c5ba78c14cf9f4eaad9ecdc2dfaf9a2ab62263c658a0dc5  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_04_manifest.json\ncd28def772dad1fd9523c5dad46b0ce0b2bca25bcfe72faf88076a27aab05d47  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_05_split.json\n01ca1f68a0007a56ef5274547716ab6264f5127d2a65a71f0fa39bc56da2802a  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_05_manifest.json\nbeef995b04d74040397bf595f898b52ce6a3925744ef8e47c041554fd1a9c215  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_06_split.json\n274d37b4e319b7096ba50dfaaa53e3440df88f29fefa87af086f8c4bab10700a  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_06_manifest.json\nca041c0aaac813d4ff31bbc0d93d36890ce363562fe5f99b936992c93294ba07  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_07_split.json\n683d538c319365ce67688c1dd65ad44d1b796e09754257302e33bd66ab0013d2  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_07_manifest.json\ne4ae386e012c80670868ffdd0f42a81d717cf51f5e789949a9182a547069a7a5  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_08_split.json\ncfc3355f8ed4c585d3e77eddd1e324dfe4276245e0b84024efa3864807b93396  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_08_manifest.json\nac7e18e14e7e046a1ac79c6dc3398bfdd4378cc6f0d72fa97c19f11b7788ab3f  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_09_split.json\n847f1cd328e22d4ccde859147bafab6e641e8c7a660fa22086d2756b6be416b3  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_09_manifest.json\nd5a32f4eeaf6f4c6983b1d87782b8d244e3d6c2cbdb47537be2b9fbe9cadb6ad  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_10_split.json\n1770e008b5b8c58d805f42e4816aa40e8b77639b9f46c8175a00602f8e3bf78a  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_10_manifest.json\ne2714739956cde3c1d7df68ed64a2c62d568c3a7ad655289aa5b18350c53d4fb  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\light_fog_split.json\n720b3982bc87523cddc0dd7ac957c1cc3c3ae7a163969a61443614d1f8e638ce  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\light_fog_manifest.json\ne2879690ee2b9c6901b020c424d65c75f8d23363c524cd585cec6268486b4104  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\rain_split.json\nb2e2e53bdf6c0b1a22e7061b71c4e051eb394bb4ddf592a19a675d4e6d7d56af  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\rain_manifest.json\n5d329ccaf6e04be350d6f50a643c631c75add8fbdcce1e80215ed995db5b057f  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\snow_split.json\n1d87a9f2cc5cbc5d4fcc304bc5fdab3aacfbcdce7a5784fa8a97ea611d6ccbf0  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\snow_manifest.json\n82f9d99cfbbb029af48ca687fe9c7292928aac54951608b01912463153599948  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_11_split.json\ne0c93fc17eac57f0dc67a8993a1e2dabe2b6df7a27fa146a297ac27bec9e1bbe  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_11_manifest.json\n6988f4ccca1ae78537d387472c85b5cdb5b7f8d5ef6eb54691e1d48ab167ca11  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_12_split.json\n3c11e16ce675a582b31ce84565d3ef6354b5f478881f7db9b4040784b6e337dd  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_12_manifest.json\n89b7927c1551bdabfd37c2ad99611db24bad235eb483f177550fb69572c8d3b2  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_13_split.json\nae9cdb5712c177125fc4c56f8643374253d05bcc5182473c89e867305569bff7  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_13_manifest.json\n40932c75d2abd77355a83c98d66f20831f9139eaea708648511510ea9bfa209f  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_14_split.json\nc8fd9720a0b587db7267292973c527418bc33d4f41b081c5dcb76cd28f7718c3  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_14_manifest.json\n6464b3176b6adba7b4893b3c235f19197ba136ffa82ca82b170be088d6f51d97  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_15_split.json\n614e20567e20799d44fc5445711a256ffdcdc6464174517d715902a22a3b3a81  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_15_manifest.json\n530c1d937fc9545175d9a27436e438ba61d912c7d14f3a6807eb6076ac4ac739  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_16_split.json\na65994b41588f4d9d8fb6489792a0ca43150836ced7cc42efb36f574c1e46618  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_16_manifest.json\n7899aea66812f18a280f8b3f8aaa5d779e32daa6db843d059bca66197853dc53  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_17_split.json\n990d2d33ca9270b0ebdae8087182faff20d1af0a828c047269b3b275b0665e2a  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_17_manifest.json\n43700ae3ef9662e4821c00ab4445301068b1082309675304de0f59fe5a1d42ab  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_18_split.json\ne30bcfebe614abf0d050e8c15d841753a3995f31a040486abd44433db6490d80  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_18_manifest.json\n3a2db44b1234b47d48bf1fe56f155d464a643d49051cf14ed096850637c0dfd7  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_20_split.json\na1c6224e8906f67ca8c79a91bdecee81cafed8294168caba46045a271c0f4611  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_20_manifest.json\n5674a193c43c8587c42d344eb28a8f32f4d628d2600a57c93abc656317786746  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_22_split.json\n8c5c1625719ebca6c8389693029aaf148d2901bfce69e8a5d91d7c551ae288c5  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_22_manifest.json\nf8748a3321e480a430d2881e91eb94ca00b73fdf7fdd3b4e47909f67f8bbecd5  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_23_split.json\n292f1dd6dc372a6456358545fa04f699c61cbecb22c642505db96bb564367c2e  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_23_manifest.json\n317a7bd4f90d5b78c860613355ab679f3c72a146595529ea5bf3ea8dcd8a72ba  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_24_split.json\nd32842c2dc6f1cc233008534ca094500872912a192dc2967e65f1cd3004031e6  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_24_manifest.json\nfe519ce6c287b3d32dd6c350d52a248a34462b06256c43117fab98bc747a6e83  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_26_split.json\n6ae806b19109b520e8d7c181fb753ab6aa73179293dd324d87707c17d03fb46d  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_26_manifest.json\necfd5091a9f8b5916ad3c63ee5bbf12e54331cf5e1827e03806187724cf3a435  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_28_split.json\n94af43c04fb14a52ab0ab3790dae47c9f1ea18aa2aa9b5372f120c7816205338  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_28_manifest.json\n4fa89f97cbb0cfefea8ff6bb7a32e8b72d7f1d7a27717b79a799fe882b46bc35  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_30_split.json\n9c588fb0ea9145067e96014a6eac898538d1df7f2df6c7e73225530a4acd54f0  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_30_manifest.json\n53ca3af6cb5f6cba645bdce989f7aa2db2e16b327777dbdb44c472d9fbdfff46  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_34_split.json\n2ae5151476dc8a70cde9d901c9f59e7b15f2bd66cfad2aff8fb7b1dec21a6cca  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_34_manifest.json\n0d152bcd44c383b1c96e60edaa6379d67b3c9e4ff7e83e3962b4e67c9c8647a0  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_35_split.json\nfcd6e2f996973368838c35063f2c7141139498ff884f9ab5fcae558db470588c  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_35_manifest.json\n4e69156798f2f364a1891836d9454dc005caaefd45566b8c71c5235a30bb3efe  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_36_split.json\n62e001db48d68ca6df248ef507cb15a0e51f2fb6329b4960a04ad87c22df1e4c  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_36_manifest.json\n92c67dc5f261b3466f37547dbe6ae21d23a090ca555dfadbc366f1535bd80907  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_37_split.json\n4533a09ee75f29a94ae159b76fcc07b5eab6c5eb9c6383493669f5b38fb27d9c  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_37_manifest.json\na762b1bc5663511fc604eadcd196d6830cda8bd76ec7ea57d0eeaadaebf74e6f  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_76_split.json\nae52d4e846528ab9530125d408f09fe01fd9027adba50ed08f846f7ff44de969  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\wads_76_manifest.json\na7eac207c34e79456c9040bca0e5e7099ffb932661bd29313e144d842e160d75  E:\\大三\\论文2\\Scratch_Experiment\\02_processed\\splits\\kitti_pretrain_split.json",
+  "unit_tests": "s25_tests.py 44/44 PASS @ 2026-12-03 22:47"
+ }
+}
