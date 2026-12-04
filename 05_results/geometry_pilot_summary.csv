@@ -1,3 +1,0 @@
-﻿config,n_seeds,val_mean,val_sd,baseline,delta,ci_lo,ci_hi,verdict,status
-C0-log,3,0.10913,0.00798,C0,,,,未跑,three-seed
-C4,3,0.1258,0.00053,C0-log,0.01667,0.008,0.0228,同向显著,three-seed
