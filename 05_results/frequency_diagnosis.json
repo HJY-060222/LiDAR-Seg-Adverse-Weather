@@ -1,0 +1,17 @@
+{
+  "frames": 312,
+  "err_rate_by_highfreq_quintile": [
+    0.43083,
+    0.42461,
+    0.41401,
+    0.40753,
+    0.41777
+  ],
+  "monotonic_increasing": false,
+  "mean_highfreq_in_mis_boundary": 25.0049,
+  "mean_highfreq_in_mis_nonboundary": 5.0335,
+  "mis_boundary_share": 0.9915,
+  "GO_DWT": false,
+  "rule": "GO_DWT = 误分率随高频能量单调升 AND 非边界误分高频能量>边界 AND 误分边界占比<0.6",
+  "decision": "NO-GO：跳过DWT，不影响后续研究"
+}
