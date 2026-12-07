@@ -1,0 +1,1775 @@
+{
+  "part": "方向十九终考四天气 test 确认",
+  "test_executed": true,
+  "note": "指标全部从已保存的逐帧混淆矩阵离线统计，未做任何前向；口径统一为 y>0 的 F2",
+  "per_weather": {
+    "dense_fog": {
+      "n_frames": 156,
+      "n_sequences": 17,
+      "historical": {
+        "mean": 0.21087,
+        "sd": 0.00594
+      },
+      "s42": {
+        "full_f2_mean": 0.20978524913046803,
+        "pair_f2_mean": 0.23086611928067227,
+        "full_global": 0.2130137039637228,
+        "pair_global": 0.21340924526462443,
+        "delta_global": 0.0003955413009016362
+      },
+      "s123": {
+        "full_f2_mean": 0.20063008615741584,
+        "pair_f2_mean": 0.2028103781154177,
+        "full_global": 0.2079651121143546,
+        "pair_global": 0.20522233336883514,
+        "delta_global": -0.002742778745519453
+      },
+      "s2024": {
+        "full_f2_mean": 0.20133400553480557,
+        "pair_f2_mean": 0.21304435885963605,
+        "full_global": 0.2118483260178799,
+        "pair_global": 0.22109518872478182,
+        "delta_global": 0.00924686270690192
+      },
+      "full_mean": 0.20391644694089647,
+      "full_sd": 0.018770753143953378,
+      "pair_mean": 0.2155736187519086,
+      "pair_sd": 0.022836910158354276,
+      "delta_f2": 0.011657171811012184,
+      "frame_ci95": [
+        0.008009030942604517,
+        0.015184232629940484
+      ],
+      "sequence_ci95": [
+        0.005703931195322481,
+        0.016124155050899307
+      ],
+      "wins": 112,
+      "ties": 0,
+      "losses": 44,
+      "pair_minus_historical": 0.0047036187519086115,
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full": {
+              "frames_without_class": 120,
+              "fp_pixels": 2,
+              "frames_with_fp": 1
+            },
+            "full_pair": {
+              "frames_without_class": 120,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 120,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 120,
+              "fp_pixels": 843,
+              "frames_with_fp": 27
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 120,
+              "fp_pixels": 844,
+              "frames_with_fp": 29
+            },
+            "full_pair": {
+              "frames_without_class": 120,
+              "fp_pixels": 121,
+              "frames_with_fp": 11
+            }
+          }
+        },
+        "person": {
+          "s42": {
+            "full": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 89,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 89,
+              "fp_pixels": 13,
+              "frames_with_fp": 8
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 89,
+              "fp_pixels": 85,
+              "frames_with_fp": 9
+            }
+          }
+        },
+        "trunk": {
+          "s42": {
+            "full": {
+              "frames_without_class": 49,
+              "fp_pixels": 5240,
+              "frames_with_fp": 45
+            },
+            "full_pair": {
+              "frames_without_class": 49,
+              "fp_pixels": 10583,
+              "frames_with_fp": 48
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 49,
+              "fp_pixels": 5151,
+              "frames_with_fp": 43
+            },
+            "full_pair": {
+              "frames_without_class": 49,
+              "fp_pixels": 13729,
+              "frames_with_fp": 46
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 49,
+              "fp_pixels": 2390,
+              "frames_with_fp": 42
+            },
+            "full_pair": {
+              "frames_without_class": 49,
+              "fp_pixels": 10059,
+              "frames_with_fp": 49
+            }
+          }
+        },
+        "traffic-sign": {
+          "s42": {
+            "full": {
+              "frames_without_class": 32,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            },
+            "full_pair": {
+              "frames_without_class": 32,
+              "fp_pixels": 667,
+              "frames_with_fp": 26
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 32,
+              "fp_pixels": 77,
+              "frames_with_fp": 6
+            },
+            "full_pair": {
+              "frames_without_class": 32,
+              "fp_pixels": 668,
+              "frames_with_fp": 23
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 32,
+              "fp_pixels": 68,
+              "frames_with_fp": 7
+            },
+            "full_pair": {
+              "frames_without_class": 32,
+              "fp_pixels": 921,
+              "frames_with_fp": 26
+            }
+          }
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 151949,
+          "fp": 143502,
+          "fn": 89848,
+          "P": 0.5142950946180584,
+          "R": 0.6284155717399306,
+          "IoU": 0.3943664530663199,
+          "pair_IoU": 0.39492069149884157,
+          "delta_IoU": 0.0005542384325216698
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5286,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "P": null,
+          "R": null,
+          "IoU": null,
+          "pair_IoU": null,
+          "delta_IoU": null
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 17062,
+          "fp": 22446,
+          "fn": 36767,
+          "P": 0.4318619013870609,
+          "R": 0.3169666908172175,
+          "IoU": 0.22369059324811538,
+          "pair_IoU": 0.1625701188250196,
+          "delta_IoU": -0.06112047442309579
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 12,
+          "fp": 1460,
+          "fn": 22182,
+          "P": 0.008152173913043478,
+          "R": 0.0005406866720735334,
+          "IoU": 0.0005073137735689524,
+          "pair_IoU": 0.000729144327686039,
+          "delta_IoU": 0.00022183055411708664
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 60504,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0032614066875308843,
+          "delta_IoU": 0.0032614066875308843
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 351,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 510,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 1245727,
+          "fp": 316879,
+          "fn": 1266356,
+          "P": 0.7972111971923824,
+          "R": 0.4958940449021788,
+          "IoU": 0.4403477317828942,
+          "pair_IoU": 0.4468064763538535,
+          "delta_IoU": 0.006458744570959296
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 28151,
+          "fp": 271173,
+          "fn": 129082,
+          "P": 0.09404858948831367,
+          "R": 0.179040023404756,
+          "IoU": 0.0657110311246808,
+          "pair_IoU": 0.06008446047749012,
+          "delta_IoU": -0.0056265706471906735
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 735449,
+          "fp": 1062743,
+          "fn": 357874,
+          "P": 0.4089935891161789,
+          "R": 0.6726731258740555,
+          "IoU": 0.3411069048906666,
+          "pair_IoU": 0.36211824433394085,
+          "delta_IoU": 0.02101133944327427
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 1046327,
+          "fp": 320555,
+          "fn": 381727,
+          "P": 0.7654845114647789,
+          "R": 0.732694281868893,
+          "IoU": 0.5983767669044366,
+          "pair_IoU": 0.5685600012803864,
+          "delta_IoU": -0.029816765624050223
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 1258301,
+          "fp": 587976,
+          "fn": 476959,
+          "P": 0.6815342443197852,
+          "R": 0.725136867097726,
+          "IoU": 0.5416156602256508,
+          "pair_IoU": 0.5219783413242916,
+          "delta_IoU": -0.019637318901359224
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 705372,
+          "fp": 606299,
+          "fn": 280950,
+          "P": 0.5377659489307913,
+          "R": 0.7151538746981209,
+          "IoU": 0.4429000998982181,
+          "pair_IoU": 0.41974442190179745,
+          "delta_IoU": -0.023155677996420654
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 555788,
+          "fp": 476899,
+          "fn": 432901,
+          "P": 0.5381959877484659,
+          "R": 0.5621464383643391,
+          "IoU": 0.3792252665824229,
+          "pair_IoU": 0.34403991937156747,
+          "delta_IoU": -0.03518534721085542
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 8930,
+          "fp": 42134,
+          "fn": 64699,
+          "P": 0.1748785837380542,
+          "R": 0.12128373331160276,
+          "IoU": 0.0771403643651253,
+          "pair_IoU": 0.1140196948739652,
+          "delta_IoU": 0.0368793305088399
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 862160,
+          "fp": 678972,
+          "fn": 881428,
+          "P": 0.5594329363091546,
+          "R": 0.49447461212167093,
+          "IoU": 0.35588798626246615,
+          "pair_IoU": 0.3375929397606926,
+          "delta_IoU": -0.01829504650177355
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 73159,
+          "fp": 73421,
+          "fn": 80777,
+          "P": 0.4991062900805021,
+          "R": 0.47525595052489344,
+          "IoU": 0.3217802838707407,
+          "pair_IoU": 0.3487151622178451,
+          "delta_IoU": 0.026934878347104396
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 3207,
+          "fp": 9045,
+          "fn": 45303,
+          "P": 0.26175318315377083,
+          "R": 0.06611008039579468,
+          "IoU": 0.055720615063851966,
+          "pair_IoU": 0.22900088417329797,
+          "delta_IoU": 0.173280269109446
+        }
+      },
+      "mean_delta_IoU_excluding_sign": -0.005736201927082236
+    },
+    "light_fog": {
+      "n_frames": 156,
+      "n_sequences": 43,
+      "historical": {
+        "mean": 0.19104,
+        "sd": 0.00408
+      },
+      "s42": {
+        "full_f2_mean": 0.1896982001136533,
+        "pair_f2_mean": 0.19658785092650413,
+        "full_global": 0.1465720153058353,
+        "pair_global": 0.1502981853479655,
+        "delta_global": 0.003726170042130189
+      },
+      "s123": {
+        "full_f2_mean": 0.18404390802754705,
+        "pair_f2_mean": 0.18541933858897205,
+        "full_global": 0.14599408820985393,
+        "pair_global": 0.1455378097343937,
+        "delta_global": -0.00045627847546023115
+      },
+      "s2024": {
+        "full_f2_mean": 0.1767393524068713,
+        "pair_f2_mean": 0.18336235537346396,
+        "full_global": 0.1392731397438857,
+        "pair_global": 0.14330055534878397,
+        "delta_global": 0.004027415604898277
+      },
+      "full_mean": 0.18349382018269053,
+      "full_sd": 0.012514677564905041,
+      "pair_mean": 0.18845651496298005,
+      "pair_sd": 0.014200565701186024,
+      "delta_f2": 0.004962694780289483,
+      "frame_ci95": [
+        0.0024549288684397237,
+        0.0074862829534869425
+      ],
+      "sequence_ci95": [
+        0.0012976153484825176,
+        0.00800536499035393
+      ],
+      "wins": 100,
+      "ties": 0,
+      "losses": 56,
+      "pair_minus_historical": -0.002583485037019939,
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full": {
+              "frames_without_class": 117,
+              "fp_pixels": 3,
+              "frames_with_fp": 3
+            },
+            "full_pair": {
+              "frames_without_class": 117,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 117,
+              "fp_pixels": 22,
+              "frames_with_fp": 5
+            },
+            "full_pair": {
+              "frames_without_class": 117,
+              "fp_pixels": 7249,
+              "frames_with_fp": 37
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 117,
+              "fp_pixels": 2849,
+              "frames_with_fp": 40
+            },
+            "full_pair": {
+              "frames_without_class": 117,
+              "fp_pixels": 823,
+              "frames_with_fp": 45
+            }
+          }
+        },
+        "person": {
+          "s42": {
+            "full": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 55,
+              "fp_pixels": 54,
+              "frames_with_fp": 3
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 55,
+              "fp_pixels": 74,
+              "frames_with_fp": 7
+            }
+          }
+        },
+        "trunk": {
+          "s42": {
+            "full": {
+              "frames_without_class": 36,
+              "fp_pixels": 5095,
+              "frames_with_fp": 27
+            },
+            "full_pair": {
+              "frames_without_class": 36,
+              "fp_pixels": 9280,
+              "frames_with_fp": 25
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 36,
+              "fp_pixels": 3303,
+              "frames_with_fp": 25
+            },
+            "full_pair": {
+              "frames_without_class": 36,
+              "fp_pixels": 12088,
+              "frames_with_fp": 30
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 36,
+              "fp_pixels": 3713,
+              "frames_with_fp": 28
+            },
+            "full_pair": {
+              "frames_without_class": 36,
+              "fp_pixels": 17405,
+              "frames_with_fp": 33
+            }
+          }
+        },
+        "traffic-sign": {
+          "s42": {
+            "full": {
+              "frames_without_class": 22,
+              "fp_pixels": 12,
+              "frames_with_fp": 3
+            },
+            "full_pair": {
+              "frames_without_class": 22,
+              "fp_pixels": 2315,
+              "frames_with_fp": 17
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 22,
+              "fp_pixels": 76,
+              "frames_with_fp": 10
+            },
+            "full_pair": {
+              "frames_without_class": 22,
+              "fp_pixels": 741,
+              "frames_with_fp": 15
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 22,
+              "fp_pixels": 93,
+              "frames_with_fp": 4
+            },
+            "full_pair": {
+              "frames_without_class": 22,
+              "fp_pixels": 949,
+              "frames_with_fp": 17
+            }
+          }
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 906566,
+          "fp": 291005,
+          "fn": 528664,
+          "P": 0.7570039688669816,
+          "R": 0.6316520697031138,
+          "IoU": 0.5251695163173032,
+          "pair_IoU": 0.5223251125851545,
+          "delta_IoU": -0.0028444037321487814
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 48768,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4323,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 56249,
+          "fp": 115314,
+          "fn": 291022,
+          "P": 0.32786206816155,
+          "R": 0.16197436584108665,
+          "IoU": 0.12159711188214058,
+          "pair_IoU": 0.08125230502591811,
+          "delta_IoU": -0.040344806856222465
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 201,
+          "fp": 5138,
+          "fn": 94140,
+          "P": 0.037647499531747515,
+          "R": 0.002130568893694152,
+          "IoU": 0.002020526945385458,
+          "pair_IoU": 0.002206606561103114,
+          "delta_IoU": 0.0001860796157176557
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 309111,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0037162869334192096,
+          "delta_IoU": 0.0037162869334192096
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 14508,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 36,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 4272207,
+          "fp": 667936,
+          "fn": 1399713,
+          "P": 0.8647941972529944,
+          "R": 0.7532206025472856,
+          "IoU": 0.6738649899934636,
+          "pair_IoU": 0.6504595696843692,
+          "delta_IoU": -0.023405420309094316
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 10935,
+          "fp": 160951,
+          "fn": 107658,
+          "P": 0.06361774664603284,
+          "R": 0.0922061167185247,
+          "IoU": 0.03911727670778124,
+          "pair_IoU": 0.030404354587869362,
+          "delta_IoU": -0.00871292211991188
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 1287553,
+          "fp": 1463264,
+          "fn": 722090,
+          "P": 0.46806203393391854,
+          "R": 0.6406874255775777,
+          "IoU": 0.3707421477165959,
+          "pair_IoU": 0.3610588399169083,
+          "delta_IoU": -0.009683307799687624
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 5260,
+          "fp": 69055,
+          "fn": 133313,
+          "P": 0.07077978873713248,
+          "R": 0.03795833243128171,
+          "IoU": 0.025333770011751786,
+          "pair_IoU": 0.035583219259553926,
+          "delta_IoU": 0.01024944924780214
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 2681877,
+          "fp": 751253,
+          "fn": 1019616,
+          "P": 0.781175487091954,
+          "R": 0.7245392602390441,
+          "IoU": 0.6022973239434722,
+          "pair_IoU": 0.6223847017872876,
+          "delta_IoU": 0.020087377843815313
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 624386,
+          "fp": 971597,
+          "fn": 459733,
+          "P": 0.39122346541285213,
+          "R": 0.5759386192844144,
+          "IoU": 0.3037316438652032,
+          "pair_IoU": 0.3132635709802569,
+          "delta_IoU": 0.00953192711505374
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 420971,
+          "fp": 1030751,
+          "fn": 308332,
+          "P": 0.2899804508025641,
+          "R": 0.5772237327969307,
+          "IoU": 0.23918072968215748,
+          "pair_IoU": 0.24153899263881295,
+          "delta_IoU": 0.002358262956655477
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 21973,
+          "fp": 75825,
+          "fn": 140153,
+          "P": 0.2246773962657723,
+          "R": 0.1355303899436241,
+          "IoU": 0.09234254111140529,
+          "pair_IoU": 0.1404852409299085,
+          "delta_IoU": 0.04814269981850321
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 1155420,
+          "fp": 882195,
+          "fn": 914352,
+          "P": 0.5670452956029476,
+          "R": 0.5582353998411419,
+          "IoU": 0.39140681450707276,
+          "pair_IoU": 0.36815603352490855,
+          "delta_IoU": -0.02325078098216421
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 38846,
+          "fp": 159329,
+          "fn": 106237,
+          "P": 0.19601867036709977,
+          "R": 0.26775018437721854,
+          "IoU": 0.12760994967346886,
+          "pair_IoU": 0.15813274345926273,
+          "delta_IoU": 0.030522793785793867
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 2633,
+          "fp": 18052,
+          "fn": 59896,
+          "P": 0.12729030698573846,
+          "R": 0.04210846167378336,
+          "IoU": 0.032675196386244894,
+          "pair_IoU": 0.11800040213129587,
+          "delta_IoU": 0.08532520574505098
+        }
+      },
+      "mean_delta_IoU_excluding_sign": 0.0009196241954184075
+    },
+    "rain": {
+      "n_frames": 32,
+      "n_sequences": 3,
+      "historical": {
+        "mean": 0.22165,
+        "sd": 0.0028
+      },
+      "s42": {
+        "full_f2_mean": 0.21046446773703822,
+        "pair_f2_mean": 0.22544348156279814,
+        "full_global": 0.1954899291404138,
+        "pair_global": 0.2045128027856852,
+        "delta_global": 0.009022873645271406
+      },
+      "s123": {
+        "full_f2_mean": 0.20972766464648102,
+        "pair_f2_mean": 0.21179974684744493,
+        "full_global": 0.19744123283021478,
+        "pair_global": 0.20356945456866296,
+        "delta_global": 0.006128221738448181
+      },
+      "s2024": {
+        "full_f2_mean": 0.2039314182689361,
+        "pair_f2_mean": 0.2214500902532061,
+        "full_global": 0.19300459333619785,
+        "pair_global": 0.20387880397298722,
+        "delta_global": 0.010874210636789367
+      },
+      "full_mean": 0.20804118355081846,
+      "full_sd": 0.009674753364871704,
+      "pair_mean": 0.21956443955448304,
+      "pair_sd": 0.014845299891701413,
+      "delta_f2": 0.011523256003664613,
+      "frame_ci95": [
+        0.007527391692150995,
+        0.015428506847963503
+      ],
+      "sequence_ci95": [
+        0.0015354099392843878,
+        0.017613831452257086
+      ],
+      "wins": 29,
+      "ties": 0,
+      "losses": 3,
+      "pair_minus_historical": -0.0020855604455169707,
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full": {
+              "frames_without_class": 24,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 24,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 24,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 24,
+              "fp_pixels": 137,
+              "frames_with_fp": 9
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 24,
+              "fp_pixels": 63,
+              "frames_with_fp": 10
+            },
+            "full_pair": {
+              "frames_without_class": 24,
+              "fp_pixels": 13,
+              "frames_with_fp": 1
+            }
+          }
+        },
+        "person": {
+          "s42": {
+            "full": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 7,
+              "fp_pixels": 7,
+              "frames_with_fp": 2
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          }
+        },
+        "trunk": {
+          "s42": {
+            "full": {
+              "frames_without_class": 7,
+              "fp_pixels": 2407,
+              "frames_with_fp": 7
+            },
+            "full_pair": {
+              "frames_without_class": 7,
+              "fp_pixels": 3392,
+              "frames_with_fp": 7
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 7,
+              "fp_pixels": 1214,
+              "frames_with_fp": 7
+            },
+            "full_pair": {
+              "frames_without_class": 7,
+              "fp_pixels": 5732,
+              "frames_with_fp": 7
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 7,
+              "fp_pixels": 800,
+              "frames_with_fp": 7
+            },
+            "full_pair": {
+              "frames_without_class": 7,
+              "fp_pixels": 4819,
+              "frames_with_fp": 7
+            }
+          }
+        },
+        "traffic-sign": {
+          "s42": {
+            "full": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          }
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 157561,
+          "fp": 34535,
+          "fn": 30356,
+          "P": 0.8202200982841913,
+          "R": 0.8384605969656816,
+          "IoU": 0.7082921259417762,
+          "pair_IoU": 0.7223039250015173,
+          "delta_IoU": 0.014011799059741148
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 2544,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 465,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 4,
+          "fp": 52474,
+          "fn": 143,
+          "P": 7.622241701284348e-05,
+          "R": 0.027210884353741496,
+          "IoU": 7.601527907109328e-05,
+          "pair_IoU": 0.0,
+          "delta_IoU": -7.601527907109328e-05
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 95,
+          "fp": 900,
+          "fn": 22426,
+          "P": 0.09547738693467336,
+          "R": 0.0042182851560765506,
+          "IoU": 0.004056188890312113,
+          "pair_IoU": 0.0005972696245733788,
+          "delta_IoU": -0.003458919265738734
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 21363,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0003721795766457316,
+          "delta_IoU": 0.0003721795766457316
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 207,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 807165,
+          "fp": 195545,
+          "fn": 130764,
+          "P": 0.8049834947292837,
+          "R": 0.8605821975863844,
+          "IoU": 0.7121160255991756,
+          "pair_IoU": 0.7143522346766779,
+          "delta_IoU": 0.002236209077502216
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 3883,
+          "fp": 9749,
+          "fn": 95669,
+          "P": 0.2848444835680751,
+          "R": 0.039004741240758596,
+          "IoU": 0.03552574999313821,
+          "pair_IoU": 0.03683120158529995,
+          "delta_IoU": 0.0013054515921617355
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 459239,
+          "fp": 230035,
+          "fn": 256114,
+          "P": 0.6662647945519489,
+          "R": 0.6419753604164657,
+          "IoU": 0.48576774826843583,
+          "pair_IoU": 0.47178689317326494,
+          "delta_IoU": -0.013980855095170885
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 899,
+          "fp": 19527,
+          "fn": 4045,
+          "P": 0.04401253304611769,
+          "R": 0.18183656957928804,
+          "IoU": 0.03673736259245638,
+          "pair_IoU": 0.041297297297297295,
+          "delta_IoU": 0.004559934704840916
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 1028846,
+          "fp": 164483,
+          "fn": 366901,
+          "P": 0.862164583279213,
+          "R": 0.7371292934894361,
+          "IoU": 0.65941944456907,
+          "pair_IoU": 0.6517471592720595,
+          "delta_IoU": -0.007672285297010473
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 67566,
+          "fp": 232082,
+          "fn": 82089,
+          "P": 0.22548456856044424,
+          "R": 0.4514784003207377,
+          "IoU": 0.17699620419293913,
+          "pair_IoU": 0.1952309673644146,
+          "delta_IoU": 0.01823476317147546
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 237424,
+          "fp": 196944,
+          "fn": 200471,
+          "P": 0.5465964343598055,
+          "R": 0.5421939049315475,
+          "IoU": 0.37399088587815177,
+          "pair_IoU": 0.36569794091698443,
+          "delta_IoU": -0.008292944961167337
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 6178,
+          "fp": 15808,
+          "fn": 30956,
+          "P": 0.2809969980896934,
+          "R": 0.16637044218236657,
+          "IoU": 0.11669374031959504,
+          "pair_IoU": 0.1615076663936223,
+          "delta_IoU": 0.04481392607402726
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 105583,
+          "fp": 168543,
+          "fn": 72977,
+          "P": 0.3851622976295572,
+          "R": 0.5913026433691756,
+          "IoU": 0.30418348444121773,
+          "pair_IoU": 0.28016492492803985,
+          "delta_IoU": -0.024018559513177884
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 7893,
+          "fp": 34326,
+          "fn": 23220,
+          "P": 0.18695374120656577,
+          "R": 0.25368816893260054,
+          "IoU": 0.12061614633475451,
+          "pair_IoU": 0.15141015868616173,
+          "delta_IoU": 0.03079401235140722
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 1591,
+          "fp": 5939,
+          "fn": 20090,
+          "P": 0.21128818061088978,
+          "R": 0.07338222406715557,
+          "IoU": 0.057603186097031134,
+          "pair_IoU": 0.17149570656023774,
+          "delta_IoU": 0.11389252046320661
+        }
+      },
+      "mean_delta_IoU_excluding_sign": 0.003268260899803627
+    },
+    "snow": {
+      "n_frames": 156,
+      "n_sequences": 74,
+      "historical": {
+        "mean": 0.19184,
+        "sd": 0.00157
+      },
+      "s42": {
+        "full_f2_mean": 0.1840704048232837,
+        "pair_f2_mean": 0.1989123199985962,
+        "full_global": 0.1270168848527907,
+        "pair_global": 0.13200833554888877,
+        "delta_global": 0.0049914506960980765
+      },
+      "s123": {
+        "full_f2_mean": 0.18560148250596212,
+        "pair_f2_mean": 0.18709057130776235,
+        "full_global": 0.12735959544246986,
+        "pair_global": 0.1362332766255877,
+        "delta_global": 0.008873681183117849
+      },
+      "s2024": {
+        "full_f2_mean": 0.18196453095510706,
+        "pair_f2_mean": 0.19020174729543607,
+        "full_global": 0.13216266399607465,
+        "pair_global": 0.13459831353267412,
+        "delta_global": 0.0024356495365994713
+      },
+      "full_mean": 0.1838788060947843,
+      "full_sd": 0.01261713744190567,
+      "pair_mean": 0.19206821286726491,
+      "pair_sd": 0.014202343999113857,
+      "delta_f2": 0.008189406772480612,
+      "frame_ci95": [
+        0.005646770048172458,
+        0.01083325805404841
+      ],
+      "sequence_ci95": [
+        0.0059216850522052274,
+        0.010577985500301607
+      ],
+      "wins": 112,
+      "ties": 0,
+      "losses": 44,
+      "pair_minus_historical": 0.0002282128672649042,
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full": {
+              "frames_without_class": 118,
+              "fp_pixels": 2,
+              "frames_with_fp": 2
+            },
+            "full_pair": {
+              "frames_without_class": 118,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 118,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            },
+            "full_pair": {
+              "frames_without_class": 118,
+              "fp_pixels": 962,
+              "frames_with_fp": 22
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 118,
+              "fp_pixels": 1369,
+              "frames_with_fp": 29
+            },
+            "full_pair": {
+              "frames_without_class": 118,
+              "fp_pixels": 246,
+              "frames_with_fp": 24
+            }
+          }
+        },
+        "person": {
+          "s42": {
+            "full": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 44,
+              "fp_pixels": 2,
+              "frames_with_fp": 2
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 44,
+              "fp_pixels": 46,
+              "frames_with_fp": 4
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_pair": {
+              "frames_without_class": 44,
+              "fp_pixels": 118,
+              "frames_with_fp": 7
+            }
+          }
+        },
+        "trunk": {
+          "s42": {
+            "full": {
+              "frames_without_class": 17,
+              "fp_pixels": 2068,
+              "frames_with_fp": 16
+            },
+            "full_pair": {
+              "frames_without_class": 17,
+              "fp_pixels": 4218,
+              "frames_with_fp": 17
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 17,
+              "fp_pixels": 1942,
+              "frames_with_fp": 17
+            },
+            "full_pair": {
+              "frames_without_class": 17,
+              "fp_pixels": 8747,
+              "frames_with_fp": 17
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 17,
+              "fp_pixels": 2041,
+              "frames_with_fp": 15
+            },
+            "full_pair": {
+              "frames_without_class": 17,
+              "fp_pixels": 8000,
+              "frames_with_fp": 17
+            }
+          }
+        },
+        "traffic-sign": {
+          "s42": {
+            "full": {
+              "frames_without_class": 16,
+              "fp_pixels": 146,
+              "frames_with_fp": 4
+            },
+            "full_pair": {
+              "frames_without_class": 16,
+              "fp_pixels": 2092,
+              "frames_with_fp": 16
+            }
+          },
+          "s123": {
+            "full": {
+              "frames_without_class": 16,
+              "fp_pixels": 322,
+              "frames_with_fp": 9
+            },
+            "full_pair": {
+              "frames_without_class": 16,
+              "fp_pixels": 1809,
+              "frames_with_fp": 14
+            }
+          },
+          "s2024": {
+            "full": {
+              "frames_without_class": 16,
+              "fp_pixels": 479,
+              "frames_with_fp": 11
+            },
+            "full_pair": {
+              "frames_without_class": 16,
+              "fp_pixels": 1788,
+              "frames_with_fp": 14
+            }
+          }
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 401222,
+          "fp": 206522,
+          "fn": 385993,
+          "P": 0.6601825768744735,
+          "R": 0.5096727069479113,
+          "IoU": 0.4037506905750717,
+          "pair_IoU": 0.3898748710662959,
+          "delta_IoU": -0.013875819508775755
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 18861,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "P": null,
+          "R": null,
+          "IoU": null,
+          "pair_IoU": null,
+          "delta_IoU": null
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 10798,
+          "fp": 93928,
+          "fn": 55283,
+          "P": 0.10310715581612971,
+          "R": 0.1634055174709826,
+          "IoU": 0.06748370404164766,
+          "pair_IoU": 0.03933681691654051,
+          "delta_IoU": -0.028146887125107156
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 1050,
+          "fp": 1925,
+          "fn": 134391,
+          "P": 0.35294117647058826,
+          "R": 0.007752453097658759,
+          "IoU": 0.007643812879460711,
+          "pair_IoU": 0.03671737645845139,
+          "delta_IoU": 0.02907356357899068
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 186051,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.00254923067859878,
+          "delta_IoU": 0.00254923067859878
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3546,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 63,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "pair_IoU": 0.0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 3455597,
+          "fp": 546635,
+          "fn": 1348645,
+          "P": 0.863417463055615,
+          "R": 0.7192803776329335,
+          "IoU": 0.645800118373119,
+          "pair_IoU": 0.6307511102136644,
+          "delta_IoU": -0.015049008159454647
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 22491,
+          "fp": 366385,
+          "fn": 214008,
+          "P": 0.057835916847529804,
+          "R": 0.0950997678637119,
+          "IoU": 0.03730568401218145,
+          "pair_IoU": 0.03937614948870742,
+          "delta_IoU": 0.002070465476525972
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 1135443,
+          "fp": 1332185,
+          "fn": 696321,
+          "P": 0.4601354012841482,
+          "R": 0.6198631483094984,
+          "IoU": 0.3588689324638292,
+          "pair_IoU": 0.35455850992748017,
+          "delta_IoU": -0.004310422536349057
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 10864,
+          "fp": 68569,
+          "fn": 105803,
+          "P": 0.13676935278788413,
+          "R": 0.0931197339436173,
+          "IoU": 0.058649506575395714,
+          "pair_IoU": 0.07537762052587989,
+          "delta_IoU": 0.016728113950484173
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 2911863,
+          "fp": 989108,
+          "fn": 957801,
+          "P": 0.7464456926237083,
+          "R": 0.7524847118509514,
+          "IoU": 0.5993001935468468,
+          "pair_IoU": 0.600891623940031,
+          "delta_IoU": 0.0015914303931842122
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 392912,
+          "fp": 1043965,
+          "fn": 338866,
+          "P": 0.27344859720073467,
+          "R": 0.5369278661014679,
+          "IoU": 0.22126625305576314,
+          "pair_IoU": 0.22253158417949162,
+          "delta_IoU": 0.0012653311237284803
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 660379,
+          "fp": 859051,
+          "fn": 648932,
+          "P": 0.43462285199054906,
+          "R": 0.5043713831167691,
+          "IoU": 0.304552007460009,
+          "pair_IoU": 0.2892815418353729,
+          "delta_IoU": -0.015270465624636076
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 25374,
+          "fp": 63972,
+          "fn": 155991,
+          "P": 0.2839970451950843,
+          "R": 0.1399057149946241,
+          "IoU": 0.10342508467944093,
+          "pair_IoU": 0.14625882946518667,
+          "delta_IoU": 0.04283374478574574
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 636932,
+          "fp": 565278,
+          "fn": 841276,
+          "P": 0.5298009499172358,
+          "R": 0.43088117504437806,
+          "IoU": 0.3116889472205829,
+          "pair_IoU": 0.3058683836089001,
+          "delta_IoU": -0.005820563611682761
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 33998,
+          "fp": 138763,
+          "fn": 122992,
+          "P": 0.1967921000688813,
+          "R": 0.21656156443085547,
+          "IoU": 0.11495403258800418,
+          "pair_IoU": 0.139767241161411,
+          "delta_IoU": 0.024813208573406825
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 3344,
+          "fp": 14492,
+          "fn": 75955,
+          "P": 0.18748598340435074,
+          "R": 0.04216951033430434,
+          "IoU": 0.035653740764039196,
+          "pair_IoU": 0.1459731747284093,
+          "delta_IoU": 0.11031943396437009
+        }
+      },
+      "mean_delta_IoU_excluding_sign": 0.00226187776439173
+    }
+  },
+  "four_weather_equal_weight": {
+    "full_mean_f2": 0.19483256419229744,
+    "pair_mean_f2": 0.20391569653415917,
+    "mean_delta_f2": 0.009083132341861724,
+    "historical_mean": 0.20385,
+    "pair_minus_historical": 6.569653415915144e-05,
+    "per_weather_delta_f2": [
+      0.011657171811012184,
+      0.004962694780289483,
+      0.011523256003664613,
+      0.008189406772480612
+    ],
+    "per_seed_delta_f2": [
+      0.014447862491031874,
+      0.0017792233805477495,
+      0.011022311154005537
+    ]
+  },
+  "verdict": {
+    "rule_1_dense_fog_pair_f2_ge_022087": {
+      "value": 0.2155736187519086,
+      "threshold": 0.22087,
+      "passed": false
+    },
+    "rule_2_dense_fog_paired_ci_lower_gt0": {
+      "delta": 0.011657171811012184,
+      "frame_ci95": [
+        0.008009030942604517,
+        0.015184232629940484
+      ],
+      "delta_ge_0010": true,
+      "sequence_ci95": [
+        0.005703931195322481,
+        0.016124155050899307
+      ],
+      "passed": true
+    },
+    "rule_3_four_weather_no_regression": {
+      "mean_delta": 0.009083132341861724,
+      "passed": true
+    },
+    "all_passed": false,
+    "decision": "FAIL_FULL_PAIR"
+  }
+}

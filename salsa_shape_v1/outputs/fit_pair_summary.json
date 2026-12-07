@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "weather": "dense_fog",
+  "split": "train/val",
+  "full_best_val_miou": 0.2995924378040219,
+  "shape_best_val_miou": 0.31445433608173656,
+  "delta": 0.014861898277714669,
+  "full_log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\train_full_s42.csv",
+  "shape_log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\train_shape_s42.csv",
+  "shared_init_sha256": "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb",
+  "shape_shared_sha256": "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb",
+  "shared_tensors_equal_at_init": true,
+  "init_checkpoint": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\init_full_s42.pth",
+  "device": "cuda"
+}

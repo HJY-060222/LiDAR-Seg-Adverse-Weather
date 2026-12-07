@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "weather": "dense_fog",
+  "split": "train+val (1 epoch)",
+  "batch": 8,
+  "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "seconds_per_epoch": 64.19,
+  "projected_50_epochs_hours": 0.89,
+  "peak_allocated_MiB": 2143.38,
+  "peak_reserved_MiB": 2642.0,
+  "device_available_MiB": 4360.0,
+  "device_total_MiB": 8187.5,
+  "best_val_miou": 0.07364690889534431,
+  "log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\bench_1epoch\\train_shape_s42.csv",
+  "gate": {
+    "within_5h": true,
+    "within_vram": true
+  },
+  "note": "若 projected_50_epochs_hours 显著 >5 或显存逼近 8188 MiB，改用静态预缓存或 SHAPE_CHUNK=2048 再开训。"
+}

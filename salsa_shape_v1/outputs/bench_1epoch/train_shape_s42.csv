@@ -1,0 +1,2 @@
+epoch,ce,l_pair,lambda,train_loss,val_global_miou,val_frame_miou,support_centers,active_pairs,residual_abs_mean,residual_p50,residual_p95,residual_p99,residual_max,residual_constant_bias,samples_16to15,samples_19to15,samples_19to18,samples_15to16,samples_15to19,samples_18to19,minutes
+0,2.36935,1.16854,0.0200,2.39272,0.073647,0.081184,10000170,153,0.655867,0.654765,0.689544,0.694842,1.673828,1,12356,12575,12575,13056,13056,12950,1.01

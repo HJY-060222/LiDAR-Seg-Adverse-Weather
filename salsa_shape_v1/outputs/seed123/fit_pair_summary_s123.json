@@ -1,0 +1,35 @@
+{
+  "seed": 123,
+  "weather": "dense_fog",
+  "split": "train/val",
+  "full_best_val_miou": 0.2928201883833216,
+  "full_pair_best_val_miou": 0.3219980642620605,
+  "delta_pair_minus_full": 0.029177875878738935,
+  "full_log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\seed123\\train_full_s123.csv",
+  "full_pair_log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\seed123\\train_full_pair_s123.csv",
+  "init_checkpoint": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_shape_v1\\outputs\\seed123\\init_full_s123.pth",
+  "shared_init_sha256": "d53b0722a5386ff8056dda1ca10f5556cbcb0e177ce1fa450a0c6663249042cd",
+  "shared_tensors_equal_at_init": true,
+  "legacy_baseline": {
+    "path": "E:\\大三\\论文\\Scratch_Experiment\\04_runs\\SALSA_s123",
+    "exists": true,
+    "reuse": "DEFAULT_NO: 无法逐字节复现 salsa_shape_v1 的共享初始化与 403 帧批次顺序",
+    "decision": "pair_train_fresh"
+  },
+  "frozen_protocol": {
+    "model": "SalsaNextLite 475060 params, no shape_head, bilinear upsample",
+    "input": "[range, intensity] 2ch",
+    "ce": "masked CE label20->0 ignore, label 1-19, pred0 penalized",
+    "pair": "3 pairs bidirectional, FP32 softplus(0.5+logitB-logitA), max256/dir",
+    "lam": "0->0.10 linear ramp first 5 epochs then fixed",
+    "optim": "AdamW lr=1e-3 wd=1e-4",
+    "sched": "CosineAnnealingLR T_max=50",
+    "epochs": 50,
+    "patience": 10,
+    "batch": 8,
+    "amp": "GradScaler(cuda)",
+    "selection": "dense_fog val 78 frames only",
+    "test_access": "forbidden"
+  },
+  "device": "cuda"
+}

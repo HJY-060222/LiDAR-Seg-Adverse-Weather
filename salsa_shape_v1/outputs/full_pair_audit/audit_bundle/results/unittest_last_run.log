@@ -1,0 +1,22 @@
+test_fp32_and_amp_update (test_shape.TestBackward.test_fp32_and_amp_update) ... ok
+test_cross_batch_same_pixel (test_shape.TestContinuousSupport.test_cross_batch_same_pixel) ... ok
+test_horizontal_seam_no_nan (test_shape.TestContinuousSupport.test_horizontal_seam_no_nan) ... ok
+test_ring_boundaries_and_chunk_equivalence (test_shape.TestContinuousSupport.test_ring_boundaries_and_chunk_equivalence) ... ok
+test_rings_disjoint_and_zero_fill (test_shape.TestGeometry.test_rings_disjoint_and_zero_fill) ... ok
+test_single_point_and_negative_idx (test_shape.TestGeometry.test_single_point_and_negative_idx) ... ok
+test_tie_order_stable (test_shape.TestGeometry.test_tie_order_stable) ... ok
+test_test_rejected (test_shape.TestNoTestAccess.test_test_rejected) ... ok
+test_offset_contract (test_shape.TestOffsets.test_offset_contract) ... ok
+test_lambda_ramp (test_shape.TestPairLoss.test_lambda_ramp) ... ok
+test_two_directions_and_skip (test_shape.TestPairLoss.test_two_directions_and_skip) ... ok
+test_perm_changes_geometry_keeps_support (test_shape.TestPermControl.test_perm_changes_geometry_keeps_support) ... ok
+test_residual_quantiles_present (test_shape.TestPermControl.test_residual_quantiles_present) ... ok
+test_xyz_vs_range (test_shape.TestRealFrameAlignment.test_xyz_vs_range) ... ok
+test_residual_id_mapping_and_ce_gradient (test_shape.TestResidualSemantics.test_residual_id_mapping_and_ce_gradient) ... ok
+test_target_ids_only (test_shape.TestZeroInit.test_target_ids_only) ... ok
+test_zero_residual_support_gate (test_shape.TestZeroInit.test_zero_residual_support_gate) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 8.450s
+
+OK

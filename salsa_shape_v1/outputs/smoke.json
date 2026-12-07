@@ -1,0 +1,15 @@
+{
+  "device": "cuda",
+  "full_params": 475060,
+  "shape_params": 477848,
+  "extra_params": 2788,
+  "zero_residual_maxdiff": 0.0,
+  "support_centers": 0,
+  "class_ids": {
+    "15": "vegetation",
+    "16": "trunk",
+    "18": "pole",
+    "19": "traffic-sign"
+  },
+  "smoke_passed": true
+}

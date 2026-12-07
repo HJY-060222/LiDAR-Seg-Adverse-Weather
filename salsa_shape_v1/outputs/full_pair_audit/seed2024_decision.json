@@ -1,0 +1,15 @@
+{
+  "seed": 2024,
+  "delta_global_pair_minus_full": 0.02151,
+  "delta_frame": 0.010006413613251908,
+  "frame_ci95": [
+    -0.0016898439791082896,
+    0.02121367477108571
+  ],
+  "n_seq_improve": 20,
+  "cond1_delta_ge_005": true,
+  "cond2_frame_positive": true,
+  "cond3_multiseq_improve": true,
+  "decision": "ENTER_SEED_2025",
+  "note": "按任务书 3.4 字面判据（与 part3_gate.py s123-decision 逐字一致）生成；通过则补 2025，未通过保存完整 CM 与日志停止，不临时改网络重跑。不访问 test。"
+}

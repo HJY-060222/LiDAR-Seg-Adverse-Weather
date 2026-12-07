@@ -1,0 +1,1506 @@
+{
+  "part": "Part 2 - full_pair 零重训深度复核 (seed 42)",
+  "seed": 42,
+  "protocol": {
+    "split": "dense_fog val",
+    "n_frames": 78,
+    "precision": "FP32",
+    "amp": false,
+    "tf32": false,
+    "batch": 1,
+    "mode": "eval",
+    "device": "cuda",
+    "metric_source": "in-script independent implementation (no metrics.py)",
+    "excluded_files": [
+      "frame_cm_*.json",
+      "signal_summary.json"
+    ],
+    "weight_keys": {
+      "full": 140,
+      "full_pair": 140,
+      "shape": 148
+    },
+    "shape_head_in_full": false,
+    "shape_head_in_full_pair": false
+  },
+  "check_2_1": {
+    "checks": {
+      "full": {
+        "expected": 0.29959,
+        "got": 0.29959,
+        "abs_diff": 3.94e-07,
+        "passed": true
+      },
+      "full_pair": {
+        "expected": 0.313771,
+        "got": 0.313771,
+        "abs_diff": 1.94e-07,
+        "passed": true
+      },
+      "delta_pair_minus_full": {
+        "expected": 0.014181,
+        "got": 0.014181,
+        "abs_diff": 2e-07,
+        "passed": true
+      }
+    },
+    "base_consistent": true,
+    "gm_full": 0.2995896061380021,
+    "gm_full_pair": 0.31377080621985787,
+    "delta": 0.01418120008185575,
+    "union_present_classes": {
+      "full": 17,
+      "full_pair": 17
+    },
+    "gt_present_classes": {
+      "full": 17,
+      "full_pair": 17
+    },
+    "gm_full_gt_definition": 0.2995896061380021,
+    "gm_full_pair_gt_definition": 0.31377080621985787,
+    "note": "任务书字面口径『gt[1:]>0』与历史口径『union>0』均列出。本数据上两者类数相同（gt=17, union=17）且 mIoU 完全一致 (0.299590)，故不存在口径分歧；一致性校验用 union>0 口径。"
+  },
+  "check_2_2": {
+    "table19": [
+      {
+        "id": 1,
+        "name": "car",
+        "support": 31974,
+        "full_pred_count": 35202,
+        "full_TP": 21367,
+        "full_FP": 13835,
+        "full_FN": 10607,
+        "full_P": 0.6069825578092154,
+        "full_R": 0.6682617126415212,
+        "full_IoU": 0.4664367264074745,
+        "pair_pred_count": 38399,
+        "pair_TP": 21390,
+        "pair_FP": 17009,
+        "pair_FN": 10584,
+        "pair_P": 0.5570457563999063,
+        "pair_R": 0.6689810471007693,
+        "pair_IoU": 0.4366821142028867,
+        "delta_IoU": -0.029754612204587805,
+        "identity_ok": true
+      },
+      {
+        "id": 2,
+        "name": "bicycle",
+        "support": 0,
+        "full_pred_count": 0,
+        "full_TP": 0,
+        "full_FP": 0,
+        "full_FN": 0,
+        "full_P": null,
+        "full_R": null,
+        "full_IoU": null,
+        "pair_pred_count": 0,
+        "pair_TP": 0,
+        "pair_FP": 0,
+        "pair_FN": 0,
+        "pair_P": null,
+        "pair_R": null,
+        "pair_IoU": null,
+        "delta_IoU": null,
+        "identity_ok": true
+      },
+      {
+        "id": 3,
+        "name": "motorcycle",
+        "support": 0,
+        "full_pred_count": 0,
+        "full_TP": 0,
+        "full_FP": 0,
+        "full_FN": 0,
+        "full_P": null,
+        "full_R": null,
+        "full_IoU": null,
+        "pair_pred_count": 0,
+        "pair_TP": 0,
+        "pair_FP": 0,
+        "pair_FN": 0,
+        "pair_P": null,
+        "pair_R": null,
+        "pair_IoU": null,
+        "delta_IoU": null,
+        "identity_ok": true
+      },
+      {
+        "id": 4,
+        "name": "truck",
+        "support": 8238,
+        "full_pred_count": 5201,
+        "full_TP": 1389,
+        "full_FP": 3812,
+        "full_FN": 6849,
+        "full_P": 0.2670640261488175,
+        "full_R": 0.16860888565185725,
+        "full_IoU": 0.11526970954356847,
+        "pair_pred_count": 924,
+        "pair_TP": 62,
+        "pair_FP": 862,
+        "pair_FN": 8176,
+        "pair_P": 0.0670995670995671,
+        "pair_R": 0.007526098567613498,
+        "pair_IoU": 0.006813186813186814,
+        "delta_IoU": -0.10845652273038166,
+        "identity_ok": true
+      },
+      {
+        "id": 5,
+        "name": "other-vehicle",
+        "support": 1043,
+        "full_pred_count": 1,
+        "full_TP": 0,
+        "full_FP": 1,
+        "full_FN": 1043,
+        "full_P": 0.0,
+        "full_R": 0.0,
+        "full_IoU": 0.0,
+        "pair_pred_count": 0,
+        "pair_TP": 0,
+        "pair_FP": 0,
+        "pair_FN": 1043,
+        "pair_P": null,
+        "pair_R": 0.0,
+        "pair_IoU": 0.0,
+        "delta_IoU": 0.0,
+        "identity_ok": true
+      },
+      {
+        "id": 6,
+        "name": "person",
+        "support": 502,
+        "full_pred_count": 0,
+        "full_TP": 0,
+        "full_FP": 0,
+        "full_FN": 502,
+        "full_P": null,
+        "full_R": 0.0,
+        "full_IoU": 0.0,
+        "pair_pred_count": 90,
+        "pair_TP": 0,
+        "pair_FP": 90,
+        "pair_FN": 502,
+        "pair_P": 0.0,
+        "pair_R": 0.0,
+        "pair_IoU": 0.0,
+        "delta_IoU": 0.0,
+        "identity_ok": true
+      },
+      {
+        "id": 7,
+        "name": "bicyclist",
+        "support": 77,
+        "full_pred_count": 0,
+        "full_TP": 0,
+        "full_FP": 0,
+        "full_FN": 77,
+        "full_P": null,
+        "full_R": 0.0,
+        "full_IoU": 0.0,
+        "pair_pred_count": 0,
+        "pair_TP": 0,
+        "pair_FP": 0,
+        "pair_FN": 77,
+        "pair_P": null,
+        "pair_R": 0.0,
+        "pair_IoU": 0.0,
+        "delta_IoU": 0.0,
+        "identity_ok": true
+      },
+      {
+        "id": 8,
+        "name": "motorcyclist",
+        "support": 189,
+        "full_pred_count": 0,
+        "full_TP": 0,
+        "full_FP": 0,
+        "full_FN": 189,
+        "full_P": null,
+        "full_R": 0.0,
+        "full_IoU": 0.0,
+        "pair_pred_count": 0,
+        "pair_TP": 0,
+        "pair_FP": 0,
+        "pair_FN": 189,
+        "pair_P": null,
+        "pair_R": 0.0,
+        "pair_IoU": 0.0,
+        "delta_IoU": 0.0,
+        "identity_ok": true
+      },
+      {
+        "id": 9,
+        "name": "road",
+        "support": 624791,
+        "full_pred_count": 604622,
+        "full_TP": 542075,
+        "full_FP": 62547,
+        "full_FN": 82716,
+        "full_P": 0.8965518952337163,
+        "full_R": 0.8676101288270798,
+        "full_IoU": 0.7886585639088775,
+        "pair_pred_count": 591734,
+        "pair_TP": 532845,
+        "pair_FP": 58889,
+        "pair_FN": 91946,
+        "pair_P": 0.9004806213602734,
+        "pair_R": 0.85283718875592,
+        "pair_IoU": 0.7793777790779312,
+        "delta_IoU": -0.009280784830946298,
+        "identity_ok": true
+      },
+      {
+        "id": 10,
+        "name": "parking",
+        "support": 7685,
+        "full_pred_count": 13962,
+        "full_TP": 162,
+        "full_FP": 13800,
+        "full_FN": 7523,
+        "full_P": 0.011602922217447357,
+        "full_R": 0.02108002602472349,
+        "full_IoU": 0.007540144286711659,
+        "pair_pred_count": 15923,
+        "pair_TP": 115,
+        "pair_FP": 15808,
+        "pair_FN": 7570,
+        "pair_P": 0.0072222571123532,
+        "pair_R": 0.014964216005204945,
+        "pair_IoU": 0.004895075128761759,
+        "delta_IoU": -0.0026450691579499004,
+        "identity_ok": true
+      },
+      {
+        "id": 11,
+        "name": "sidewalk",
+        "support": 108343,
+        "full_pred_count": 139341,
+        "full_TP": 58971,
+        "full_FP": 80370,
+        "full_FN": 49372,
+        "full_P": 0.42321355523499904,
+        "full_R": 0.5442991240781592,
+        "full_IoU": 0.31249039546825075,
+        "pair_pred_count": 148774,
+        "pair_TP": 58849,
+        "pair_FP": 89925,
+        "pair_FN": 49494,
+        "pair_P": 0.395559708013497,
+        "pair_R": 0.5431730707106135,
+        "pair_IoU": 0.29681542155062846,
+        "delta_IoU": -0.015674973917622292,
+        "identity_ok": true
+      },
+      {
+        "id": 12,
+        "name": "other-ground",
+        "support": 54924,
+        "full_pred_count": 54428,
+        "full_TP": 39814,
+        "full_FP": 14614,
+        "full_FN": 15110,
+        "full_P": 0.7314984934225032,
+        "full_R": 0.72489257883621,
+        "full_IoU": 0.5725502602893382,
+        "pair_pred_count": 55645,
+        "pair_TP": 39104,
+        "pair_FP": 16541,
+        "pair_FN": 15820,
+        "pair_P": 0.7027405876538773,
+        "pair_R": 0.7119656252275872,
+        "pair_IoU": 0.547176939760722,
+        "delta_IoU": -0.025373320528616183,
+        "identity_ok": true
+      },
+      {
+        "id": 13,
+        "name": "building",
+        "support": 185199,
+        "full_pred_count": 173051,
+        "full_TP": 132532,
+        "full_FP": 40519,
+        "full_FN": 52667,
+        "full_P": 0.7658551525272896,
+        "full_R": 0.7156194147916566,
+        "full_IoU": 0.587157426523361,
+        "pair_pred_count": 176787,
+        "pair_TP": 136327,
+        "pair_FP": 40460,
+        "pair_FN": 48872,
+        "pair_P": 0.7711370179934045,
+        "pair_R": 0.7361108861278949,
+        "pair_IoU": 0.6041283529573382,
+        "delta_IoU": 0.01697092643397724,
+        "identity_ok": true
+      },
+      {
+        "id": 14,
+        "name": "fence",
+        "support": 87542,
+        "full_pred_count": 108029,
+        "full_TP": 62128,
+        "full_FP": 45901,
+        "full_FN": 25414,
+        "full_P": 0.5751048329615196,
+        "full_R": 0.7096936327705559,
+        "full_IoU": 0.46557706286579287,
+        "pair_pred_count": 99792,
+        "pair_TP": 58279,
+        "pair_FP": 41513,
+        "pair_FN": 29263,
+        "pair_P": 0.5840047298380632,
+        "pair_R": 0.6657261657261657,
+        "pair_IoU": 0.45158265855642943,
+        "delta_IoU": -0.01399440430936344,
+        "identity_ok": true
+      },
+      {
+        "id": 15,
+        "name": "vegetation",
+        "support": 434775,
+        "full_pred_count": 431959,
+        "full_TP": 340608,
+        "full_FP": 91351,
+        "full_FN": 94167,
+        "full_P": 0.7885192807650726,
+        "full_R": 0.78341210971192,
+        "full_IoU": 0.6473886483465938,
+        "pair_pred_count": 405303,
+        "pair_TP": 321295,
+        "pair_FP": 84008,
+        "pair_FN": 113480,
+        "pair_P": 0.7927279097366662,
+        "pair_R": 0.7389914323500661,
+        "pair_IoU": 0.6193244574321055,
+        "delta_IoU": -0.028064190914488307,
+        "identity_ok": true
+      },
+      {
+        "id": 16,
+        "name": "trunk",
+        "support": 21222,
+        "full_pred_count": 6867,
+        "full_TP": 2207,
+        "full_FP": 4660,
+        "full_FN": 19015,
+        "full_P": 0.3213921654288627,
+        "full_R": 0.10399585335972104,
+        "full_IoU": 0.08527161734023646,
+        "pair_pred_count": 21320,
+        "pair_TP": 7617,
+        "pair_FP": 13703,
+        "pair_FN": 13605,
+        "pair_P": 0.3572701688555347,
+        "pair_R": 0.3589199886909811,
+        "pair_IoU": 0.21809591982820328,
+        "delta_IoU": 0.13282430248796684,
+        "identity_ok": true
+      },
+      {
+        "id": 17,
+        "name": "terrain",
+        "support": 980924,
+        "full_pred_count": 984761,
+        "full_TP": 846237,
+        "full_FP": 138524,
+        "full_FN": 134687,
+        "full_P": 0.8593323659243207,
+        "full_R": 0.862693745896726,
+        "full_IoU": 0.7559413210796749,
+        "pair_pred_count": 993943,
+        "pair_TP": 849345,
+        "pair_FP": 144598,
+        "pair_FN": 131579,
+        "pair_P": 0.8545208326835644,
+        "pair_R": 0.8658621870807525,
+        "pair_IoU": 0.7546231881740206,
+        "delta_IoU": -0.0013181329056543012,
+        "identity_ok": true
+      },
+      {
+        "id": 18,
+        "name": "pole",
+        "support": 16995,
+        "full_pred_count": 18020,
+        "full_TP": 6326,
+        "full_FP": 11694,
+        "full_FN": 10669,
+        "full_P": 0.35105438401775807,
+        "full_R": 0.3722271256251839,
+        "full_IoU": 0.22050263167067516,
+        "pair_pred_count": 12433,
+        "pair_TP": 5932,
+        "pair_FP": 6501,
+        "pair_FN": 11063,
+        "pair_P": 0.47711734899058955,
+        "pair_R": 0.3490438364224772,
+        "pair_IoU": 0.25246850527749404,
+        "delta_IoU": 0.03196587360681888,
+        "identity_ok": true
+      },
+      {
+        "id": 19,
+        "name": "traffic-sign",
+        "support": 12328,
+        "full_pred_count": 1307,
+        "full_TP": 871,
+        "full_FP": 436,
+        "full_FN": 11457,
+        "full_P": 0.6664116296863045,
+        "full_R": 0.07065217391304347,
+        "full_IoU": 0.06823879661548105,
+        "pair_pred_count": 15684,
+        "pair_TP": 7447,
+        "pair_FP": 8237,
+        "pair_FN": 4881,
+        "pair_P": 0.47481509818923745,
+        "pair_R": 0.6040720311486047,
+        "pair_IoU": 0.36212010697787506,
+        "delta_IoU": 0.293881310362394,
+        "identity_ok": true
+      }
+    ],
+    "sign_correction": {
+      "19": {
+        "name": "traffic-sign",
+        "full": {
+          "TP": 871,
+          "FP": 436,
+          "FN": 11457,
+          "P": 0.6664116296863045,
+          "R": 0.07065217391304347,
+          "IoU": 0.06823879661548105,
+          "top5_missed_as": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 4315
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 2639
+            },
+            {
+              "class_id": 4,
+              "name": "truck",
+              "count": 1502
+            },
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 1081
+            },
+            {
+              "class_id": 16,
+              "name": "trunk",
+              "count": 679
+            }
+          ],
+          "top5_false_from": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 144
+            },
+            {
+              "class_id": 4,
+              "name": "truck",
+              "count": 125
+            },
+            {
+              "class_id": 16,
+              "name": "trunk",
+              "count": 72
+            },
+            {
+              "class_id": 1,
+              "name": "car",
+              "count": 67
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 17
+            }
+          ]
+        },
+        "pair": {
+          "TP": 7447,
+          "FP": 8237,
+          "FN": 4881,
+          "P": 0.47481509818923745,
+          "R": 0.6040720311486047,
+          "IoU": 0.36212010697787506,
+          "top5_missed_as": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 1456
+            },
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 1324
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 567
+            },
+            {
+              "class_id": 16,
+              "name": "trunk",
+              "count": 451
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 394
+            }
+          ],
+          "top5_false_from": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 3257
+            },
+            {
+              "class_id": 4,
+              "name": "truck",
+              "count": 1426
+            },
+            {
+              "class_id": 1,
+              "name": "car",
+              "count": 1270
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 863
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 735
+            }
+          ]
+        }
+      },
+      "16": {
+        "name": "trunk",
+        "full": {
+          "TP": 2207,
+          "FP": 4660,
+          "FN": 19015,
+          "P": 0.3213921654288627,
+          "R": 0.10399585335972104,
+          "IoU": 0.08527161734023646,
+          "top5_missed_as": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 12879
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 3616
+            },
+            {
+              "class_id": 17,
+              "name": "terrain",
+              "count": 1315
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 465
+            },
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 373
+            }
+          ],
+          "top5_false_from": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 2615
+            },
+            {
+              "class_id": 19,
+              "name": "traffic-sign",
+              "count": 679
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 527
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 525
+            },
+            {
+              "class_id": 17,
+              "name": "terrain",
+              "count": 86
+            }
+          ]
+        },
+        "pair": {
+          "TP": 7617,
+          "FP": 13703,
+          "FN": 13605,
+          "P": 0.3572701688555347,
+          "R": 0.3589199886909811,
+          "IoU": 0.21809591982820328,
+          "top5_missed_as": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 7995
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 2692
+            },
+            {
+              "class_id": 17,
+              "name": "terrain",
+              "count": 1248
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 649
+            },
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 401
+            }
+          ],
+          "top5_false_from": [
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 9416
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 1654
+            },
+            {
+              "class_id": 18,
+              "name": "pole",
+              "count": 1123
+            },
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 474
+            },
+            {
+              "class_id": 19,
+              "name": "traffic-sign",
+              "count": 451
+            }
+          ]
+        }
+      },
+      "18": {
+        "name": "pole",
+        "full": {
+          "TP": 6326,
+          "FP": 11694,
+          "FN": 10669,
+          "P": 0.35105438401775807,
+          "R": 0.3722271256251839,
+          "IoU": 0.22050263167067516,
+          "top5_missed_as": [
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 3132
+            },
+            {
+              "class_id": 17,
+              "name": "terrain",
+              "count": 2188
+            },
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 1948
+            },
+            {
+              "class_id": 12,
+              "name": "other-ground",
+              "count": 977
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 597
+            }
+          ],
+          "top5_false_from": [
+            {
+              "class_id": 16,
+              "name": "trunk",
+              "count": 3616
+            },
+            {
+              "class_id": 19,
+              "name": "traffic-sign",
+              "count": 2639
+            },
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 1523
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 1325
+            },
+            {
+              "class_id": 4,
+              "name": "truck",
+              "count": 967
+            }
+          ]
+        },
+        "pair": {
+          "TP": 5932,
+          "FP": 6501,
+          "FN": 11063,
+          "P": 0.47711734899058955,
+          "R": 0.3490438364224772,
+          "IoU": 0.25246850527749404,
+          "top5_missed_as": [
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 3190
+            },
+            {
+              "class_id": 17,
+              "name": "terrain",
+              "count": 1989
+            },
+            {
+              "class_id": 16,
+              "name": "trunk",
+              "count": 1123
+            },
+            {
+              "class_id": 12,
+              "name": "other-ground",
+              "count": 1108
+            },
+            {
+              "class_id": 19,
+              "name": "traffic-sign",
+              "count": 863
+            }
+          ],
+          "top5_false_from": [
+            {
+              "class_id": 16,
+              "name": "trunk",
+              "count": 2692
+            },
+            {
+              "class_id": 13,
+              "name": "building",
+              "count": 1262
+            },
+            {
+              "class_id": 14,
+              "name": "fence",
+              "count": 731
+            },
+            {
+              "class_id": 15,
+              "name": "vegetation",
+              "count": 489
+            },
+            {
+              "class_id": 19,
+              "name": "traffic-sign",
+              "count": 394
+            }
+          ]
+        }
+      }
+    },
+    "fp_fn_claim_check": {
+      "claimed_full_FN": 11457,
+      "claimed_pair_FN": 5994,
+      "note": "原报告第5.2节 11457->5994 是否确为 FN：12328-871=11457、12328-6334=5994。独立复评确认 12328 为 traffic-sign 的 GT support（列和），11457 确为 full 的 FN。但 5994 对应的 TP=6334 与本轮 full_pair 的 TP 不一致——该数来自 shape 臂的val_report（shape TP≈6334），不是 full_pair；full_pair 真实 TP/FN 见下。",
+      "computed_full_support": 12328,
+      "computed_full_TP": 871,
+      "computed_full_FN": 11457,
+      "computed_pair_support": 12328,
+      "computed_pair_TP": 7447,
+      "computed_pair_FN": 4881,
+      "formula_full": 11457,
+      "formula_pair": 4881,
+      "full_claim_verified": true,
+      "pair_claim_5994_matches_full_pair": false
+    },
+    "exclude_traffic_sign": {
+      "full_pair_minus_full": {
+        "delta_mean_per_class": -0.003300056810677951,
+        "n_classes": 16,
+        "class_ids": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "drop_row_col_delta": -0.0038333671455688667,
+        "definition_mean": "每类 IoU(b)-IoU(a) 后对 union>0 且非 sign 的类求均值；保留跨类误报对这 16 类的 union 惩罚",
+        "definition_drop": "从混淆矩阵剔除 sign 整行整列（含 ignore 类 0）后重算 union>0 全局 mIoU 再相减；sign 与外类的双向误报被整体丢弃"
+      },
+      "shape_minus_full": {
+        "delta_mean_per_class": -0.0014302850665342658,
+        "n_classes": 16,
+        "class_ids": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "drop_row_col_delta": -0.0017804892963079189,
+        "definition_mean": "每类 IoU(b)-IoU(a) 后对 union>0 且非 sign 的类求均值；保留跨类误报对这 16 类的 union 惩罚",
+        "definition_drop": "从混淆矩阵剔除 sign 整行整列（含 ignore 类 0）后重算 union>0 全局 mIoU 再相减；sign 与外类的双向误报被整体丢弃"
+      },
+      "_match_minus_001434": {
+        "best": {
+          "pair": "shape_minus_full",
+          "method": "delta_mean_per_class",
+          "value": -0.00143,
+          "abs_diff": 4e-06
+        },
+        "all_candidates": [
+          {
+            "pair": "shape_minus_full",
+            "method": "delta_mean_per_class",
+            "value": -0.00143,
+            "abs_diff": 4e-06
+          },
+          {
+            "pair": "shape_minus_full",
+            "method": "drop_row_col_delta",
+            "value": -0.00178,
+            "abs_diff": 0.000346
+          },
+          {
+            "pair": "full_pair_minus_full",
+            "method": "delta_mean_per_class",
+            "value": -0.0033,
+            "abs_diff": 0.001866
+          },
+          {
+            "pair": "full_pair_minus_full",
+            "method": "drop_row_col_delta",
+            "value": -0.003833,
+            "abs_diff": 0.002399
+          }
+        ],
+        "note": "目标 -0.001434 来自先前 signal_summary 的 shape-full exact 口径，需核对归属"
+      }
+    }
+  },
+  "check_2_3": {
+    "F1_gt_present": {
+      "full_mean": 0.425061847717232,
+      "pair_mean": 0.4515905942085597,
+      "paired_mean_delta": 0.026528746491327564,
+      "bootstrap_seed": 20261207,
+      "bootstrap_n": 10000,
+      "ci95_low": 0.01241650687152919,
+      "ci95_high": 0.041721705071027425,
+      "n_pair_gt": 52,
+      "n_equal": 0,
+      "n_pair_lt": 26,
+      "quantiles": {
+        "min": -0.10820713283623534,
+        "p25": -0.007394830442609794,
+        "median": 0.015912705945722097,
+        "p75": 0.054195741353640386,
+        "max": 0.24536065088372805
+      }
+    },
+    "F2_union_present": {
+      "full_mean": 0.2865810198865297,
+      "pair_mean": 0.3040535647938161,
+      "paired_mean_delta": 0.01747254490728644,
+      "bootstrap_seed": 20261207,
+      "bootstrap_n": 10000,
+      "ci95_low": 0.0038062108323741652,
+      "ci95_high": 0.032210088612034275,
+      "n_pair_gt": 46,
+      "n_equal": 0,
+      "n_pair_lt": 32,
+      "quantiles": {
+        "min": -0.0941826461169254,
+        "p25": -0.018137975558514666,
+        "median": 0.015789574728065553,
+        "p75": 0.04071331003149487,
+        "max": 0.28284595793665385
+      }
+    },
+    "_historical_009852": {
+      "value": 0.009852,
+      "value_is_for_pair": "shape-minus-full",
+      "note": "原 val_report_s42.json 的 +0.009852 是 shape−full 的 frame delta（metrics.frame_miou，union>0 口径）。本脚本对比 full_pair−full，不是同一对，数值本就不同；metrics.frame_miou 的口径对应本脚本 F2。full_pair−full 的历史值见 value_pair（ablation_summary 实算）。",
+      "value_pair_full_pair_minus_full": 0.017408,
+      "matched": [
+        "F2_union_present",
+        0.017473
+      ]
+    }
+  },
+  "check_2_4": {
+    "sequence_table": [
+      {
+        "seq_id": "2018-02-12_09-34-22",
+        "n_frames": 4,
+        "overlap_with_train": false,
+        "sign_support": 48,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 23,
+        "sign_pair_IoU": 0.24210526315789474,
+        "trunk_support": 856,
+        "trunk_full_TP": 199,
+        "trunk_pair_TP": 393,
+        "local_delta_global": 0.016200343512442844,
+        "local_delta_frame": 0.010171322569123231,
+        "loo_delta_global": 0.0147417474962247,
+        "loo_delta_frame": 0.017867205574214173,
+        "contribution_ratio": -0.03952750198385165,
+        "sign_improved": true,
+        "trunk_improved": false
+      },
+      {
+        "seq_id": "2018-02-12_09-37-52",
+        "n_frames": 1,
+        "overlap_with_train": false,
+        "sign_support": 21,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 18,
+        "sign_pair_IoU": 0.2571428571428571,
+        "trunk_support": 795,
+        "trunk_full_TP": 106,
+        "trunk_pair_TP": 306,
+        "local_delta_global": 0.02447663833329286,
+        "local_delta_frame": 0.02447663833329286,
+        "loo_delta_global": 0.014171581507892383,
+        "loo_delta_frame": 0.01738158265500056,
+        "contribution_ratio": 0.0006782623408347798,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-08_08-10-40",
+        "n_frames": 11,
+        "overlap_with_train": true,
+        "sign_support": 4105,
+        "sign_full_TP": 627,
+        "sign_full_IoU": 0.1492501785289217,
+        "sign_pair_TP": 3007,
+        "sign_pair_IoU": 0.5665033911077618,
+        "trunk_support": 2227,
+        "trunk_full_TP": 279,
+        "trunk_pair_TP": 996,
+        "local_delta_global": 0.00904166515047028,
+        "local_delta_frame": 0.005427503613694373,
+        "loo_delta_global": 0.01506818867505455,
+        "loo_delta_frame": 0.019450089000264237,
+        "contribution_ratio": -0.06254679350682496,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-08_08-37-47",
+        "n_frames": 4,
+        "overlap_with_train": true,
+        "sign_support": 34,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 34,
+        "sign_pair_IoU": 0.2361111111111111,
+        "trunk_support": 38,
+        "trunk_full_TP": 10,
+        "trunk_pair_TP": 14,
+        "local_delta_global": -0.03005613872616969,
+        "local_delta_frame": 0.03270885449888794,
+        "loo_delta_global": 0.01604187431032289,
+        "loo_delta_frame": 0.016648960605037677,
+        "contribution_ratio": -0.13120710643154915,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-08_08-50-46",
+        "n_frames": 8,
+        "overlap_with_train": true,
+        "sign_support": 785,
+        "sign_full_TP": 2,
+        "sign_full_IoU": 0.0025284450063211127,
+        "sign_pair_TP": 373,
+        "sign_pair_IoU": 0.24347258485639686,
+        "trunk_support": 763,
+        "trunk_full_TP": 20,
+        "trunk_pair_TP": 166,
+        "local_delta_global": 0.017074345916657796,
+        "local_delta_frame": 0.030346419406320158,
+        "loo_delta_global": 0.01669890370168209,
+        "loo_delta_frame": 0.01600124496453964,
+        "contribution_ratio": -0.17753812126574783,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_14-30-29",
+        "n_frames": 5,
+        "overlap_with_train": true,
+        "sign_support": 2222,
+        "sign_full_TP": 5,
+        "sign_full_IoU": 0.00224517287831163,
+        "sign_pair_TP": 875,
+        "sign_pair_IoU": 0.3407320872274143,
+        "trunk_support": 8403,
+        "trunk_full_TP": 476,
+        "trunk_pair_TP": 2763,
+        "local_delta_global": 0.06771417647822661,
+        "local_delta_frame": 0.07170899977243234,
+        "loo_delta_global": 0.010684043352123362,
+        "loo_delta_frame": 0.01375771923159158,
+        "contribution_ratio": 0.24660513281995453,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_14-35-02",
+        "n_frames": 1,
+        "overlap_with_train": true,
+        "sign_support": 36,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 0,
+        "sign_pair_IoU": 0.0,
+        "trunk_support": 555,
+        "trunk_full_TP": 17,
+        "trunk_pair_TP": 114,
+        "local_delta_global": 0.01913560624306221,
+        "local_delta_frame": 0.01913560624306221,
+        "loo_delta_global": 0.015027562570491038,
+        "loo_delta_frame": 0.01745094670812042,
+        "contribution_ratio": -0.05968200742884755,
+        "sign_improved": false,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_14-50-14",
+        "n_frames": 6,
+        "overlap_with_train": true,
+        "sign_support": 2076,
+        "sign_full_TP": 177,
+        "sign_full_IoU": 0.08380681818181818,
+        "sign_pair_TP": 1204,
+        "sign_pair_IoU": 0.4654039427908775,
+        "trunk_support": 572,
+        "trunk_full_TP": 134,
+        "trunk_pair_TP": 297,
+        "local_delta_global": -0.01666451389425333,
+        "local_delta_frame": 0.00017263806081013744,
+        "loo_delta_global": 0.014799904678852449,
+        "loo_delta_frame": 0.01891420381115949,
+        "contribution_ratio": -0.04362850770213068,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_15-07-47",
+        "n_frames": 1,
+        "overlap_with_train": true,
+        "sign_support": 98,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 21,
+        "sign_pair_IoU": 0.16666666666666666,
+        "trunk_support": 484,
+        "trunk_full_TP": 0,
+        "trunk_pair_TP": 173,
+        "local_delta_global": 0.05197878643130596,
+        "local_delta_frame": 0.05197878643130596,
+        "loo_delta_global": 0.01410840653186557,
+        "loo_delta_frame": 0.017024411900480874,
+        "contribution_ratio": 0.0051331022459316575,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_15-09-31",
+        "n_frames": 3,
+        "overlap_with_train": true,
+        "sign_support": 0,
+        "sign_full_TP": 0,
+        "sign_full_IoU": null,
+        "sign_pair_TP": 0,
+        "sign_pair_IoU": 0.0,
+        "trunk_support": 62,
+        "trunk_full_TP": 0,
+        "trunk_pair_TP": 2,
+        "local_delta_global": -0.013360311729827046,
+        "local_delta_frame": -0.03435770561857099,
+        "loo_delta_global": 0.01313546900891538,
+        "loo_delta_frame": 0.019545754928320724,
+        "contribution_ratio": 0.07374066136182221,
+        "sign_improved": false,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_15-15-15",
+        "n_frames": 4,
+        "overlap_with_train": true,
+        "sign_support": 1280,
+        "sign_full_TP": 30,
+        "sign_full_IoU": 0.02214022140221402,
+        "sign_pair_TP": 933,
+        "sign_pair_IoU": 0.572744014732965,
+        "trunk_support": 1425,
+        "trunk_full_TP": 388,
+        "trunk_pair_TP": 830,
+        "local_delta_global": 0.10699063007265136,
+        "local_delta_frame": 0.07429214060027639,
+        "loo_delta_global": 0.01196438531142796,
+        "loo_delta_frame": 0.01440121541036804,
+        "contribution_ratio": 0.156320675093225,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_15-19-12",
+        "n_frames": 4,
+        "overlap_with_train": true,
+        "sign_support": 145,
+        "sign_full_TP": 4,
+        "sign_full_IoU": 0.027586206896551724,
+        "sign_pair_TP": 104,
+        "sign_pair_IoU": 0.5621621621621622,
+        "trunk_support": 0,
+        "trunk_full_TP": 0,
+        "trunk_pair_TP": 0,
+        "local_delta_global": 0.03618990931831251,
+        "local_delta_frame": -0.009910681380781605,
+        "loo_delta_global": 0.01399883992985973,
+        "loo_delta_frame": 0.018952719301236043,
+        "contribution_ratio": 0.01285928912527943,
+        "sign_improved": true,
+        "trunk_improved": false
+      },
+      {
+        "seq_id": "2018-10-29_15-25-20",
+        "n_frames": 3,
+        "overlap_with_train": true,
+        "sign_support": 251,
+        "sign_full_TP": 3,
+        "sign_full_IoU": 0.01195219123505976,
+        "sign_pair_TP": 243,
+        "sign_pair_IoU": 0.7864077669902912,
+        "trunk_support": 0,
+        "trunk_full_TP": 0,
+        "trunk_pair_TP": 0,
+        "local_delta_global": 0.09156748026186784,
+        "local_delta_frame": 0.14838546708474942,
+        "loo_delta_global": 0.013742779635951052,
+        "loo_delta_frame": 0.012236028020187972,
+        "contribution_ratio": 0.030915609636284418,
+        "sign_improved": true,
+        "trunk_improved": false
+      },
+      {
+        "seq_id": "2018-10-29_15-32-57",
+        "n_frames": 1,
+        "overlap_with_train": true,
+        "sign_support": 0,
+        "sign_full_TP": 0,
+        "sign_full_IoU": null,
+        "sign_pair_TP": 0,
+        "sign_pair_IoU": null,
+        "trunk_support": 1127,
+        "trunk_full_TP": 131,
+        "trunk_pair_TP": 615,
+        "local_delta_global": -0.016521794277503055,
+        "local_delta_frame": -0.016521794277503055,
+        "loo_delta_global": 0.013760642066809103,
+        "loo_delta_frame": 0.017914029831764156,
+        "contribution_ratio": 0.029656024357538842,
+        "sign_improved": false,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_15-37-43",
+        "n_frames": 1,
+        "overlap_with_train": true,
+        "sign_support": 74,
+        "sign_full_TP": 5,
+        "sign_full_IoU": 0.06756756756756757,
+        "sign_pair_TP": 67,
+        "sign_pair_IoU": 0.5447154471544715,
+        "trunk_support": 209,
+        "trunk_full_TP": 106,
+        "trunk_pair_TP": 169,
+        "local_delta_global": 0.03792949316694755,
+        "local_delta_frame": 0.03792949316694755,
+        "loo_delta_global": 0.014150665616853075,
+        "loo_delta_frame": 0.017206870254563522,
+        "contribution_ratio": 0.0021531650936750797,
+        "sign_improved": true,
+        "trunk_improved": false
+      },
+      {
+        "seq_id": "2018-10-29_15-46-53",
+        "n_frames": 6,
+        "overlap_with_train": true,
+        "sign_support": 335,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 233,
+        "sign_pair_IoU": 0.4213381555153707,
+        "trunk_support": 274,
+        "trunk_full_TP": 44,
+        "trunk_pair_TP": 94,
+        "local_delta_global": -0.003962689239705164,
+        "local_delta_frame": -0.031381704503677554,
+        "loo_delta_global": 0.01421199834177389,
+        "loo_delta_frame": 0.021543732358200063,
+        "contribution_ratio": -0.002171766827939068,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-10-29_15-53-13",
+        "n_frames": 3,
+        "overlap_with_train": true,
+        "sign_support": 49,
+        "sign_full_TP": 3,
+        "sign_full_IoU": 0.057692307692307696,
+        "sign_pair_TP": 32,
+        "sign_pair_IoU": 0.3516483516483517,
+        "trunk_support": 35,
+        "trunk_full_TP": 0,
+        "trunk_pair_TP": 0,
+        "local_delta_global": 0.04105868118151837,
+        "local_delta_frame": 0.029157360213513894,
+        "loo_delta_global": 0.012458323473094723,
+        "loo_delta_frame": 0.01700515229503735,
+        "contribution_ratio": 0.12149018410405014,
+        "sign_improved": true,
+        "trunk_improved": false
+      },
+      {
+        "seq_id": "2018-10-29_16-00-52",
+        "n_frames": 6,
+        "overlap_with_train": true,
+        "sign_support": 134,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 0,
+        "sign_pair_IoU": 0.0,
+        "trunk_support": 828,
+        "trunk_full_TP": 87,
+        "trunk_pair_TP": 162,
+        "local_delta_global": -0.002034905961469158,
+        "local_delta_frame": -0.016361141825130043,
+        "loo_delta_global": 0.016443976784387304,
+        "loo_delta_frame": 0.020292018801654488,
+        "contribution_ratio": -0.15956172181976916,
+        "sign_improved": false,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-12-14_15-27-11",
+        "n_frames": 4,
+        "overlap_with_train": false,
+        "sign_support": 635,
+        "sign_full_TP": 15,
+        "sign_full_IoU": 0.019305019305019305,
+        "sign_pair_TP": 280,
+        "sign_pair_IoU": 0.08711885500933417,
+        "trunk_support": 1638,
+        "trunk_full_TP": 45,
+        "trunk_pair_TP": 203,
+        "local_delta_global": -5.534267576379204e-06,
+        "local_delta_frame": 0.0023386948597504675,
+        "loo_delta_global": 0.016097344081824894,
+        "loo_delta_frame": 0.01829059085580187,
+        "contribution_ratio": -0.1351186069520851,
+        "sign_improved": true,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2018-12-17_06-30-54",
+        "n_frames": 1,
+        "overlap_with_train": false,
+        "sign_support": 0,
+        "sign_full_TP": 0,
+        "sign_full_IoU": 0.0,
+        "sign_pair_TP": 0,
+        "sign_pair_IoU": 0.0,
+        "trunk_support": 700,
+        "trunk_full_TP": 101,
+        "trunk_pair_TP": 176,
+        "local_delta_global": 0.010624103834994791,
+        "local_delta_frame": 0.010624103834994791,
+        "loo_delta_global": 0.015156220568275147,
+        "loo_delta_frame": 0.017561485700433088,
+        "contribution_ratio": -0.06875444114683184,
+        "sign_improved": false,
+        "trunk_improved": true
+      },
+      {
+        "seq_id": "2019-01-09_10-55-25",
+        "n_frames": 1,
+        "overlap_with_train": false,
+        "sign_support": 0,
+        "sign_full_TP": 0,
+        "sign_full_IoU": null,
+        "sign_pair_TP": 0,
+        "sign_pair_IoU": 0.0,
+        "trunk_support": 231,
+        "trunk_full_TP": 64,
+        "trunk_pair_TP": 144,
+        "local_delta_global": -0.008318664847236534,
+        "local_delta_frame": -0.008318664847236534,
+        "loo_delta_global": 0.014281240135400108,
+        "loo_delta_frame": 0.017807495683319186,
+        "contribution_ratio": -0.007054413799037793,
+        "sign_improved": false,
+        "trunk_improved": false
+      }
+    ],
+    "overlap_vs_clean": {
+      "overlap": {
+        "n_sequences": 16,
+        "n_frames": 67,
+        "full_global_miou": 0.31731354534072903,
+        "pair_global_miou": 0.3358366240429713,
+        "delta_global": 0.01852307870224229,
+        "full_frame_miou": 0.3017179658164501,
+        "pair_frame_miou": 0.3209125382900589,
+        "sign_full": {
+          "IoU": 0.07183015859696232,
+          "support": 11624
+        },
+        "sign_pair": {
+          "IoU": 0.41640857827382693,
+          "support": 11624
+        },
+        "trunk_full": {
+          "IoU": 0.08791893998441154,
+          "support": 17002
+        },
+        "trunk_pair": {
+          "IoU": 0.2555955235811351,
+          "support": 17002
+        }
+      },
+      "clean_no_overlap": {
+        "n_sequences": 5,
+        "n_frames": 11,
+        "full_global_miou": 0.2143798825711222,
+        "pair_global_miou": 0.22454236440231748,
+        "delta_global": 0.01016248183119528,
+        "full_frame_miou": 0.19438325831337844,
+        "pair_frame_miou": 0.20136708986215537,
+        "sign_full": {
+          "IoU": 0.01770956316410862,
+          "support": 704
+        },
+        "sign_pair": {
+          "IoU": 0.09298957126303592,
+          "support": 704
+        },
+        "trunk_full": {
+          "IoU": 0.07759529908091005,
+          "support": 4220
+        },
+        "trunk_pair": {
+          "IoU": 0.12337203432609793,
+          "support": 4220
+        }
+      }
+    },
+    "block_bootstrap": {
+      "seed": 20261207,
+      "n": 10000,
+      "delta_global_ci95": [
+        0.0048410706236459294,
+        0.028050911445549043
+      ],
+      "delta_frame_ci95": [
+        0.001097594192595013,
+        0.037041457362222106
+      ]
+    },
+    "gate": {
+      "loo_min_global": 0.010684043352123362,
+      "loo_all_positive": true,
+      "loo_min_ge_005": true,
+      "n_seq_with_sign_or_trunk_improve": 20,
+      "n_seq_need": 3,
+      "n_improve_ok": true,
+      "clean_group_reversal": false,
+      "clean_group_sign_support": 704,
+      "enter_part3": true,
+      "decision": "ENTER_PART3"
+    }
+  },
+  "redlines": {
+    "test_access": "forbidden (only dense_fog val read)",
+    "reloaded_weights_from_disk": true,
+    "no_training": true
+  }
+}

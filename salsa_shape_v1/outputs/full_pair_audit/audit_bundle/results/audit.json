@@ -1,0 +1,86 @@
+{
+  "seed": 42,
+  "weather": "dense_fog",
+  "split": "val",
+  "weight_sha256": "72e0eb1c27a1f74fbe6414ecc50e82eddb17b5a25855e2f558b681530c3a7684",
+  "support_coverage": {
+    "15": {
+      "support_rate": 0.6319,
+      "far_support_rate": 0.3228,
+      "total": 434775,
+      "far_total": 23253
+    },
+    "16": {
+      "support_rate": 0.5349,
+      "far_support_rate": 0.3809,
+      "total": 21222,
+      "far_total": 1331
+    },
+    "18": {
+      "support_rate": 0.4262,
+      "far_support_rate": 0.3389,
+      "total": 16995,
+      "far_total": 1015
+    },
+    "19": {
+      "support_rate": 0.565,
+      "far_support_rate": 0.7767,
+      "total": 12328,
+      "far_total": 994
+    }
+  },
+  "ideal_upper_bound": {
+    "base_global_miou": 0.2991588796884181,
+    "ideal_global_miou": 0.36072671225084335,
+    "gain": 0.06156783256242526,
+    "note": "冻结其他预测、仅把支持区内四目标类错误设为真值的宽松上界；非训练增益"
+  },
+  "pair_activation_train": {
+    "active_batches": 51,
+    "total_batches": 51,
+    "rate": 1.0,
+    "dir_samples": {
+      "16to15": 10258,
+      "15to16": 13056,
+      "19to15": 11869,
+      "15to19": 13056,
+      "19to18": 11869,
+      "18to19": 12363
+    },
+    "split": "train",
+    "batch_size": 8
+  },
+  "pair_activation": {
+    "active_batches": 10,
+    "total_batches": 10,
+    "rate": 1.0,
+    "split": "val",
+    "batch_size": 8
+  },
+  "xyz_range_alignment": {
+    "max_abs_error_m": 7.63e-06,
+    "n_checked": 2824091,
+    "threshold_m": 0.0001,
+    "passed": true,
+    "note": "gather 的 xyz 欧氏模长 vs npz range；来源 01_data .bin + 02_processed npz，val"
+  },
+  "topk_recall": {
+    "16": {
+      "support": 21222,
+      "top2": 0.6391,
+      "top3": 0.7735
+    },
+    "19": {
+      "support": 12328,
+      "top2": 0.0927,
+      "top3": 0.2866
+    },
+    "18": {
+      "support": 16995,
+      "top2": 0.4946,
+      "top3": 0.6098
+    }
+  },
+  "one_epoch_timing": "见 outputs/bench_1epoch.json（由 main.py bench-1epoch 实测）；若该文件不存在则为 MISSING，开训前必须补测",
+  "device": "cuda"
+}

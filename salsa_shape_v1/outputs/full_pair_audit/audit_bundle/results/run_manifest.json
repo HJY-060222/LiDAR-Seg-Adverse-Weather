@@ -1,0 +1,86 @@
+{
+  "exp_root": "E:/大三/论文/Scratch_Experiment",
+  "shape_out": "E:/大三/论文/Scratch_Experiment/03_code（2）/salsa_shape_v1/outputs",
+  "raw_root": "E:/大三/论文/Scratch_Experiment/01_data/SemanticSTF",
+  "legacy_code_only_for_parity": "E:/大三/论文/Scratch_Experiment/03_code",
+  "source_hashes": {
+    "models/salsa_full.py": {
+      "path": "E:/大三/论文/Scratch_Experiment/03_code（2）/salsa_shape_v1/models/salsa_full.py",
+      "sha256": "7f44ee8fbeb45550b1318d6af4b411069f11a4e2a021f0a436f4d29eec1b7a52"
+    },
+    "legacy_salsa_model.py": {
+      "path": "E:/大三/论文/Scratch_Experiment/03_code/salsa_model.py",
+      "sha256": "a79723fdea7637d68cf7d3ab62b386cd97be5481aeaf008522d3f5c7d639f1b0"
+    },
+    "legacy_s02_project_lidar.py": {
+      "path": "E:/大三/论文/Scratch_Experiment/03_code/s02_project_lidar.py",
+      "sha256": "d3cd9d34529866508603972226672c87f39d2537d59aa84b959c5f1679aba924"
+    },
+    "legacy_s23_train.py": {
+      "path": "E:/大三/论文/Scratch_Experiment/03_code/s23_train_method_baseline.py",
+      "sha256": "7a797deccc3814ef5e9417a6264f74e12337eec1934686bf43288bd67bb185c4"
+    }
+  },
+  "historical_weights": {
+    "42": {
+      "path": "E:/大三/论文/Scratch_Experiment/04_runs/SALSA_s42/best.pth",
+      "sha256": "72e0eb1c27a1f74fbe6414ecc50e82eddb17b5a25855e2f558b681530c3a7684"
+    },
+    "123": {
+      "path": "E:/大三/论文/Scratch_Experiment/04_runs/SALSA_s123/best.pth",
+      "sha256": "674e8403beebafb2f0bba2b32a339e1dce4a2221d4dca28689f0e327d9595bc1"
+    },
+    "2024": {
+      "path": "E:/大三/论文/Scratch_Experiment/04_runs/SALSA_s2024/best.pth",
+      "sha256": "85681cfd6b040c7a205e20131f50f6cc4ea4c383d312418aba852eb8bd91ccb1"
+    }
+  },
+  "split_sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+  "artifacts": {
+    "smoke.json": {
+      "present": true,
+      "sha256": "809f57406c15dbf7c28c62598a93dfcd73809036ac7cc80400854a7434008ea0"
+    },
+    "parity.json": {
+      "present": true,
+      "sha256": "04704dee6cc079a72258bf511656b774af1be716d8715ee09e460f3db033ada3"
+    },
+    "audit.json": {
+      "present": true,
+      "sha256": "12e9018468c4ad444786c5c3236a2d704d13fada2eb43d1cbeff46702ca5889e"
+    },
+    "audit_frames.json": {
+      "present": true,
+      "sha256": "54f45d9a5a9e6b52b4f067311e758f91cbb531c937cf1cc2021bc085268a4bb1"
+    },
+    "bench_1epoch.json": {
+      "present": true,
+      "sha256": "a8a2cb11af7acca72ce00b8a0a36a0d49d9f9bc2e2295d6771b111bc47b075f7"
+    },
+    "fit_pair_summary.json": {
+      "present": true,
+      "sha256": "602eeabddd1f2d18ef2b1a19eeac5ec83e4e1dd6b3fe28fba24815de1478a5ad"
+    },
+    "val_report_s42.json": {
+      "present": true,
+      "sha256": "080ce8f00c6a9bb3446b5430f68ddd20be22e887187b0a37b86382c33cb1c6e6"
+    },
+    "frame_cm_full_s42.json": {
+      "present": true,
+      "sha256": "fe96b2f8fb561977ff2fe30fea0f12a0fecda01d000744796ad6b8dde33187d7"
+    },
+    "frame_cm_shape_s42.json": {
+      "present": true,
+      "sha256": "b8f3b51490c25cb17ae958849aed81746b845108fc809fee46221bf96e2ac02b"
+    },
+    "failure_examples_full_s42.json": {
+      "present": true,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "failure_examples_shape_s42.json": {
+      "present": true,
+      "sha256": "75b27eba574a95fd35fce8f820ebea5ee91148de68ba68b4692fd757f9b4100e"
+    }
+  },
+  "note": "独立新版工程；旧源码仅 parity 只读引用；正常训练/验证不依赖旧 PYTHONPATH。"
+}

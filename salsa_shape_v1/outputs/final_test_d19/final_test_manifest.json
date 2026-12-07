@@ -1,0 +1,129 @@
+{
+  "part": "方向十九终考冻结清单",
+  "note": "只读生成；test 帧内容未访问；val 对拍通过后追加 validation 字段",
+  "frozen_weights": {
+    "s42_full": {
+      "path": "best_full_s42.pth",
+      "sha256": "8ec3c1f77e07668ba0420ea476e7a5f72ee96cc052cf5117fbb3242864f46f1b",
+      "bytes": 1953319
+    },
+    "s42_full_pair": {
+      "path": "ablation_full_pair/best_full_pair_s42.pth",
+      "sha256": "2d6e0d4cde63c213474649be752ae1fd920274d4a5b5689daa2c05330e8b2f82",
+      "bytes": 1953319
+    },
+    "s123_full": {
+      "path": "seed123/best_full_s123.pth",
+      "sha256": "89fc1ab435ca083d86f89c9d578852f9e629429f54992c58993c38e457d54150",
+      "bytes": 1953319
+    },
+    "s123_full_pair": {
+      "path": "seed123/best_full_pair_s123.pth",
+      "sha256": "0440035c03924f98f47c0cb0dc5519c934c8a763c65ad2efcfa6a0df66ee732c",
+      "bytes": 1953319
+    },
+    "s2024_full": {
+      "path": "seed2024/best_full_s2024.pth",
+      "sha256": "f0564562d52b1d9ae31a2c1acb6409eaf07414526bd051f5331ce6618b3f18db",
+      "bytes": 1953319
+    },
+    "s2024_full_pair": {
+      "path": "seed2024/best_full_pair_s2024.pth",
+      "sha256": "68494336ebf90ce32f603d795b27844c6902ae57b6eb59392600f562bf8ce822",
+      "bytes": 1953319
+    }
+  },
+  "legacy_reference": {
+    "s42": {
+      "path": "04_runs\\SALSA_s42\\best.pth",
+      "exists": true,
+      "sha256": "72e0eb1c27a1f74fbe6414ecc50e82eddb17b5a25855e2f558b681530c3a7684",
+      "reuse": "NO (read-only reference)"
+    },
+    "s123": {
+      "path": "04_runs\\SALSA_s123\\best.pth",
+      "exists": true,
+      "sha256": "674e8403beebafb2f0bba2b32a339e1dce4a2221d4dca28689f0e327d9595bc1",
+      "reuse": "NO (read-only reference)"
+    },
+    "s2024": {
+      "path": "04_runs\\SALSA_s2024\\best.pth",
+      "exists": true,
+      "sha256": "85681cfd6b040c7a205e20131f50f6cc4ea4c383d312418aba852eb8bd91ccb1",
+      "reuse": "NO (read-only reference)"
+    }
+  },
+  "splits": {
+    "dense_fog": {
+      "sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+      "n_train": 403,
+      "n_val": 78,
+      "n_test": 156
+    },
+    "light_fog": {
+      "sha256": "e2714739956cde3c1d7df68ed64a2c62d568c3a7ad655289aa5b18350c53d4fb",
+      "n_train": 397,
+      "n_val": 78,
+      "n_test": 156
+    },
+    "rain": {
+      "sha256": "e2879690ee2b9c6901b020c424d65c75f8d23363c524cd585cec6268486b4104",
+      "n_train": 66,
+      "n_val": 16,
+      "n_test": 32
+    },
+    "snow": {
+      "sha256": "5d329ccaf6e04be350d6f50a643c631c75add8fbdcce1e80215ed995db5b057f",
+      "n_train": 460,
+      "n_val": 78,
+      "n_test": 156
+    }
+  },
+  "code": {
+    "eval_script_sha256": "84350cef35ecfc19ab474ccce5f12b4cbfb92b41cfc46d5bd5ccdd578f9badea",
+    "summary_script_sha256": null
+  },
+  "constants": {
+    "bootstrap_seed": 20261207,
+    "n_bootstrap": 10000,
+    "class_names": {
+      "1": "car",
+      "2": "bicycle",
+      "3": "motorcycle",
+      "4": "truck",
+      "5": "other-vehicle",
+      "6": "person",
+      "7": "bicyclist",
+      "8": "motorcyclist",
+      "9": "road",
+      "10": "parking",
+      "11": "sidewalk",
+      "12": "other-ground",
+      "13": "building",
+      "14": "fence",
+      "15": "vegetation",
+      "16": "trunk",
+      "17": "terrain",
+      "18": "pole",
+      "19": "traffic-sign"
+    },
+    "n_classes": 20,
+    "f2_definition": "frame mIoU over union>0 classes in 1..19; y==20->0; mask&(y>0)",
+    "cm_axes": "raw_cm[pred, truth] on raw_mask; column 0 = predictions on y==0",
+    "inference": "FP32, AMP off, TF32 off, batch=1, eval(), no_grad()"
+  },
+  "weight_hash_vs_f2_npz": {
+    "s42": {
+      "full_hash_match": true,
+      "pair_hash_match": true
+    },
+    "s123": {
+      "full_hash_match": true,
+      "pair_hash_match": true
+    },
+    "s2024": {
+      "full_hash_match": true,
+      "pair_hash_match": true
+    }
+  }
+}

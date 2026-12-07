@@ -1,0 +1,109 @@
+{
+  "part": "开测前 val 对拍",
+  "tol_f2": 1e-06,
+  "tol_direct": 1e-10,
+  "checks": {
+    "s42_full": {
+      "f2": 0.2865810198865297,
+      "global_miou": 0.2995896061380021,
+      "max_abs_diff_f2_cm_vs_s08_direct": 1.1102230246251565e-16,
+      "passed_direct": true,
+      "sha256": "8ec3c1f77e07668ba0420ea476e7a5f72ee96cc052cf5117fbb3242864f46f1b"
+    },
+    "s42_full_pair": {
+      "f2": 0.3040535647938161,
+      "global_miou": 0.31377080621985787,
+      "max_abs_diff_f2_cm_vs_s08_direct": 1.1102230246251565e-16,
+      "passed_direct": true,
+      "sha256": "2d6e0d4cde63c213474649be752ae1fd920274d4a5b5689daa2c05330e8b2f82"
+    },
+    "s123_full": {
+      "f2": 0.29020685518973655,
+      "global_miou": 0.2928082774950292,
+      "max_abs_diff_f2_cm_vs_s08_direct": 5.551115123125783e-17,
+      "passed_direct": true,
+      "sha256": "89fc1ab435ca083d86f89c9d578852f9e629429f54992c58993c38e457d54150"
+    },
+    "s123_full_pair": {
+      "f2": 0.2936217181244578,
+      "global_miou": 0.32202813764270705,
+      "max_abs_diff_f2_cm_vs_s08_direct": 5.551115123125783e-17,
+      "passed_direct": true,
+      "sha256": "0440035c03924f98f47c0cb0dc5519c934c8a763c65ad2efcfa6a0df66ee732c"
+    },
+    "s2024_full": {
+      "f2": 0.2765658559848696,
+      "global_miou": 0.2932505482351727,
+      "max_abs_diff_f2_cm_vs_s08_direct": 1.1102230246251565e-16,
+      "passed_direct": true,
+      "sha256": "f0564562d52b1d9ae31a2c1acb6409eaf07414526bd051f5331ce6618b3f18db"
+    },
+    "s2024_full_pair": {
+      "f2": 0.2865722695981216,
+      "global_miou": 0.3147603865956089,
+      "max_abs_diff_f2_cm_vs_s08_direct": 1.1102230246251565e-16,
+      "passed_direct": true,
+      "sha256": "68494336ebf90ce32f603d795b27844c6902ae57b6eb59392600f562bf8ce822"
+    }
+  },
+  "paired_vs_three_seed": {
+    "s42": {
+      "f2": 0.017472544907286447,
+      "ref_f2": 0.017472544907286433,
+      "diff_f2": 1.3877787807814457e-17,
+      "global_miou": 0.01418120008185575,
+      "ref_global": 0.014181200081855694,
+      "diff_global": 5.551115123125783e-17,
+      "passed": true
+    },
+    "s123": {
+      "f2": 0.0034148629347212633,
+      "ref_f2": 0.0034148629347213488,
+      "diff_f2": 8.543513119185775e-17,
+      "global_miou": 0.029219860147677856,
+      "ref_global": 0.0292198601476778,
+      "diff_global": 5.551115123125783e-17,
+      "passed": true
+    },
+    "s2024": {
+      "f2": 0.010006413613251997,
+      "ref_f2": 0.010006413613251912,
+      "diff_f2": 8.500145032286355e-17,
+      "global_miou": 0.021509838360436184,
+      "ref_global": 0.02150983836043624,
+      "diff_global": 5.551115123125783e-17,
+      "passed": true
+    }
+  },
+  "seed42_abs_f2": {
+    "full_ref": 0.2865810198865297,
+    "full_got": 0.2865810198865297,
+    "full_ok": true,
+    "pair_ref": 0.3040535647938161,
+    "pair_got": 0.3040535647938161,
+    "pair_ok": true
+  },
+  "other_weather_val_read": {
+    "dense_fog": {
+      "n_val": 78,
+      "status": "OK"
+    },
+    "light_fog": {
+      "n_val": 78,
+      "bad": [],
+      "status": "OK"
+    },
+    "rain": {
+      "n_val": 16,
+      "bad": [],
+      "status": "OK"
+    },
+    "snow": {
+      "n_val": 78,
+      "bad": [],
+      "status": "OK"
+    }
+  },
+  "unlock_test": true,
+  "decision": "UNLOCK_TEST"
+}

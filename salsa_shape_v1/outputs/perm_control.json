@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "weather": "dense_fog",
+  "split": "val",
+  "global_miou_correct_geometry": 0.31445433608173656,
+  "global_miou_permuted_geometry": 0.31234669241129387,
+  "delta_correct_minus_permuted": 0.0021076436704426937,
+  "permutation_success_rate": 0.4228,
+  "permuted_centers": 1193952,
+  "eligible_centers": 2824091,
+  "note": "若正确几何不优于置换（delta<=0），不得宣称学到三维形状；圈内随意打乱邻居不算负对照，本命令置换整组 inner/outer 并保留 d1/计数/支持。"
+}

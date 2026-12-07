@@ -1,0 +1,24 @@
+# IDE / 编辑器
+.idea/
+*.iml
+.vscode/
+
+# Python 缓存与环境
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 大型训练产物（不入库）
+*.npz
+*.npy
+*.pth
+*.pt
+*.ckpt
+*.onnx
+outputs/val_logits_full/
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

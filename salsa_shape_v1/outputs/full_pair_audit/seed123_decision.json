@@ -1,0 +1,15 @@
+{
+  "seed": 123,
+  "delta_global_pair_minus_full": 0.02922,
+  "delta_frame": 0.003414862934721353,
+  "frame_ci95": [
+    -0.009561878055145993,
+    0.016224743755090035
+  ],
+  "n_seq_improve": 19,
+  "cond1_delta_ge_005": true,
+  "cond2_frame_positive": true,
+  "cond3_multiseq_improve": true,
+  "decision": "ENTER_SEED_2024",
+  "note": "通过则补 Seed 2024；未通过立即保存完整 CM 与日志停止，不临时改网络重跑"
+}

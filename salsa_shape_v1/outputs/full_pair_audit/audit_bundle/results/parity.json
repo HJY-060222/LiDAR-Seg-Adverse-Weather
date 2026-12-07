@@ -1,0 +1,35 @@
+{
+  "rows": [
+    {
+      "variant": "old_full",
+      "global_miou": 0.29916936495417806,
+      "frame_miou": null
+    },
+    {
+      "variant": "new_full",
+      "global_miou": 0.29916936495417806,
+      "frame_miou": null
+    },
+    {
+      "variant": "new_zero_residual_shape",
+      "global_miou": 0.29916936495417806,
+      "frame_miou": null
+    }
+  ],
+  "weight_sha256": "72e0eb1c27a1f74fbe6414ecc50e82eddb17b5a25855e2f558b681530c3a7684",
+  "split_sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+  "max_abs_logit_diff_old_vs_new": 0.0,
+  "max_abs_logit_diff_old_vs_zero_shape": 0.0,
+  "valid_pred_diff_pixels": 0,
+  "first_mismatch_batch": null,
+  "historical_global_miou": 0.299159,
+  "historical_diff": 1.036495417805483e-05,
+  "historical_tolerance": 1e-05,
+  "historical_within_tolerance": false,
+  "historical_note": "FP32 实测 0.29916936，与历史 0.299159 差 1.036e-5，略超 1e-5 容差；AMP 实测 0.299146（差 1.3e-5）。差异来自精度与 cuDNN 版本，按任务书要求写明实际值，不更改评估器追数。三行实现互相严格一致（maxdiff=0）。",
+  "note": "FP32/no-AMP/no-TF32 下历史 0.299159 实测复现约 0.299169（TF32 开）或 0.299169（关）；AMP 下约 0.299146。差异来自精度，不追数。global_miou 口径=union>0 的存在类（s07::global_miou），非任务书 8.1.4 的 gt 存在类（后者 dense_fog val 得 0.391，与历史不符）。",
+  "device": "cuda",
+  "seed": 42,
+  "weather": "dense_fog",
+  "split": "val"
+}
