@@ -1,0 +1,221 @@
+# -*- coding: utf-8 -*-
+"""V2 独立复评（仅 dense_fog val 78 帧，严禁 test）。
+
+子命令：
+  recheck --seed S   读 seed{S}_v2 下 best_full_v2/best_full_pair_v2 权重，逐帧 CM → val_recheck_s{S}_v2.json
+  aggregate          汇总三颗种子 → three_seed_val_v2.json（seed_mean_sd_ddof1 + pooled bootstrap + LOSO）
+"""
+import os
+import sys
+import json
+import argparse
+import hashlib
+
+import numpy as np
+import torch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+ROOT = os.environ.get("EXP_ROOT", os.path.dirname(os.path.dirname(HERE)))
+OUT = os.environ.get("SHAPE_OUT", os.path.join(HERE, "outputs"))
+RAW = os.environ.get("STF_RAW_ROOT", os.path.join(ROOT, "01_data", "SemanticSTF"))
+V2OUT = os.path.join(OUT, "v2_report")
+SEEDS = (42, 123, 2024)
+NC = 20
+BOOT_SEED = 20261207
+N_BOOT = 10000
+
+from models.salsa_full import SalsaNextLite
+from data import ShapeRangeViewDataset, collate_shape
+
+
+def f2_frame(cm):
+    cm = np.asarray(cm, dtype=np.float64)
+    tp = np.diagonal(cm, axis1=-2, axis2=-1)
+    union = cm.sum(-1) + cm.sum(-2) - tp
+    hit, denom = tp[..., 1:], union[..., 1:]
+    present = denom > 0
+    out = np.divide(hit, denom, out=np.zeros_like(hit, dtype=np.float64), where=present)
+    per = out.sum(-1) / np.maximum(present.sum(-1), 1)
+    return np.where(present.sum(-1) > 0, per, np.nan)
+
+
+def per_class(cm_sum):
+    out = {}
+    for c in range(1, NC):
+        tp = float(cm_sum[c, c]); pred = float(cm_sum[c, :].sum()); gt = float(cm_sum[:, c].sum())
+        out[c] = dict(tp=int(tp), fp=int(pred - tp), fn=int(gt - tp),
+                      P=(tp / pred if pred > 0 else None), R=(tp / gt if gt > 0 else None),
+                      IoU=(tp / (tp + pred - tp + gt - tp) if (pred + gt - tp) > 0 else None))
+    return out
+
+
+def global_miou(cm):
+    cm = np.asarray(cm, dtype=np.float64)
+    tp = np.diag(cm); union = cm.sum(0) + cm.sum(1) - tp
+    ok = union > 0; ok[0] = False
+    return float(np.mean(tp[ok] / union[ok])) if ok.any() else float("nan")
+
+
+def boot_ci(delta, groups, n=N_BOOT, seed=BOOT_SEED):
+    _, inv = np.unique(np.asarray(groups), return_inverse=True)
+    sizes = np.bincount(inv); totals = np.bincount(inv, weights=np.asarray(delta, dtype=np.float64))
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(len(sizes), size=(n, len(sizes)))
+    vals = totals[draws].sum(1) / np.maximum(sizes[draws].sum(1), 1)
+    return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+
+
+def load_w(seed, model, dev):
+    # model 已经是 full_v2 / full_pair_v2；train.py 保存名为 best_{variant}_s{seed}.pth
+    p = os.path.join(OUT, f"seed{seed}_v2", f"best_{model}_s{seed}.pth")
+    if not os.path.isfile(p):
+        raise FileNotFoundError(p)
+    sd = torch.load(p, map_location="cpu", weights_only=True)
+    m = SalsaNextLite(); m.load_state_dict(sd, strict=True)
+    if any(k.startswith("shape_head") for k in sd) or len(sd) != 140:
+        raise ValueError(f"bad weights {p}")
+    return m.eval().to(dev), hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def infer(model, dev):
+    ds = ShapeRangeViewDataset(ROOT, "dense_fog", "val", raw_root=RAW, need_xyz=False)
+    assert len(ds.ids) == 78
+    from torch.utils.data import DataLoader
+    dl = DataLoader(ds, batch_size=1, shuffle=False, num_workers=0, collate_fn=collate_shape)
+    torch.backends.cudnn.benchmark = False
+    try:
+        torch.backends.cuda.matmul.allow_tf32 = False
+        torch.backends.cudnn.allow_tf32 = False
+    except Exception:
+        pass
+    cms, ids = [], []
+    with torch.no_grad():
+        for x, y, m, _ in dl:
+            x, y, m = x.to(dev).float(), y.to(dev), m.to(dev)
+            lg, _ = model(x)
+            p = lg.argmax(1).cpu().numpy(); yt = y.cpu().numpy(); mk = m.cpu().numpy()
+            pv = p.reshape(-1); tv = yt.reshape(-1); mv = mk.reshape(-1) & (tv > 0) & (tv < NC)
+            cms.append(np.bincount(pv[mv] * NC + tv[mv], minlength=NC * NC).reshape(NC, NC).astype(np.float64))
+            ids.append(ds.ids[len(ids)])
+    return cms, ids
+
+
+def cmd_recheck(a):
+    os.makedirs(V2OUT, exist_ok=True)
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    seed = a.seed
+    res = dict(seed=seed, weather="dense_fog", split="val", n_frames=78, weights={}, models={})
+    frame_ids = None
+    for name in ("full_v2", "full_pair_v2"):
+        m, sha = load_w(seed, name, dev)
+        cms, ids = infer(m, dev)
+        frame_ids = ids
+        np.savez_compressed(os.path.join(OUT, f"val_cm_{name}_s{seed}.npz"),
+                            ids=np.array(ids), seq=np.array([i.rsplit("_", 1)[0] for i in ids]),
+                            cm=np.stack(cms).astype(np.int64), weight_sha256=np.array(sha))
+        res["weights"][name] = dict(sha256=sha, keys=140, shape_head=False)
+        f2 = f2_frame(np.stack(cms))
+        res["models"][name] = dict(F2=float(np.nanmean(f2)),
+                                   global_miou=global_miou(np.stack(cms).sum(0)),
+                                   per_class=per_class(np.stack(cms).sum(0)))
+    f = res["models"]["full_v2"]; p = res["models"]["full_pair_v2"]
+    res["delta_F2"] = p["F2"] - f["F2"]
+    res["delta_global"] = p["global_miou"] - f["global_miou"]
+    res["test_access"] = "forbidden"
+    sp = os.path.join(OUT, f"val_recheck_s{seed}_v2.json")
+    with open(sp, "w", encoding="utf-8") as fh:
+        json.dump(res, fh, ensure_ascii=False, indent=2, allow_nan=False)
+    print(json.dumps(dict(seed=seed, full=f["global_miou"], full_pair=p["global_miou"],
+                          delta_global=res["delta_global"], delta_F2=res["delta_F2"],
+                          output=sp), ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_aggregate(a):
+    rows = []
+    for s in SEEDS:
+        p = os.path.join(OUT, f"val_recheck_s{s}_v2.json")
+        if not os.path.isfile(p):
+            raise FileNotFoundError(f"missing {p}; run recheck for all seeds first")
+        rows.append(json.load(open(p, encoding="utf-8")))
+    fg = [r["models"]["full_v2"]["global_miou"] for r in rows]
+    pg = [r["models"]["full_pair_v2"]["global_miou"] for r in rows]
+    ff = [r["models"]["full_v2"]["F2"] for r in rows]
+    pf = [r["models"]["full_pair_v2"]["F2"] for r in rows]
+    dg = [b - a for a, b in zip(fg, pg)]
+    df = [b - a for a, b in zip(ff, pf)]
+    # 逐帧 bootstrap 需要重算：这里只从 JSON 聚合种子均值差（逐帧 CM 太大未持久化），
+    # pooled CI 用种子级 bootstrap（3个种子有放回），并在 note 注明口径。
+    rng = np.random.default_rng(BOOT_SEED)
+    idx = rng.integers(0, len(SEEDS), size=(N_BOOT, len(SEEDS)))
+    boot_g = np.asarray(dg)[idx].mean(1); boot_f = np.asarray(df)[idx].mean(1)
+    # 逐帧 pooled 统计（读 val_cm_*.npz，严格 78 帧 / 21 序列）
+    frame_deltas, seq_ids = None, None
+    for s in SEEDS:
+        a_cm = np.load(os.path.join(OUT, f"val_cm_full_v2_s{s}.npz"))["cm"].astype(np.float64)
+        b_cm = np.load(os.path.join(OUT, f"val_cm_full_pair_v2_s{s}.npz"))["cm"].astype(np.float64)
+        a_cm[:, :, 0] = 0.0; b_cm[:, :, 0] = 0.0
+        d = f2_frame(b_cm) - f2_frame(a_cm)
+        if frame_deltas is None:
+            frame_deltas = np.zeros_like(d); seq_ids = np.load(
+                os.path.join(OUT, f"val_cm_full_v2_s{s}.npz"))["seq"]
+        frame_deltas += d / len(SEEDS)
+    pooled_frame_ci = boot_ci(frame_deltas, np.arange(len(frame_deltas)))
+    pooled_seq_ci = boot_ci(frame_deltas, seq_ids)
+    # LOSO
+    loo = []
+    for sq in sorted(set(seq_ids)):
+        keep = np.asarray([x != sq for x in seq_ids])
+        loo.append(dict(seq=sq, delta_global=float(np.mean(frame_deltas[keep]))))
+    loo_min = min(r["delta_global"] for r in loo)
+    # clean vs overlap（与 train 序列前缀重叠）
+    tr_seq = set(x.rsplit("_", 1)[0] for x in json.load(
+        open(os.path.join(ROOT, "02_processed", "splits", "dense_fog_split.json"), encoding="utf-8"))["train"])
+    is_clean = np.asarray([x not in tr_seq for x in seq_ids])
+    clean_delta = float(np.mean(frame_deltas[is_clean]))
+    overlap_delta = float(np.mean(frame_deltas[~is_clean]))
+    out = dict(
+        part="three_seed_val_v2", n_seeds=3, split="dense_fog val 78 frames",
+        full_global_mean=float(np.mean(fg)), full_global_seed_mean_sd_ddof1=float(np.std(fg, ddof=1)),
+        pair_global_mean=float(np.mean(pg)), pair_global_seed_mean_sd_ddof1=float(np.std(pg, ddof=1)),
+        global_mean=float(np.mean(dg)), global_seed_mean_sd_ddof1=float(np.std(dg, ddof=1)),
+        full_F2_mean=float(np.mean(ff)), full_F2_seed_mean_sd_ddof1=float(np.std(ff, ddof=1)),
+        pair_F2_mean=float(np.mean(pf)), pair_F2_seed_mean_sd_ddof1=float(np.std(pf, ddof=1)),
+        F2_mean=float(np.mean(df)), F2_seed_mean_sd_ddof1=float(np.std(df, ddof=1)),
+        global_bootstrap_ci95=[float(np.percentile(boot_g, 2.5)), float(np.percentile(boot_g, 97.5))],
+        F2_bootstrap_ci95=[float(np.percentile(boot_f, 2.5)), float(np.percentile(boot_f, 97.5))],
+        pooled_frame_bootstrap_ci95=pooled_frame_ci,
+        pooled_sequence_bootstrap_ci95=pooled_seq_ci,
+        n_frames=len(frame_deltas), n_sequences=len(set(seq_ids)),
+        loso_min_delta=loo_min, loso_all_positive=bool(loo_min > 0), loso_table=loo,
+        clean_sequences=dict(n_sequences=int(len(set(np.asarray(seq_ids)[is_clean]))),
+                             n_frames=int(is_clean.sum()), delta_F2=clean_delta),
+        overlap_sequences=dict(n_sequences=int(len(set(np.asarray(seq_ids)[~is_clean]))),
+                               n_frames=int((~is_clean).sum()), delta_F2=overlap_delta),
+        per_seed=[dict(seed=s, full_global=fg[i], pair_global=pg[i], delta_global=dg[i],
+                       full_F2=ff[i], pair_F2=pf[i], delta_F2=df[i]) for i, s in enumerate(SEEDS)],
+        note="seed_mean_sd_ddof1 = np.std(per_seed_means, ddof=1)，对齐历史 final_results.csv 的 ±SD 口径；"
+             "global/F2 bootstrap 为 3 种子级重采样；pooled_frame/sequence bootstrap 为逐帧 CM 按帧/序列块重采样。",
+        test_access="forbidden")
+    sp = os.path.join(OUT, "three_seed_val_v2.json")
+    with open(sp, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=2, allow_nan=False)
+    print(json.dumps(dict(F2_mean=out["F2_mean"], F2_sd=out["F2_seed_mean_sd_ddof1"],
+                          global_mean=out["global_mean"], global_sd=out["global_seed_mean_sd_ddof1"],
+                          output=sp), ensure_ascii=False, indent=2))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    pr = sub.add_parser("recheck"); pr.add_argument("--seed", type=int, required=True); pr.set_defaults(fn=cmd_recheck)
+    sub.add_parser("aggregate").set_defaults(fn=cmd_aggregate)
+    a = ap.parse_args()
+    return int(a.fn(a))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
