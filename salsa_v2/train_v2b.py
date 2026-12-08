@@ -31,11 +31,26 @@ from data import ShapeRangeViewDataset, collate_shape
 from train import epoch_batches, iter_batches, build_dataset, build_loader, confusion_from_logits, global_miou, frame_miou
 from lovasz import lovasz_softmax_present
 
-INIT_FILE = os.path.join(OUT, "seed42_v2", "init_full_s42_v2.pth")
-# 注意：GPT 指令文档 §1.1 抄录的 init SHA 只有 63 位（漏一个 '6'），磁盘实测为 64 位；
-# 以磁盘与 fit_pair_summary_s42_v2.json 一致的 64 位值为准。
-EXPECT_INIT_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419"
-EXPECT_SHARED_SHA = "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb"
+# 三种子初始化权重与双哈希常量（GPT 指令 0.1.1，已与磁盘实测逐位核对 2026-12-08）
+# init_file_sha256  = init 文件字节 SHA256
+# shared_init_sha256 = 权重张量 SHA256（train_v2.py 逐字口径）
+SEED_SHA = {
+    42:   dict(file="0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419",
+               tensor="7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb"),
+    123:  dict(file="bbb56e49f97a09a2de756a4d79eb2d2b1822bb6f5bc0d44458672710b65e7470",
+               tensor="d53b0722a5386ff8056dda1ca10f5556cbcb0e177ce1fa450a0c6663249042cd"),
+    2024: dict(file="84ba2ae83603ee10d169386caa0a056128823c6dc6dba9d45cc274bc19e8eaa0",
+               tensor="757c053180fde48016b1da70262cc4f88f6cadeff9375007f23a3e1f3ef327fc"),
+}
+VALID_SEEDS = tuple(SEED_SHA.keys())
+
+
+def init_path_for(seed):
+    return os.path.join(OUT, f"seed{seed}_v2", f"init_full_s{seed}_v2.pth")
+
+
+def out_dir_for(seed):
+    return os.path.join(OUT, f"v2b_seed{seed}")
 
 CSV_HEADER = ["epoch", "ce", "l_lovasz", "lam_lovasz", "train_loss", "val_global_miou",
               "val_frame_miou", "peak_alloc_MiB", "peak_reserved_MiB", "minutes"]
@@ -59,16 +74,31 @@ def tensor_sha(sd):
 
 
 def train_one_lovasz_arm(seed, weather, batch, epochs, patience, lr, wd, out_dir, device, lam_lovasz, log_every=1):
+    if seed not in VALID_SEEDS:
+        raise ValueError(f"[ABORT] unsupported seed {seed}; expected {VALID_SEEDS}")
+    # 输出目录必须含 seed{S}，严禁写进 v2b_seed42/ 或其他种子目录
+    tag = f"seed{seed}"
+    if tag not in os.path.basename(os.path.normpath(out_dir)):
+        raise ValueError(f"[ABORT] out_dir must contain '{tag}': {out_dir}")
+    # 防覆盖：已有 best/summary/csv 的产物目录直接拒绝（红线：seed42_v2/v2b_seed42 只读）
+    exist = [os.path.join(out_dir, f) for f in (
+        f"best_full_lovasz_v2b_s{seed}.pth", f"fit_lovasz_summary_s{seed}_v2b.json",
+        f"train_full_lovasz_v2b_s{seed}.csv")]
+    if any(os.path.isfile(p) for p in exist):
+        raise FileExistsError(f"[ABORT] existing V2b outputs for seed {seed} would be overwritten: {exist}")
     os.makedirs(out_dir, exist_ok=True)
+    INIT_FILE = init_path_for(seed)
+    expect = SEED_SHA[seed]
     if not os.path.isfile(INIT_FILE):
         raise FileNotFoundError(INIT_FILE)
     init_sha = sha256(INIT_FILE)
-    if init_sha != EXPECT_INIT_SHA:
-        raise RuntimeError(f"[ABORT] init file SHA mismatch: {init_sha} != {EXPECT_INIT_SHA}")
+    if init_sha != expect["file"]:
+        raise RuntimeError(f"[ABORT] init file SHA mismatch: {init_sha} != {expect['file']}")
     sd_init = torch.load(INIT_FILE, map_location="cpu", weights_only=True)
     shared_sha = tensor_sha(sd_init)
-    if shared_sha != EXPECT_SHARED_SHA:
-        raise RuntimeError(f"[ABORT] shared init SHA mismatch: {shared_sha} != {EXPECT_SHARED_SHA}")
+    if shared_sha != expect["tensor"]:
+        raise RuntimeError(f"[ABORT] shared init SHA mismatch: {shared_sha} != {expect['tensor']}")
+    print(f"[V2b seed {seed}] init OK file={init_sha[:16]} tensor={shared_sha[:16]} out={out_dir}", flush=True)
 
     need_xyz = False  # V2b 不用 xyz/geometry/support/pair
     tr_ds = build_dataset(ROOT, weather, "train", need_xyz, batch, seed, RAW)
@@ -187,8 +217,12 @@ def main():
     ap.add_argument("--wd", type=float, default=1e-4)
     ap.add_argument("--lam-lovasz", type=float, default=0.5)
     ap.add_argument("--device", default="cuda")
-    ap.add_argument("--out-dir", default=os.path.join(OUT, "v2b_seed42"))
+    ap.add_argument("--out-dir", default="")
     a = ap.parse_args()
+    if a.seed not in VALID_SEEDS:
+        raise SystemExit(f"[ABORT] unsupported seed {a.seed}; expected {VALID_SEEDS}")
+    if not a.out_dir:
+        a.out_dir = out_dir_for(a.seed)   # --seed S -> outputs/v2b_seed{S}/
     dev = a.device if torch.cuda.is_available() else "cpu"
     return train_one_lovasz_arm(a.seed, a.weather, a.batch, a.epochs, a.patience,
                                 a.lr, a.wd, a.out_dir, dev, a.lam_lovasz)

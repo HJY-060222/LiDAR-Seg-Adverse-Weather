@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "mode": "zero_retrain_reverify",
+  "F2": 0.33237729327236787,
+  "global_miou": 0.3278655033249595,
+  "expect_F2": 0.33237729327236787,
+  "expect_global_miou": 0.3278655033249595,
+  "reproduced": true,
+  "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+  "test_access": "forbidden",
+  "full_v2": {
+    "F2": 0.30148096011381564,
+    "global_miou": 0.3022442564896816
+  },
+  "full_pair_v2": {
+    "F2": 0.30175995750421447,
+    "global_miou": 0.3267620326549851
+  },
+  "full_lovasz_v2b": {
+    "F2": 0.33237729327236787,
+    "global_miou": 0.3278655033249595
+  }
+}

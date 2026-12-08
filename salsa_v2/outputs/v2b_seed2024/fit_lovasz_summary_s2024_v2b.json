@@ -1,0 +1,29 @@
+{
+  "seed": 2024,
+  "weather": "dense_fog",
+  "variant": "full_lovasz_v2b",
+  "lam_lovasz": 0.5,
+  "best_val_miou": 0.3244506352559368,
+  "init_file": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\seed2024_v2\\init_full_s2024_v2.pth",
+  "init_file_sha256": "84ba2ae83603ee10d169386caa0a056128823c6dc6dba9d45cc274bc19e8eaa0",
+  "shared_init_sha256": "757c053180fde48016b1da70262cc4f88f6cadeff9375007f23a3e1f3ef327fc",
+  "params": 475060,
+  "protocol": {
+    "model": "SalsaNextLite 475060 params, no shape_head",
+    "input": "[range,intensity] 2ch",
+    "loss": "CE + 0.5*Lovasz present-only FP32",
+    "optim": "AdamW lr=1e-3 wd=1e-4",
+    "sched": "CosineAnnealingLR T_max=50",
+    "epochs": 50,
+    "patience": 10,
+    "batch": 8,
+    "amp": "GradScaler",
+    "shuffle": "per-epoch randperm seed*1000+ep",
+    "drop_last": true,
+    "selection": "val_global_miou",
+    "test_access": "forbidden"
+  },
+  "seconds": 703.550190448761,
+  "log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v2b_seed2024\\train_full_lovasz_v2b_s2024.csv",
+  "output": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v2b_seed2024"
+}

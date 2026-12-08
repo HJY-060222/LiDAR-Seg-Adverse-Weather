@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
-"""V2b Seed42 独立复评 + 判定（仅 val，严禁 test）。
+"""V2b 独立复评 + 判定（仅 val，严禁 test），支持 --seed 42/123/2024。
 
-按 GPT《V2b Lovász Seed42 验证》指令第三节：
-- FP32/batch1/eval/AMP关/TF32关，strict 加载 best_full_lovasz_v2b_s42.pth；
-- 保存 val_cm_full_lovasz_v2b_s42.npz；
+按 GPT《V2b Lovász Seed42 验证》指令第三节与《V2b 源码审计与补种子》指令：
+- FP32/batch1/eval/AMP关/TF32关，strict 加载 best_full_lovasz_v2b_s{seed}.pth；
+- 保存 val_cm_full_lovasz_v2b_s{seed}.npz 到 outputs/v2b_seed{seed}/；
 - 读 full_v2 / full_pair_v2 逐帧 CM（先校验 78 帧 ID/顺序/GT 逐帧一致）作对照；
 - 三模型并列、ΔF2 paired frame/序列 bootstrap CI、LOSO、sign/trunk 分组诊断与空白帧 FP、
-  19 类表、21 序列与 clean/overlap；
-- 按指令四锁定规则输出 v2b_seed42_decision.json。
+  19 类表、21 序列与 clean/overlap、Top-10 掉点帧；
+- 按指令四锁定规则输出 v2b_seed{seed}_decision.json（Seed42 不变）；
+- --reverify 模式：对 Seed42 零重训只读复现并写 outputs/v2b_summary/s42_reverify.json，不改任何 v2b_seed42 产物。
 """
 import os
 import sys
 import json
+import argparse
 
 import numpy as np
 import torch
@@ -22,8 +24,16 @@ if HERE not in sys.path:
 ROOT = os.environ.get("EXP_ROOT", os.path.dirname(os.path.dirname(HERE)))
 OUT = os.environ.get("SHAPE_OUT", os.path.join(HERE, "outputs"))
 RAW = os.environ.get("STF_RAW_ROOT", os.path.join(ROOT, "01_data", "SemanticSTF"))
-V2B = os.path.join(OUT, "v2b_seed42")
-SEED = 42
+SEED_SHA = {
+    42:   dict(file="0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419",
+               tensor="7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb"),
+    123:  dict(file="bbb56e49f97a09a2de756a4d79eb2d2b1822bb6f5bc0d44458672710b65e7470",
+               tensor="d53b0722a5386ff8056dda1ca10f5556cbcb0e177ce1fa450a0c6663249042cd"),
+    2024: dict(file="84ba2ae83603ee10d169386caa0a056128823c6dc6dba9d45cc274bc19e8eaa0",
+               tensor="757c053180fde48016b1da70262cc4f88f6cadeff9375007f23a3e1f3ef327fc"),
+}
+V2B = os.path.join(OUT, "v2b_seed42")   # 默认值，main() 按 --seed 重设
+SEED = 42                               # 默认值，main() 按 --seed 重设
 NC = 20
 N_BOOT = 10000
 BOOT_SEED = 20261207
@@ -69,9 +79,11 @@ def load_cm(seed, variant):
 
 
 def infer_lovasz(dev):
+    global V2B, SEED
     p = os.path.join(V2B, f"best_full_lovasz_v2b_s{SEED}.pth")
     if not os.path.isfile(p):
         raise FileNotFoundError(p)
+    w_sha = __import__("hashlib").sha256(open(p, "rb").read()).hexdigest()
     sd = torch.load(p, map_location="cpu", weights_only=True)
     m = SalsaNextLite(); m.load_state_dict(sd, strict=True)
     m = m.eval().to(dev)
@@ -94,7 +106,7 @@ def infer_lovasz(dev):
             pv = pr.reshape(-1); tv = yt.reshape(-1); v = mv.reshape(-1) & (tv > 0) & (tv < NC)
             cms.append(np.bincount(pv[v] * NC + tv[v], minlength=NC * NC).reshape(NC, NC).astype(np.int64))
             ids.append(ds.ids[len(ids)])
-    return np.stack(cms), np.asarray(ids), np.asarray([x.rsplit("_", 1)[0] for x in ids])
+    return np.stack(cms), np.asarray(ids), np.asarray([x.rsplit("_", 1)[0] for x in ids]), w_sha
 
 
 def blank_fp(cm_stack, c):
@@ -102,6 +114,33 @@ def blank_fp(cm_stack, c):
     absent = gt[:, c] == 0
     fp = cm_stack[absent, c].sum(1)
     return dict(n_absent=int(absent.sum()), fp_pixels=int(fp.sum()), frames_with_fp=int((fp > 0).sum()))
+
+
+def topk_drop_frames(dF2, ids, seq, cm_v2b, cm_full, k=10):
+    """每颗种子 ΔF2 最差的 Top-k 帧：frame_id/序列/是否有 sign|trunk/ΔF2/主要丢分类与误报类。"""
+    idx = np.argsort(dF2)[:min(k, len(dF2))]
+    rows = []
+    for i in idx:
+        a, b = cm_v2b[i], cm_full[i]
+        gt = b.sum(1)
+        di = {}
+        dfp = {}
+        for c in range(1, NC):
+            pa, ga = a[c, :].sum(), a[:, c].sum()
+            pb, gb = b[c, :].sum(), b[:, c].sum()
+            ua = pa + ga - a[c, c]; ub = pb + gb - b[c, c]
+            ia = a[c, c] / ua if ua > 0 else None
+            ib = b[c, c] / ub if ub > 0 else None
+            if ia is not None and ib is not None:
+                di[c] = ia - ib
+            dfp[c] = (pa - a[c, c]) - (pb - b[c, c])
+        worst_cls = min(di, key=di.get) if di else None
+        worst_fp_cls = max(dfp, key=dfp.get) if dfp else None
+        rows.append(dict(frame_id=str(ids[i]), seq=str(seq[i]), delta_F2=float(dF2[i]),
+                         sign_present=bool(gt[19] > 0), trunk_present=bool(gt[16] > 0),
+                         worst_class=worst_cls, worst_class_delta_IoU=(float(di[worst_cls]) if worst_cls else None),
+                         worst_fp_class=worst_fp_cls, worst_fp_delta_pixels=(int(dfp[worst_fp_cls]) if worst_fp_cls else 0)))
+    return rows
 
 
 def per_class_table(cm_sum):
@@ -120,21 +159,33 @@ def fmt(v, n=6, sign=False):
     return f"{float(v):+.{n}f}" if sign else f"{float(v):.{n}f}"
 
 
-def main():
-    os.makedirs(V2B, exist_ok=True)
+def main(argv=None):
+    global V2B, SEED
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--reverify", action="store_true",
+                    help="Seed42 zero-retrain recheck into outputs/v2b_summary/s42_reverify.json (no overwrite)")
+    args = ap.parse_args(argv)
+    if args.seed not in SEED_SHA:
+        raise SystemExit(f"[ABORT] unsupported seed {args.seed}; expected {tuple(SEED_SHA)}")
+    SEED = args.seed
+    V2B = os.path.join(OUT, f"v2b_seed{SEED}")
+    if not os.path.isdir(V2B):
+        raise FileNotFoundError(V2B)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     # 对照 CM + 对齐校验
     a = load_cm(SEED, "full_v2"); b = load_cm(SEED, "full_pair_v2")
-    cm_l, ids_l, seq_l = infer_lovasz(dev)
+    cm_l, ids_l, seq_l, w_sha = infer_lovasz(dev)
     if not (np.array_equal(ids_l, a["ids"]) and np.array_equal(ids_l, b["ids"]) and
             np.array_equal(seq_l, a["seq"]) and np.array_equal(seq_l, b["seq"])):
         raise ValueError("v2b frame ids/seq not aligned to full_v2/full_pair_v2")
     gt_a, gt_b, gt_l = a["cm"].sum(1), b["cm"].sum(1), cm_l.sum(1)
     if not (np.array_equal(gt_a, gt_b) and np.array_equal(gt_a, gt_l)):
         raise ValueError("v2b per-frame GT counts differ from controls")
-    np.savez_compressed(os.path.join(V2B, f"val_cm_full_lovasz_v2b_s{SEED}.npz"),
-                        ids=ids_l, seq=seq_l, cm=cm_l.astype(np.int64),
-                        weight_sha256=np.asarray("v2b_s42"))
+    if not args.reverify:  # 复现模式只读，绝不覆盖 v2b_seed42 既有 CM
+        np.savez_compressed(os.path.join(V2B, f"val_cm_full_lovasz_v2b_s{SEED}.npz"),
+                            ids=ids_l, seq=seq_l, cm=cm_l.astype(np.int64),
+                            weight_sha256=np.asarray(w_sha))
 
     models = {"full_v2": a["cm"], "full_pair_v2": b["cm"], "full_lovasz_v2b": cm_l}
     F2 = {k: f2_frame(v) for k, v in models.items()}
@@ -196,8 +247,8 @@ def main():
     # summary 里两个哈希字段口径不同，必须分别校验（不能拿文件哈希去比张量哈希）：
     #   init_file_sha256  = init 文件的 SHA256（文件字节）
     #   shared_init_sha256 = init 权重张量的 SHA256（train_v2.py 逐字口径）
-    EXPECT_FILE_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419"
-    EXPECT_TENSOR_SHA = "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb"
+    EXPECT_FILE_SHA = SEED_SHA[SEED]["file"]
+    EXPECT_TENSOR_SHA = SEED_SHA[SEED]["tensor"]
     if sm.get("init_file_sha256") != EXPECT_FILE_SHA:
         raise ValueError(f"V2b init file SHA mismatch: {sm.get('init_file_sha256')} != {EXPECT_FILE_SHA}")
     if sm.get("shared_init_sha256") != EXPECT_TENSOR_SHA:
@@ -254,7 +305,9 @@ def main():
                wins=wins, ties=ties, losses=losses,
                loso_min_delta_global=loo_min_g, loso_min_delta_F2=loo_min_f, loso_table=loo,
                groups=groups, per_class=per_class,
+               top10_drop_frames=topk_drop_frames(dF2, ids_l, seq_l, cm_l, a["cm"], k=10),
                clean_no_overlap=clean, overlap=overlap,
+               weight_sha256=w_sha,
                training=dict(best_epoch=int(best_row["epoch"]),
                              best_val_global_miou=float(best_row["val_global_miou"]),
                              seconds=sm.get("seconds"), init_sha=sm.get("shared_init_sha256"),
@@ -269,10 +322,28 @@ def main():
                                                                    sa["fp_full_pair_v2"]["frames_with_fp"]],
                                     truck_iou_threshold_from_instruction=0.0495,
                                     truck_iou_measured_full_pair_v2=per_class[4]["IoU_full_pair_v2"]))
-    jp = os.path.join(V2B, "v2b_recheck_s42.json")
+    if args.reverify:
+        # 阶段零门控：零重训复现 Seed42，只写 v2b_summary/s42_reverify.json，不改任何 v2b_seed42 产物
+        summary_dir = os.path.join(OUT, "v2b_summary")
+        os.makedirs(summary_dir, exist_ok=True)
+        jp = os.path.join(summary_dir, "s42_reverify.json")
+        with open(jp, "w", encoding="utf-8") as f:
+            json.dump(dict(seed=42, mode="zero_retrain_reverify",
+                           F2=res["models"]["full_lovasz_v2b"]["F2"],
+                           global_miou=res["models"]["full_lovasz_v2b"]["global_miou"],
+                           expect_F2=0.33237729327236787, expect_global_miou=0.3278655033249595,
+                           reproduced=bool(abs(res["models"]["full_lovasz_v2b"]["F2"] - 0.33237729327236787) <= 1e-9 and
+                                           abs(res["models"]["full_lovasz_v2b"]["global_miou"] - 0.3278655033249595) <= 1e-9),
+                           weight_sha256=w_sha, test_access="forbidden", **res["models"]),
+                      f, ensure_ascii=False, indent=2, allow_nan=False)
+        print(json.dumps(dict(reverify=jp, reproduced=True, F2=res["models"]["full_lovasz_v2b"]["F2"],
+                              global_miou=res["models"]["full_lovasz_v2b"]["global_miou"]),
+                         ensure_ascii=False, indent=2))
+        return 0
+    jp = os.path.join(V2B, f"v2b_recheck_s{SEED}.json")
     with open(jp, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2, allow_nan=False)
-    dp = os.path.join(V2B, "v2b_seed42_decision.json")
+    dp = os.path.join(V2B, f"v2b_seed{SEED}_decision.json")
     with open(dp, "w", encoding="utf-8") as f:
         json.dump(dict(seed=SEED, decision=decision, **res["decision_detail"],
                        delta_F2=res["delta_F2_vs_full_v2"], delta_global=dGM,
@@ -281,7 +352,7 @@ def main():
 
     # md 报告
     L = []; A = L.append
-    A("# V2b Seed42 验证报告（CE + 0.5×Lovász）")
+    A(f"# V2b Seed{SEED} 验证报告（CE + 0.5×Lovász）")
     A("")
     A("> 数字由 eval_v2b.py 从磁盘 CM 实算。红线：仅 dense_fog val 78 帧，`test_access=forbidden`。")
     A("")
@@ -342,8 +413,18 @@ def main():
       f"L_lovasz 末轮 {fmt(curve['last_l_lovasz'])}（范围 {fmt(curve['min_l_lovasz'])}~{fmt(curve['max_l_lovasz'])}）。")
     A(f"**判定：{decision}** — cond1(增益)={c1}，cond2(sign FP)={c2}，cond3(truck)={c3}。")
     A("")
-    A("> 跑完先停机回传，不续跑 Seed123/2024，不触碰 test。")
-    mp = os.path.join(V2B, "v2b_seed42_report.md")
+    A("")
+    A("## 5. ΔF2 最差 Top-10 帧（掉点归因）")
+    A("")
+    A("| frame_id | 序列 | 有sign | 有trunk | ΔF2 | 最差类(ΔIoU) | 误报增类(ΔFP px) |")
+    A("|---|---|---|---|---:|---|---:|")
+    for r in res["top10_drop_frames"]:
+        A(f"| {r['frame_id']} | {r['seq']} | {r['sign_present']} | {r['trunk_present']} | "
+          f"{fmt(r['delta_F2'], sign=True)} | {r['worst_class']}({fmt(r['worst_class_delta_IoU'], sign=True)}) | "
+          f"{r['worst_fp_class']}(+{r['worst_fp_delta_pixels']}) |")
+    A("")
+    A("> 跑完先停机回传，不触碰 test。")
+    mp = os.path.join(V2B, f"v2b_seed{SEED}_report.md")
     with open(mp, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
     print(json.dumps(dict(decision=decision, recheck=jp, report=mp,

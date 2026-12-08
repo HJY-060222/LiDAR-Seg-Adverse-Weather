@@ -123,13 +123,23 @@ class TestAggregateFix(unittest.TestCase):
             ev.OUT = old; ev.ROOT = old_root
 
     def test_04_init_sha_gate(self):
-        """防止 init SHA 常量长度/口径错误复发：常量必须 64 位且与磁盘实测一致。"""
+        """三种子双哈希常量必须 64 位且与磁盘实测一致；eval_v2b 常量须与 train_v2b 同源。"""
         import train_v2b as t
-        self.assertEqual(len(t.EXPECT_INIT_SHA), 64)
-        self.assertEqual(t.sha256(t.INIT_FILE), t.EXPECT_INIT_SHA)
+        import eval_v2b as ev
         import torch
-        sd = torch.load(t.INIT_FILE, map_location="cpu", weights_only=True)
-        self.assertEqual(t.tensor_sha(sd), t.EXPECT_SHARED_SHA)
+        self.assertEqual(set(t.SEED_SHA), {42, 123, 2024})
+        for s in (42, 123, 2024):
+            p = t.init_path_for(s)
+            self.assertTrue(os.path.isfile(p), p)
+            e = t.SEED_SHA[s]
+            self.assertEqual(len(e["file"]), 64); self.assertEqual(len(e["tensor"]), 64)
+            self.assertEqual(t.sha256(p), e["file"])
+            sd = torch.load(p, map_location="cpu", weights_only=True)
+            self.assertEqual(t.tensor_sha(sd), e["tensor"])
+            self.assertEqual(ev.SEED_SHA[s], e, "eval_v2b 与 train_v2b 的 SHA 表必须逐字一致")
+        # 输出目录必须按种子隔离
+        for s in (42, 123, 2024):
+            self.assertIn(f"seed{s}", t.out_dir_for(s))
 
 
 def rng_i(n):

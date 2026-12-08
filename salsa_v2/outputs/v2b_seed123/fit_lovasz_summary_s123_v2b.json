@@ -1,0 +1,29 @@
+{
+  "seed": 123,
+  "weather": "dense_fog",
+  "variant": "full_lovasz_v2b",
+  "lam_lovasz": 0.5,
+  "best_val_miou": 0.32556406783927166,
+  "init_file": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\seed123_v2\\init_full_s123_v2.pth",
+  "init_file_sha256": "bbb56e49f97a09a2de756a4d79eb2d2b1822bb6f5bc0d44458672710b65e7470",
+  "shared_init_sha256": "d53b0722a5386ff8056dda1ca10f5556cbcb0e177ce1fa450a0c6663249042cd",
+  "params": 475060,
+  "protocol": {
+    "model": "SalsaNextLite 475060 params, no shape_head",
+    "input": "[range,intensity] 2ch",
+    "loss": "CE + 0.5*Lovasz present-only FP32",
+    "optim": "AdamW lr=1e-3 wd=1e-4",
+    "sched": "CosineAnnealingLR T_max=50",
+    "epochs": 50,
+    "patience": 10,
+    "batch": 8,
+    "amp": "GradScaler",
+    "shuffle": "per-epoch randperm seed*1000+ep",
+    "drop_last": true,
+    "selection": "val_global_miou",
+    "test_access": "forbidden"
+  },
+  "seconds": 721.2839319705963,
+  "log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v2b_seed123\\train_full_lovasz_v2b_s123.csv",
+  "output": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v2b_seed123"
+}

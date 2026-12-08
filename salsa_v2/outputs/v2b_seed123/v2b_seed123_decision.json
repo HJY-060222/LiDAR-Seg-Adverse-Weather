@@ -1,0 +1,23 @@
+{
+  "seed": 123,
+  "decision": "NO_GO_V2B",
+  "cond1_gain": true,
+  "cond2_sign_fp": false,
+  "cond3_truck": true,
+  "severe_degradation": true,
+  "severe_fp": true,
+  "severe_truck": false,
+  "sign_fp_threshold_from_instruction": [
+    1490,
+    26
+  ],
+  "sign_fp_measured_full_pair_v2": [
+    1835,
+    27
+  ],
+  "truck_iou_threshold_from_instruction": 0.0495,
+  "truck_iou_measured_full_pair_v2": 0.1410464118936434,
+  "delta_F2": 0.028878548650831115,
+  "delta_global": 0.02793556055751184,
+  "note": "按 GPT V2b 指令四锁定规则生成；跑完仅回传，不续跑种子/不碰 test。"
+}
