@@ -1,0 +1,87 @@
+{
+  "part": "V2b val 对拍门控结果",
+  "tol": 1e-06,
+  "checks": {
+    "s42_full_v2": {
+      "f2": 0.30148096011381564,
+      "global_miou": 0.3022442564896816,
+      "sha256": "6f4e8a5227320f90559bb47f04468e767e846de9fd4635be2019bdd54fc21cc8"
+    },
+    "s42_full_lovasz_v2b": {
+      "f2": 0.33237729327236787,
+      "global_miou": 0.3278655033249595,
+      "sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65"
+    },
+    "s123_full_v2": {
+      "f2": 0.28974480195091673,
+      "global_miou": 0.2976233875024325,
+      "sha256": "44af79bddb0816b1dc867069b99b16ea27873e53e9ad70334cb199d398b3b6ce"
+    },
+    "s123_full_lovasz_v2b": {
+      "f2": 0.31862335060174785,
+      "global_miou": 0.32555894805994434,
+      "sha256": "0dd98e6d074b7beed9c4f09032a5238cd96bbf5bb17a0b8ba9268ea7942de3c6"
+    },
+    "s2024_full_v2": {
+      "f2": 0.28537336983409894,
+      "global_miou": 0.29785185401353553,
+      "sha256": "ffd260681b841319dcf07f52e1d4156e05c936df936be9f7fa99cc4014ad000f"
+    },
+    "s2024_full_lovasz_v2b": {
+      "f2": 0.32766879884114714,
+      "global_miou": 0.32445016940129756,
+      "sha256": "86bb9fea9c153009a29d619f0f7333d7015430758e8181800f4fa9aa5a1cfc4e"
+    }
+  },
+  "parity": {
+    "s42": {
+      "delta_F2": 0.030896333158552225,
+      "ref_delta_F2": 0.030896333158552225,
+      "diff_F2": 0.0,
+      "delta_global": 0.02562124683527789,
+      "ref_delta_global": 0.02562124683527789,
+      "diff_global": 0.0,
+      "passed": true
+    },
+    "s123": {
+      "delta_F2": 0.028878548650831115,
+      "ref_delta_F2": 0.028878548650831115,
+      "diff_F2": 0.0,
+      "delta_global": 0.02793556055751184,
+      "ref_delta_global": 0.02793556055751184,
+      "diff_global": 0.0,
+      "passed": true
+    },
+    "s2024": {
+      "delta_F2": 0.04229542900704819,
+      "ref_delta_F2": 0.04229542900704819,
+      "diff_F2": 0.0,
+      "delta_global": 0.026598315387762028,
+      "ref_delta_global": 0.026598315387762028,
+      "diff_global": 0.0,
+      "passed": true
+    }
+  },
+  "other_weather_val_read": {
+    "dense_fog": {
+      "n_val": 78,
+      "status": "OK"
+    },
+    "light_fog": {
+      "n_val": 78,
+      "bad": [],
+      "status": "OK"
+    },
+    "rain": {
+      "n_val": 16,
+      "bad": [],
+      "status": "OK"
+    },
+    "snow": {
+      "n_val": 78,
+      "bad": [],
+      "status": "OK"
+    }
+  },
+  "unlock_test": true
+}

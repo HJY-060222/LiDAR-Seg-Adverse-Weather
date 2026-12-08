@@ -1,0 +1,176 @@
+{
+  "status": "DONE",
+  "note": "test inference executed exactly once; no further forward allowed",
+  "groups": [
+    {
+      "tag": "full_v2_s42_dense_fog",
+      "n_frames": 156,
+      "seconds": 4.57,
+      "weight_sha256": "6f4e8a5227320f90559bb47f04468e767e846de9fd4635be2019bdd54fc21cc8",
+      "path": "test_cm_full_v2_s42_dense_fog.npz"
+    },
+    {
+      "tag": "full_v2_s123_dense_fog",
+      "n_frames": 156,
+      "seconds": 1.55,
+      "weight_sha256": "44af79bddb0816b1dc867069b99b16ea27873e53e9ad70334cb199d398b3b6ce",
+      "path": "test_cm_full_v2_s123_dense_fog.npz"
+    },
+    {
+      "tag": "full_v2_s2024_dense_fog",
+      "n_frames": 156,
+      "seconds": 1.51,
+      "weight_sha256": "ffd260681b841319dcf07f52e1d4156e05c936df936be9f7fa99cc4014ad000f",
+      "path": "test_cm_full_v2_s2024_dense_fog.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s42_dense_fog",
+      "n_frames": 156,
+      "seconds": 1.53,
+      "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "path": "test_cm_full_lovasz_v2b_s42_dense_fog.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s123_dense_fog",
+      "n_frames": 156,
+      "seconds": 1.56,
+      "weight_sha256": "0dd98e6d074b7beed9c4f09032a5238cd96bbf5bb17a0b8ba9268ea7942de3c6",
+      "path": "test_cm_full_lovasz_v2b_s123_dense_fog.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s2024_dense_fog",
+      "n_frames": 156,
+      "seconds": 1.51,
+      "weight_sha256": "86bb9fea9c153009a29d619f0f7333d7015430758e8181800f4fa9aa5a1cfc4e",
+      "path": "test_cm_full_lovasz_v2b_s2024_dense_fog.npz"
+    },
+    {
+      "tag": "full_v2_s42_light_fog",
+      "n_frames": 156,
+      "seconds": 4.96,
+      "weight_sha256": "6f4e8a5227320f90559bb47f04468e767e846de9fd4635be2019bdd54fc21cc8",
+      "path": "test_cm_full_v2_s42_light_fog.npz"
+    },
+    {
+      "tag": "full_v2_s123_light_fog",
+      "n_frames": 156,
+      "seconds": 1.74,
+      "weight_sha256": "44af79bddb0816b1dc867069b99b16ea27873e53e9ad70334cb199d398b3b6ce",
+      "path": "test_cm_full_v2_s123_light_fog.npz"
+    },
+    {
+      "tag": "full_v2_s2024_light_fog",
+      "n_frames": 156,
+      "seconds": 1.63,
+      "weight_sha256": "ffd260681b841319dcf07f52e1d4156e05c936df936be9f7fa99cc4014ad000f",
+      "path": "test_cm_full_v2_s2024_light_fog.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s42_light_fog",
+      "n_frames": 156,
+      "seconds": 1.63,
+      "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "path": "test_cm_full_lovasz_v2b_s42_light_fog.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s123_light_fog",
+      "n_frames": 156,
+      "seconds": 1.64,
+      "weight_sha256": "0dd98e6d074b7beed9c4f09032a5238cd96bbf5bb17a0b8ba9268ea7942de3c6",
+      "path": "test_cm_full_lovasz_v2b_s123_light_fog.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s2024_light_fog",
+      "n_frames": 156,
+      "seconds": 1.63,
+      "weight_sha256": "86bb9fea9c153009a29d619f0f7333d7015430758e8181800f4fa9aa5a1cfc4e",
+      "path": "test_cm_full_lovasz_v2b_s2024_light_fog.npz"
+    },
+    {
+      "tag": "full_v2_s42_rain",
+      "n_frames": 32,
+      "seconds": 1.15,
+      "weight_sha256": "6f4e8a5227320f90559bb47f04468e767e846de9fd4635be2019bdd54fc21cc8",
+      "path": "test_cm_full_v2_s42_rain.npz"
+    },
+    {
+      "tag": "full_v2_s123_rain",
+      "n_frames": 32,
+      "seconds": 0.34,
+      "weight_sha256": "44af79bddb0816b1dc867069b99b16ea27873e53e9ad70334cb199d398b3b6ce",
+      "path": "test_cm_full_v2_s123_rain.npz"
+    },
+    {
+      "tag": "full_v2_s2024_rain",
+      "n_frames": 32,
+      "seconds": 0.33,
+      "weight_sha256": "ffd260681b841319dcf07f52e1d4156e05c936df936be9f7fa99cc4014ad000f",
+      "path": "test_cm_full_v2_s2024_rain.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s42_rain",
+      "n_frames": 32,
+      "seconds": 0.33,
+      "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "path": "test_cm_full_lovasz_v2b_s42_rain.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s123_rain",
+      "n_frames": 32,
+      "seconds": 0.33,
+      "weight_sha256": "0dd98e6d074b7beed9c4f09032a5238cd96bbf5bb17a0b8ba9268ea7942de3c6",
+      "path": "test_cm_full_lovasz_v2b_s123_rain.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s2024_rain",
+      "n_frames": 32,
+      "seconds": 0.33,
+      "weight_sha256": "86bb9fea9c153009a29d619f0f7333d7015430758e8181800f4fa9aa5a1cfc4e",
+      "path": "test_cm_full_lovasz_v2b_s2024_rain.npz"
+    },
+    {
+      "tag": "full_v2_s42_snow",
+      "n_frames": 156,
+      "seconds": 5.55,
+      "weight_sha256": "6f4e8a5227320f90559bb47f04468e767e846de9fd4635be2019bdd54fc21cc8",
+      "path": "test_cm_full_v2_s42_snow.npz"
+    },
+    {
+      "tag": "full_v2_s123_snow",
+      "n_frames": 156,
+      "seconds": 1.77,
+      "weight_sha256": "44af79bddb0816b1dc867069b99b16ea27873e53e9ad70334cb199d398b3b6ce",
+      "path": "test_cm_full_v2_s123_snow.npz"
+    },
+    {
+      "tag": "full_v2_s2024_snow",
+      "n_frames": 156,
+      "seconds": 1.65,
+      "weight_sha256": "ffd260681b841319dcf07f52e1d4156e05c936df936be9f7fa99cc4014ad000f",
+      "path": "test_cm_full_v2_s2024_snow.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s42_snow",
+      "n_frames": 156,
+      "seconds": 1.65,
+      "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "path": "test_cm_full_lovasz_v2b_s42_snow.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s123_snow",
+      "n_frames": 156,
+      "seconds": 1.66,
+      "weight_sha256": "0dd98e6d074b7beed9c4f09032a5238cd96bbf5bb17a0b8ba9268ea7942de3c6",
+      "path": "test_cm_full_lovasz_v2b_s123_snow.npz"
+    },
+    {
+      "tag": "full_lovasz_v2b_s2024_snow",
+      "n_frames": 156,
+      "seconds": 1.66,
+      "weight_sha256": "86bb9fea9c153009a29d619f0f7333d7015430758e8181800f4fa9aa5a1cfc4e",
+      "path": "test_cm_full_lovasz_v2b_s2024_snow.npz"
+    }
+  ],
+  "total_seconds": 43.48,
+  "iso_time": "2026-12-08 13:55:27"
+}

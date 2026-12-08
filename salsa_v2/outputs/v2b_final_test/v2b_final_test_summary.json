@@ -1,0 +1,2078 @@
+{
+  "part": "V2b 冻结后一次性四天气 test 终考统计",
+  "test_executed": true,
+  "note": "24 份逐帧 raw_cm 离线统计；未做任何前向；F2 = s08 y>0 同口径；ddof=1 为种子间标准差",
+  "boot_seed": 20261207,
+  "boot_seed_sequence": 20261208,
+  "n_boot": 10000,
+  "per_weather": {
+    "dense_fog": {
+      "n_frames": 156,
+      "n_sequences": 17,
+      "aligned": true,
+      "historical": {
+        "mean": 0.21087,
+        "sd": 0.00594
+      },
+      "train_test_overlap_sequences": [
+        "2018-10-29_16-38-10"
+      ],
+      "train_test_overlap_frames": 28,
+      "per_seed": {
+        "s42": {
+          "full_v2_F2": 0.20958000406340824,
+          "full_v2_global": 0.2308400564010888,
+          "full_lovasz_v2b_F2": 0.2289695842312116,
+          "full_lovasz_v2b_global": 0.24878291585496518,
+          "delta_F2": 0.019389580167803372,
+          "delta_global": 0.017942859453876386
+        },
+        "s123": {
+          "full_v2_F2": 0.2085209921926684,
+          "full_v2_global": 0.2460760227105497,
+          "full_lovasz_v2b_F2": 0.2285602079867911,
+          "full_lovasz_v2b_global": 0.26908049223654623,
+          "delta_F2": 0.02003921579412271,
+          "delta_global": 0.023004469525996524
+        },
+        "s2024": {
+          "full_v2_F2": 0.21082839254033353,
+          "full_v2_global": 0.23178117789744165,
+          "full_lovasz_v2b_F2": 0.2212016360946635,
+          "full_lovasz_v2b_global": 0.24746620797690852,
+          "delta_F2": 0.010373243554329975,
+          "delta_global": 0.015685030079466866
+        }
+      },
+      "arm_mean": {
+        "full_v2": {
+          "F2_mean": 0.2096431295988034,
+          "F2_sd_ddof1": 0.0011549946822455455,
+          "global_mean": 0.23623241900302672,
+          "global_sd_ddof1": 0.008537788231198678
+        },
+        "full_lovasz_v2b": {
+          "F2_mean": 0.2262438094375554,
+          "F2_sd_ddof1": 0.004371444983320873,
+          "global_mean": 0.25510987202280666,
+          "global_sd_ddof1": 0.012116810709772025
+        }
+      },
+      "delta_F2_mean": 0.01660067983875202,
+      "delta_global_mean": 0.018877453019779927,
+      "wins": 124,
+      "ties": 0,
+      "losses": 32,
+      "v2b_minus_historical": 0.015373809437555397,
+      "delta_F2_frame_ci95": [
+        0.013468441984232813,
+        0.019749838137156372
+      ],
+      "delta_global_frame_ci95": [
+        0.013689661106886868,
+        0.021936615415805903
+      ],
+      "delta_F2_sequence_ci95": [
+        0.011772816301544406,
+        0.020636459025900982
+      ],
+      "delta_global_sequence_ci95": [
+        0.012702567719543749,
+        0.02475180489192431
+      ],
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 120,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 120,
+              "fp_pixels": 29,
+              "frames_with_fp": 6
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 120,
+              "fp_pixels": 20,
+              "frames_with_fp": 5
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 120,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 120,
+              "fp_pixels": 5,
+              "frames_with_fp": 3
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 120,
+              "fp_pixels": 6,
+              "frames_with_fp": 3
+            }
+          },
+          "mean_full_v2_fp_pixels": 8.333333333333334,
+          "mean_v2b_fp_pixels": 11.666666666666666,
+          "mean_full_v2_frames_with_fp": 2.6666666666666665,
+          "mean_v2b_frames_with_fp": 3.0
+        },
+        "person": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 89,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 89,
+              "fp_pixels": 5,
+              "frames_with_fp": 1
+            }
+          },
+          "mean_full_v2_fp_pixels": 0.0,
+          "mean_v2b_fp_pixels": 1.6666666666666667,
+          "mean_full_v2_frames_with_fp": 0.0,
+          "mean_v2b_frames_with_fp": 0.3333333333333333
+        },
+        "trunk": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 49,
+              "fp_pixels": 4471,
+              "frames_with_fp": 44
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 49,
+              "fp_pixels": 8028,
+              "frames_with_fp": 48
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 49,
+              "fp_pixels": 3810,
+              "frames_with_fp": 47
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 49,
+              "fp_pixels": 6679,
+              "frames_with_fp": 49
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 49,
+              "fp_pixels": 2344,
+              "frames_with_fp": 42
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 49,
+              "fp_pixels": 6567,
+              "frames_with_fp": 48
+            }
+          },
+          "mean_full_v2_fp_pixels": 3541.6666666666665,
+          "mean_v2b_fp_pixels": 7091.333333333333,
+          "mean_full_v2_frames_with_fp": 44.333333333333336,
+          "mean_v2b_frames_with_fp": 48.333333333333336
+        },
+        "traffic-sign": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 32,
+              "fp_pixels": 25,
+              "frames_with_fp": 7
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 32,
+              "fp_pixels": 364,
+              "frames_with_fp": 23
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 32,
+              "fp_pixels": 35,
+              "frames_with_fp": 10
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 32,
+              "fp_pixels": 1259,
+              "frames_with_fp": 28
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 32,
+              "fp_pixels": 73,
+              "frames_with_fp": 5
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 32,
+              "fp_pixels": 476,
+              "frames_with_fp": 21
+            }
+          },
+          "mean_full_v2_fp_pixels": 44.333333333333336,
+          "mean_v2b_fp_pixels": 699.6666666666666,
+          "mean_full_v2_frames_with_fp": 7.333333333333333,
+          "mean_v2b_frames_with_fp": 24.0
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 171145,
+          "fp": 208434,
+          "fn": 70652,
+          "P": 0.45088110775359014,
+          "R": 0.7078044806180391,
+          "IoU": 0.38012709031586006,
+          "v2b_IoU": 0.3855495365772205,
+          "v2b_tp": 177790,
+          "delta_IoU": 0.0054224462613604585
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5286,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "P": null,
+          "R": null,
+          "IoU": null,
+          "v2b_IoU": null,
+          "v2b_tp": 0,
+          "delta_IoU": null
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 11934,
+          "fp": 26495,
+          "fn": 41895,
+          "P": 0.31054672252725807,
+          "R": 0.22170205651228891,
+          "IoU": 0.14857327822319605,
+          "v2b_IoU": 0.23068731291733824,
+          "v2b_tp": 16030,
+          "delta_IoU": 0.08211403469414219
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 0,
+          "fp": 94,
+          "fn": 22194,
+          "P": 0.0,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 60504,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 351,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 510,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 1388581,
+          "fp": 403549,
+          "fn": 1123502,
+          "P": 0.774821581023698,
+          "R": 0.5527607965182679,
+          "IoU": 0.4762538619414247,
+          "v2b_IoU": 0.47358064943643496,
+          "v2b_tp": 1354318,
+          "delta_IoU": -0.0026732125049897526
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 40617,
+          "fp": 502153,
+          "fn": 116616,
+          "P": 0.07483280210770676,
+          "R": 0.2583236343515674,
+          "IoU": 0.06159821409614399,
+          "v2b_IoU": 0.06173775058464066,
+          "v2b_tp": 40735,
+          "delta_IoU": 0.00013953648849667627
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 744376,
+          "fp": 964784,
+          "fn": 348947,
+          "P": 0.4355215427461443,
+          "R": 0.6808381420678061,
+          "IoU": 0.3616799320929378,
+          "v2b_IoU": 0.37360622302377466,
+          "v2b_tp": 729607,
+          "delta_IoU": 0.011926290930836858
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 1063065,
+          "fp": 286313,
+          "fn": 364989,
+          "P": 0.7878185356512408,
+          "R": 0.744415127159057,
+          "IoU": 0.6200918473115733,
+          "v2b_IoU": 0.6167922094806589,
+          "v2b_tp": 1072181,
+          "delta_IoU": -0.0032996378309143592
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 1267088,
+          "fp": 584678,
+          "fn": 468172,
+          "P": 0.6842592422584711,
+          "R": 0.7302006615723292,
+          "IoU": 0.5461732166980324,
+          "v2b_IoU": 0.5609609880247589,
+          "v2b_tp": 1269784,
+          "delta_IoU": 0.014787771326726484
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 711526,
+          "fp": 496311,
+          "fn": 274796,
+          "P": 0.5890910776868071,
+          "R": 0.7213932164141122,
+          "IoU": 0.47990703026305226,
+          "v2b_IoU": 0.4670428962403083,
+          "v2b_tp": 723392,
+          "delta_IoU": -0.012864134022743945
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 555557,
+          "fp": 439506,
+          "fn": 433132,
+          "P": 0.5583133932223386,
+          "R": 0.5619127956313866,
+          "IoU": 0.38899239949726755,
+          "v2b_IoU": 0.3851419972875143,
+          "v2b_tp": 547224,
+          "delta_IoU": -0.0038504022097532453
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 8643,
+          "fp": 38979,
+          "fn": 64986,
+          "P": 0.18149174751165428,
+          "R": 0.11738581265533961,
+          "IoU": 0.07675298380221654,
+          "v2b_IoU": 0.10828679632839078,
+          "v2b_tp": 15183,
+          "delta_IoU": 0.03153381252617424
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 756697,
+          "fp": 472680,
+          "fn": 986891,
+          "P": 0.6155125726282499,
+          "R": 0.43398841928253695,
+          "IoU": 0.3414284734517667,
+          "v2b_IoU": 0.35494353358707215,
+          "v2b_tp": 795295,
+          "delta_IoU": 0.013515060135305457
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 74199,
+          "fp": 77607,
+          "fn": 79737,
+          "P": 0.4887751472273823,
+          "R": 0.48201200498908636,
+          "IoU": 0.32045451600782576,
+          "v2b_IoU": 0.3743047830923248,
+          "v2b_tp": 80087,
+          "delta_IoU": 0.053850267084499026
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 2853,
+          "fp": 7234,
+          "fn": 45657,
+          "P": 0.2828392981064737,
+          "R": 0.058812615955473095,
+          "IoU": 0.05118039609644087,
+          "v2b_IoU": 0.19393911608289016,
+          "v2b_tp": 21151,
+          "delta_IoU": 0.1427587199864493
+        }
+      },
+      "excl_sign_mean_delta_IoU": 0.011211872522302359,
+      "clean_no_overlap": {
+        "n_frames": 128,
+        "delta_F2": 0.014875431021347573
+      },
+      "overlap": {
+        "n_frames": 28,
+        "delta_F2": 0.024487531575457914
+      }
+    },
+    "light_fog": {
+      "n_frames": 156,
+      "n_sequences": 43,
+      "aligned": true,
+      "historical": {
+        "mean": 0.19104,
+        "sd": 0.00408
+      },
+      "train_test_overlap_sequences": [
+        "2018-12-20_14-37-23"
+      ],
+      "train_test_overlap_frames": 1,
+      "per_seed": {
+        "s42": {
+          "full_v2_F2": 0.18734515278057948,
+          "full_v2_global": 0.17971884433888952,
+          "full_lovasz_v2b_F2": 0.20745568881757664,
+          "full_lovasz_v2b_global": 0.2038522172057757,
+          "delta_F2": 0.020110536036997168,
+          "delta_global": 0.024133372866886188
+        },
+        "s123": {
+          "full_v2_F2": 0.18849280845272637,
+          "full_v2_global": 0.1845277234244123,
+          "full_lovasz_v2b_F2": 0.20009421667181707,
+          "full_lovasz_v2b_global": 0.19822159920433696,
+          "delta_F2": 0.011601408219090698,
+          "delta_global": 0.013693875779924675
+        },
+        "s2024": {
+          "full_v2_F2": 0.18625463508036674,
+          "full_v2_global": 0.1835528118999745,
+          "full_lovasz_v2b_F2": 0.19828699229321226,
+          "full_lovasz_v2b_global": 0.1935642539033033,
+          "delta_F2": 0.012032357212845513,
+          "delta_global": 0.010011442003328819
+        }
+      },
+      "arm_mean": {
+        "full_v2": {
+          "F2_mean": 0.1873641987712242,
+          "F2_sd_ddof1": 0.00111920823509508,
+          "global_mean": 0.1825997932210921,
+          "global_sd_ddof1": 0.0025421473140867824
+        },
+        "full_lovasz_v2b": {
+          "F2_mean": 0.20194563259420198,
+          "F2_sd_ddof1": 0.004856650561572062,
+          "global_mean": 0.19854602343780534,
+          "global_sd_ddof1": 0.005151648817679716
+        }
+      },
+      "delta_F2_mean": 0.014581433822977793,
+      "delta_global_mean": 0.015946230216713226,
+      "wins": 140,
+      "ties": 0,
+      "losses": 16,
+      "v2b_minus_historical": 0.010905632594201992,
+      "delta_F2_frame_ci95": [
+        0.012017897724316546,
+        0.017175041162665033
+      ],
+      "delta_global_frame_ci95": [
+        0.013918133032509447,
+        0.01820349573596036
+      ],
+      "delta_F2_sequence_ci95": [
+        0.01209481051797274,
+        0.017740493633530627
+      ],
+      "delta_global_sequence_ci95": [
+        0.013499158978069366,
+        0.019220685529961493
+      ],
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 117,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 117,
+              "fp_pixels": 159,
+              "frames_with_fp": 23
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 117,
+              "fp_pixels": 24,
+              "frames_with_fp": 4
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 117,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 117,
+              "fp_pixels": 55,
+              "frames_with_fp": 11
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 117,
+              "fp_pixels": 18,
+              "frames_with_fp": 7
+            }
+          },
+          "mean_full_v2_fp_pixels": 26.666666666666668,
+          "mean_v2b_fp_pixels": 59.333333333333336,
+          "mean_full_v2_frames_with_fp": 5.333333333333333,
+          "mean_v2b_frames_with_fp": 10.333333333333334
+        },
+        "person": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 55,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "mean_full_v2_fp_pixels": 0.0,
+          "mean_v2b_fp_pixels": 0.0,
+          "mean_full_v2_frames_with_fp": 0.0,
+          "mean_v2b_frames_with_fp": 0.0
+        },
+        "trunk": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 36,
+              "fp_pixels": 6002,
+              "frames_with_fp": 27
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 36,
+              "fp_pixels": 5150,
+              "frames_with_fp": 31
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 36,
+              "fp_pixels": 3315,
+              "frames_with_fp": 24
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 36,
+              "fp_pixels": 6225,
+              "frames_with_fp": 31
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 36,
+              "fp_pixels": 1890,
+              "frames_with_fp": 24
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 36,
+              "fp_pixels": 5582,
+              "frames_with_fp": 30
+            }
+          },
+          "mean_full_v2_fp_pixels": 3735.6666666666665,
+          "mean_v2b_fp_pixels": 5652.333333333333,
+          "mean_full_v2_frames_with_fp": 25.0,
+          "mean_v2b_frames_with_fp": 30.666666666666668
+        },
+        "traffic-sign": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 22,
+              "fp_pixels": 35,
+              "frames_with_fp": 8
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 22,
+              "fp_pixels": 451,
+              "frames_with_fp": 15
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 22,
+              "fp_pixels": 66,
+              "frames_with_fp": 7
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 22,
+              "fp_pixels": 2418,
+              "frames_with_fp": 19
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 22,
+              "fp_pixels": 228,
+              "frames_with_fp": 8
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 22,
+              "fp_pixels": 798,
+              "frames_with_fp": 15
+            }
+          },
+          "mean_full_v2_fp_pixels": 109.66666666666667,
+          "mean_v2b_fp_pixels": 1222.3333333333333,
+          "mean_full_v2_frames_with_fp": 7.666666666666667,
+          "mean_v2b_frames_with_fp": 16.333333333333332
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 871272,
+          "fp": 328895,
+          "fn": 563958,
+          "P": 0.7259589707099096,
+          "R": 0.60706088919546,
+          "IoU": 0.4938833699426061,
+          "v2b_IoU": 0.527727372735459,
+          "v2b_tp": 930643,
+          "delta_IoU": 0.03384400279285288
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 48768,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4323,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 23737,
+          "fp": 45605,
+          "fn": 323534,
+          "P": 0.342317787199677,
+          "R": 0.06835295777649156,
+          "IoU": 0.06041855445484071,
+          "v2b_IoU": 0.07209248454488859,
+          "v2b_tp": 29877,
+          "delta_IoU": 0.011673930090047878
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 11,
+          "fp": 115,
+          "fn": 94330,
+          "P": 0.0873015873015873,
+          "R": 0.0001165982976648541,
+          "IoU": 0.00011645633945964259,
+          "v2b_IoU": 6.342427669897781e-05,
+          "v2b_tp": 6,
+          "delta_IoU": -5.303206276066478e-05
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 309111,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 1.2939707433214935e-05,
+          "v2b_tp": 4,
+          "delta_IoU": 1.2939707433214935e-05
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 14508,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 36,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 4067024,
+          "fp": 536304,
+          "fn": 1604896,
+          "P": 0.8834964616903249,
+          "R": 0.7170453744058449,
+          "IoU": 0.6551026509352755,
+          "v2b_IoU": 0.6622726278107398,
+          "v2b_tp": 4113168,
+          "delta_IoU": 0.007169976875464279
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 9815,
+          "fp": 163544,
+          "fn": 108778,
+          "P": 0.05661661638565059,
+          "R": 0.08276205172312025,
+          "IoU": 0.03478806395474539,
+          "v2b_IoU": 0.03826316751822425,
+          "v2b_tp": 11091,
+          "delta_IoU": 0.003475103563478861
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 1297786,
+          "fp": 1587337,
+          "fn": 711857,
+          "P": 0.44981999034356596,
+          "R": 0.6457793747446686,
+          "IoU": 0.36079878119978426,
+          "v2b_IoU": 0.3779200212860898,
+          "v2b_tp": 1323762,
+          "delta_IoU": 0.017121240086305556
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 6431,
+          "fp": 75138,
+          "fn": 132142,
+          "P": 0.07884122644632152,
+          "R": 0.04640875206569822,
+          "IoU": 0.0300920401851098,
+          "v2b_IoU": 0.025590761663755925,
+          "v2b_tp": 5744,
+          "delta_IoU": -0.004501278521353874
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 2795059,
+          "fp": 763604,
+          "fn": 906434,
+          "P": 0.7854239077990807,
+          "R": 0.7551166515781604,
+          "IoU": 0.6259794580050556,
+          "v2b_IoU": 0.6292482269503546,
+          "v2b_tp": 2794806,
+          "delta_IoU": 0.0032687689452990387
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 637642,
+          "fp": 962959,
+          "fn": 446477,
+          "P": 0.39837660978594913,
+          "R": 0.5881660592610221,
+          "IoU": 0.3114888636388061,
+          "v2b_IoU": 0.3220791126095445,
+          "v2b_tp": 652092,
+          "delta_IoU": 0.010590248970738403
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 435733,
+          "fp": 1057082,
+          "fn": 293570,
+          "P": 0.29188680446003024,
+          "R": 0.5974649768340456,
+          "IoU": 0.24391886407465355,
+          "v2b_IoU": 0.25851525224597116,
+          "v2b_tp": 421589,
+          "delta_IoU": 0.014596388171317615
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 19190,
+          "fp": 66657,
+          "fn": 142936,
+          "P": 0.2235372231994129,
+          "R": 0.11836472866782626,
+          "IoU": 0.08387860986174672,
+          "v2b_IoU": 0.13905990094383702,
+          "v2b_tp": 37202,
+          "delta_IoU": 0.0551812910820903
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 1238014,
+          "fp": 961097,
+          "fn": 831758,
+          "P": 0.5629611238359501,
+          "R": 0.5981402782528704,
+          "IoU": 0.4084683303699368,
+          "v2b_IoU": 0.4230658474096764,
+          "v2b_tp": 1254650,
+          "delta_IoU": 0.014597517039739605
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 39985,
+          "fp": 142534,
+          "fn": 105098,
+          "P": 0.2190730828023384,
+          "R": 0.2756008629543089,
+          "IoU": 0.13902168508815543,
+          "v2b_IoU": 0.18190153522748873,
+          "v2b_tp": 48804,
+          "delta_IoU": 0.04287985013933329
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 1743,
+          "fp": 12429,
+          "fn": 60786,
+          "P": 0.12298899237933954,
+          "R": 0.027875065969390204,
+          "IoU": 0.023253021692147602,
+          "v2b_IoU": 0.11382313890669353,
+          "v2b_tp": 19889,
+          "delta_IoU": 0.09057011721454593
+        }
+      },
+      "excl_sign_mean_delta_IoU": 0.011658719271110354,
+      "clean_no_overlap": {
+        "n_frames": 155,
+        "delta_F2": 0.014671967853459209
+      },
+      "overlap": {
+        "n_frames": 1,
+        "delta_F2": 0.0005486590983595959
+      }
+    },
+    "rain": {
+      "n_frames": 32,
+      "n_sequences": 3,
+      "aligned": true,
+      "historical": {
+        "mean": 0.22165,
+        "sd": 0.0028
+      },
+      "train_test_overlap_sequences": [],
+      "train_test_overlap_frames": 0,
+      "per_seed": {
+        "s42": {
+          "full_v2_F2": 0.2220471113021315,
+          "full_v2_global": 0.20860295625193342,
+          "full_lovasz_v2b_F2": 0.24233494189704816,
+          "full_lovasz_v2b_global": 0.222153297214641,
+          "delta_F2": 0.02028783059491665,
+          "delta_global": 0.013550340962707574
+        },
+        "s123": {
+          "full_v2_F2": 0.21963185957249987,
+          "full_v2_global": 0.20910754002735496,
+          "full_lovasz_v2b_F2": 0.23628470163838589,
+          "full_lovasz_v2b_global": 0.22181118451519016,
+          "delta_F2": 0.01665284206588602,
+          "delta_global": 0.012703644487835203
+        },
+        "s2024": {
+          "full_v2_F2": 0.2243402409971294,
+          "full_v2_global": 0.212405405490088,
+          "full_lovasz_v2b_F2": 0.23482020937996229,
+          "full_lovasz_v2b_global": 0.22467311772587975,
+          "delta_F2": 0.010479968382832883,
+          "delta_global": 0.012267712235791761
+        }
+      },
+      "arm_mean": {
+        "full_v2": {
+          "F2_mean": 0.22200640395725357,
+          "F2_sd_ddof1": 0.002354454655731211,
+          "global_mean": 0.21003863392312547,
+          "global_sd_ddof1": 0.0020651530050437837
+        },
+        "full_lovasz_v2b": {
+          "F2_mean": 0.23781328430513213,
+          "F2_sd_ddof1": 0.0039837450881858244,
+          "global_mean": 0.2228791998185703,
+          "global_sd_ddof1": 0.0015629671680510479
+        }
+      },
+      "delta_F2_mean": 0.015806880347878517,
+      "delta_global_mean": 0.012840565895444847,
+      "wins": 30,
+      "ties": 0,
+      "losses": 2,
+      "v2b_minus_historical": 0.016163284305132114,
+      "delta_F2_frame_ci95": [
+        0.011838165619104361,
+        0.019944795901327268
+      ],
+      "delta_global_frame_ci95": [
+        0.009972596291394041,
+        0.017799070021351084
+      ],
+      "delta_F2_sequence_ci95": [
+        0.014099247854853239,
+        0.042415942008463735
+      ],
+      "delta_global_sequence_ci95": [
+        0.010542271018005672,
+        0.04241594200846374
+      ],
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 24,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 24,
+              "fp_pixels": 2,
+              "frames_with_fp": 2
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 24,
+              "fp_pixels": 11,
+              "frames_with_fp": 2
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 24,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 24,
+              "fp_pixels": 7,
+              "frames_with_fp": 3
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 24,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            }
+          },
+          "mean_full_v2_fp_pixels": 6.0,
+          "mean_v2b_fp_pixels": 1.0,
+          "mean_full_v2_frames_with_fp": 1.6666666666666667,
+          "mean_v2b_frames_with_fp": 1.0
+        },
+        "person": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 7,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "mean_full_v2_fp_pixels": 0.0,
+          "mean_v2b_fp_pixels": 0.0,
+          "mean_full_v2_frames_with_fp": 0.0,
+          "mean_v2b_frames_with_fp": 0.0
+        },
+        "trunk": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 7,
+              "fp_pixels": 1301,
+              "frames_with_fp": 7
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 7,
+              "fp_pixels": 1168,
+              "frames_with_fp": 7
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 7,
+              "fp_pixels": 1100,
+              "frames_with_fp": 7
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 7,
+              "fp_pixels": 1253,
+              "frames_with_fp": 7
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 7,
+              "fp_pixels": 234,
+              "frames_with_fp": 7
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 7,
+              "fp_pixels": 1291,
+              "frames_with_fp": 7
+            }
+          },
+          "mean_full_v2_fp_pixels": 878.3333333333334,
+          "mean_v2b_fp_pixels": 1237.3333333333333,
+          "mean_full_v2_frames_with_fp": 7.0,
+          "mean_v2b_frames_with_fp": 7.0
+        },
+        "traffic-sign": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 0,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "mean_full_v2_fp_pixels": 0.0,
+          "mean_v2b_fp_pixels": 0.0,
+          "mean_full_v2_frames_with_fp": 0.0,
+          "mean_v2b_frames_with_fp": 0.0
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 161098,
+          "fp": 41245,
+          "fn": 26819,
+          "P": 0.7961629510286988,
+          "R": 0.8572827365272966,
+          "IoU": 0.7029874062890008,
+          "v2b_IoU": 0.7076219658369256,
+          "v2b_tp": 162349,
+          "delta_IoU": 0.004634559547924799
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 2544,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 465,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 1,
+          "fp": 28410,
+          "fn": 146,
+          "P": 3.5197634718946884e-05,
+          "R": 0.006802721088435374,
+          "IoU": 3.501768393038485e-05,
+          "v2b_IoU": 0.00021376003908755,
+          "v2b_tp": 7,
+          "delta_IoU": 0.00017874235515716514
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 1,
+          "fp": 30,
+          "fn": 22520,
+          "P": 0.03225806451612903,
+          "R": 4.440300164291106e-05,
+          "IoU": 4.434393153296971e-05,
+          "v2b_IoU": 0.0011961192575200461,
+          "v2b_tp": 27,
+          "delta_IoU": 0.0011517753259870764
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 21363,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 4.6798951703481845e-05,
+          "v2b_tp": 1,
+          "delta_IoU": 4.6798951703481845e-05
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 90,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 207,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 798158,
+          "fp": 174753,
+          "fn": 139771,
+          "P": 0.8203813092872833,
+          "R": 0.8509791252856026,
+          "IoU": 0.717328041614765,
+          "v2b_IoU": 0.7175121208821176,
+          "v2b_tp": 797227,
+          "delta_IoU": 0.00018407926735253266
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 5332,
+          "fp": 11722,
+          "fn": 94220,
+          "P": 0.31265392283335286,
+          "R": 0.05355994856959177,
+          "IoU": 0.047917752574725456,
+          "v2b_IoU": 0.06484537561885628,
+          "v2b_tp": 7230,
+          "delta_IoU": 0.016927623044130827
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 480942,
+          "fp": 235819,
+          "fn": 234411,
+          "P": 0.6709935389899842,
+          "R": 0.6723142280804023,
+          "IoU": 0.5056309479252964,
+          "v2b_IoU": 0.511964765820335,
+          "v2b_tp": 489382,
+          "delta_IoU": 0.006333817895038618
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 1336,
+          "fp": 16012,
+          "fn": 3608,
+          "P": 0.07701175928060872,
+          "R": 0.2702265372168285,
+          "IoU": 0.06375262454666922,
+          "v2b_IoU": 0.05760273024950422,
+          "v2b_tp": 1249,
+          "delta_IoU": -0.006149894297164997
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 1065523,
+          "fp": 162379,
+          "fn": 330224,
+          "P": 0.8677589905383328,
+          "R": 0.7634069784853559,
+          "IoU": 0.6838490597037723,
+          "v2b_IoU": 0.6857823278045218,
+          "v2b_tp": 1062881,
+          "delta_IoU": 0.0019332681007494523
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 76160,
+          "fp": 202219,
+          "fn": 73495,
+          "P": 0.2735838551040129,
+          "R": 0.508903812101166,
+          "IoU": 0.21644111244365882,
+          "v2b_IoU": 0.2153496105211078,
+          "v2b_tp": 74865,
+          "delta_IoU": -0.0010915019225510303
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 257943,
+          "fp": 191671,
+          "fn": 179952,
+          "P": 0.5736987727250485,
+          "R": 0.5890521700407632,
+          "IoU": 0.4097155818452712,
+          "v2b_IoU": 0.4315212227787547,
+          "v2b_tp": 258889,
+          "delta_IoU": 0.021805640933483528
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 5769,
+          "fp": 11947,
+          "fn": 31365,
+          "P": 0.32563784149920977,
+          "R": 0.1553562772661173,
+          "IoU": 0.11754039241254254,
+          "v2b_IoU": 0.1617606501314604,
+          "v2b_tp": 8798,
+          "delta_IoU": 0.04422025771891787
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 111424,
+          "fp": 163265,
+          "fn": 67136,
+          "P": 0.40563692029895626,
+          "R": 0.6240143369175627,
+          "IoU": 0.3259679660645067,
+          "v2b_IoU": 0.3320576611932613,
+          "v2b_tp": 108979,
+          "delta_IoU": 0.006089695128754624
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 8311,
+          "fp": 29087,
+          "fn": 22802,
+          "P": 0.2222311353548318,
+          "R": 0.26712306752804293,
+          "IoU": 0.13805647840531562,
+          "v2b_IoU": 0.16574795352521784,
+          "v2b_tp": 10043,
+          "delta_IoU": 0.02769147511990222
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 1420,
+          "fp": 2840,
+          "fn": 20261,
+          "P": 0.3333333333333333,
+          "R": 0.06549513398828467,
+          "IoU": 0.057909546918967415,
+          "v2b_IoU": 0.17589769820971868,
+          "v2b_tp": 8597,
+          "delta_IoU": 0.11798815129075127
+        }
+      },
+      "excl_sign_mean_delta_IoU": 0.0068864631760770095
+    },
+    "snow": {
+      "n_frames": 156,
+      "n_sequences": 74,
+      "aligned": true,
+      "historical": {
+        "mean": 0.19184,
+        "sd": 0.00157
+      },
+      "train_test_overlap_sequences": [],
+      "train_test_overlap_frames": 0,
+      "per_seed": {
+        "s42": {
+          "full_v2_F2": 0.18664671749253522,
+          "full_v2_global": 0.17924803800710157,
+          "full_lovasz_v2b_F2": 0.20321399059556974,
+          "full_lovasz_v2b_global": 0.19826583687009508,
+          "delta_F2": 0.01656727310303452,
+          "delta_global": 0.019017798862993512
+        },
+        "s123": {
+          "full_v2_F2": 0.18404400291783274,
+          "full_v2_global": 0.18404633935965153,
+          "full_lovasz_v2b_F2": 0.19972838272096125,
+          "full_lovasz_v2b_global": 0.19530945358406684,
+          "delta_F2": 0.015684379803128506,
+          "delta_global": 0.01126311422441531
+        },
+        "s2024": {
+          "full_v2_F2": 0.18904272198921399,
+          "full_v2_global": 0.1872458949714146,
+          "full_lovasz_v2b_F2": 0.20013421757618693,
+          "full_lovasz_v2b_global": 0.19846050158066275,
+          "delta_F2": 0.01109149558697295,
+          "delta_global": 0.01121460660924814
+        }
+      },
+      "arm_mean": {
+        "full_v2": {
+          "F2_mean": 0.186577814133194,
+          "F2_sd_ddof1": 0.002500071767638687,
+          "global_mean": 0.18351342411272256,
+          "global_sd_ddof1": 0.004025472394727069
+        },
+        "full_lovasz_v2b": {
+          "F2_mean": 0.20102553029757264,
+          "F2_sd_ddof1": 0.0019060940006623988,
+          "global_mean": 0.19734526401160823,
+          "global_sd_ddof1": 0.0017657481870441676
+        }
+      },
+      "delta_F2_mean": 0.014447716164378658,
+      "delta_global_mean": 0.013831839898885654,
+      "wins": 131,
+      "ties": 0,
+      "losses": 25,
+      "v2b_minus_historical": 0.00918553029757263,
+      "delta_F2_frame_ci95": [
+        0.012025746698590842,
+        0.016922136641641678
+      ],
+      "delta_global_frame_ci95": [
+        0.011414883672254976,
+        0.01625548659735527
+      ],
+      "delta_F2_sequence_ci95": [
+        0.011934025730344097,
+        0.017182462830596597
+      ],
+      "delta_global_sequence_ci95": [
+        0.010769145205444797,
+        0.0167469957556338
+      ],
+      "absent_class_fp": {
+        "other-vehicle": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 118,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 118,
+              "fp_pixels": 76,
+              "frames_with_fp": 12
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 118,
+              "fp_pixels": 22,
+              "frames_with_fp": 4
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 118,
+              "fp_pixels": 3,
+              "frames_with_fp": 1
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 118,
+              "fp_pixels": 62,
+              "frames_with_fp": 13
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 118,
+              "fp_pixels": 12,
+              "frames_with_fp": 6
+            }
+          },
+          "mean_full_v2_fp_pixels": 28.333333333333332,
+          "mean_v2b_fp_pixels": 30.333333333333332,
+          "mean_full_v2_frames_with_fp": 6.0,
+          "mean_v2b_frames_with_fp": 6.333333333333333
+        },
+        "person": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 44,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 44,
+              "fp_pixels": 0,
+              "frames_with_fp": 0
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 44,
+              "fp_pixels": 1,
+              "frames_with_fp": 1
+            }
+          },
+          "mean_full_v2_fp_pixels": 0.0,
+          "mean_v2b_fp_pixels": 0.6666666666666666,
+          "mean_full_v2_frames_with_fp": 0.0,
+          "mean_v2b_frames_with_fp": 0.6666666666666666
+        },
+        "trunk": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 17,
+              "fp_pixels": 3292,
+              "frames_with_fp": 17
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 17,
+              "fp_pixels": 3140,
+              "frames_with_fp": 17
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 17,
+              "fp_pixels": 1575,
+              "frames_with_fp": 16
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 17,
+              "fp_pixels": 2967,
+              "frames_with_fp": 17
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 17,
+              "fp_pixels": 1208,
+              "frames_with_fp": 15
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 17,
+              "fp_pixels": 2978,
+              "frames_with_fp": 15
+            }
+          },
+          "mean_full_v2_fp_pixels": 2025.0,
+          "mean_v2b_fp_pixels": 3028.3333333333335,
+          "mean_full_v2_frames_with_fp": 16.0,
+          "mean_v2b_frames_with_fp": 16.333333333333332
+        },
+        "traffic-sign": {
+          "s42": {
+            "full_v2": {
+              "frames_without_class": 16,
+              "fp_pixels": 87,
+              "frames_with_fp": 5
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 16,
+              "fp_pixels": 2418,
+              "frames_with_fp": 15
+            }
+          },
+          "s123": {
+            "full_v2": {
+              "frames_without_class": 16,
+              "fp_pixels": 136,
+              "frames_with_fp": 12
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 16,
+              "fp_pixels": 2093,
+              "frames_with_fp": 16
+            }
+          },
+          "s2024": {
+            "full_v2": {
+              "frames_without_class": 16,
+              "fp_pixels": 202,
+              "frames_with_fp": 8
+            },
+            "full_lovasz_v2b": {
+              "frames_without_class": 16,
+              "fp_pixels": 2283,
+              "frames_with_fp": 13
+            }
+          },
+          "mean_full_v2_fp_pixels": 141.66666666666666,
+          "mean_v2b_fp_pixels": 2264.6666666666665,
+          "mean_full_v2_frames_with_fp": 8.333333333333334,
+          "mean_v2b_frames_with_fp": 14.666666666666666
+        }
+      },
+      "per_class": {
+        "1": {
+          "id": 1,
+          "name": "car",
+          "tp": 423137,
+          "fp": 226187,
+          "fn": 364078,
+          "P": 0.6516577240329943,
+          "R": 0.5375113533151681,
+          "IoU": 0.41754111399030197,
+          "v2b_IoU": 0.43582019090332386,
+          "v2b_tp": 443118,
+          "delta_IoU": 0.018279076913021886
+        },
+        "2": {
+          "id": 2,
+          "name": "bicycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 18861,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "3": {
+          "id": 3,
+          "name": "motorcycle",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "P": null,
+          "R": null,
+          "IoU": null,
+          "v2b_IoU": null,
+          "v2b_tp": 0,
+          "delta_IoU": null
+        },
+        "4": {
+          "id": 4,
+          "name": "truck",
+          "tp": 8531,
+          "fp": 50750,
+          "fn": 57550,
+          "P": 0.1439078288153034,
+          "R": 0.12909913590896022,
+          "IoU": 0.07302000325256139,
+          "v2b_IoU": 0.08225831188970877,
+          "v2b_tp": 9654,
+          "delta_IoU": 0.009238308637147377
+        },
+        "5": {
+          "id": 5,
+          "name": "other-vehicle",
+          "tp": 26,
+          "fp": 96,
+          "fn": 135415,
+          "P": 0.21311475409836064,
+          "R": 0.00019196550527535974,
+          "IoU": 0.00019182953732191208,
+          "v2b_IoU": 4.425203006187909e-05,
+          "v2b_tp": 6,
+          "delta_IoU": -0.000147577507260033
+        },
+        "6": {
+          "id": 6,
+          "name": "person",
+          "tp": 0,
+          "fp": 0,
+          "fn": 186051,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "7": {
+          "id": 7,
+          "name": "bicyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3546,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "8": {
+          "id": 8,
+          "name": "motorcyclist",
+          "tp": 0,
+          "fp": 0,
+          "fn": 63,
+          "P": null,
+          "R": 0.0,
+          "IoU": 0.0,
+          "v2b_IoU": 0.0,
+          "v2b_tp": 0,
+          "delta_IoU": 0.0
+        },
+        "9": {
+          "id": 9,
+          "name": "road",
+          "tp": 3376455,
+          "fp": 507921,
+          "fn": 1427787,
+          "P": 0.8692400014828636,
+          "R": 0.7028070192966965,
+          "IoU": 0.6356083200007229,
+          "v2b_IoU": 0.637688034478334,
+          "v2b_tp": 3379466,
+          "delta_IoU": 0.0020797144776111276
+        },
+        "10": {
+          "id": 10,
+          "name": "parking",
+          "tp": 26714,
+          "fp": 376817,
+          "fn": 209785,
+          "P": 0.06620061407921572,
+          "R": 0.11295608015255879,
+          "IoU": 0.04355666573185764,
+          "v2b_IoU": 0.043581037725236825,
+          "v2b_tp": 27507,
+          "delta_IoU": 2.4371993379186663e-05
+        },
+        "11": {
+          "id": 11,
+          "name": "sidewalk",
+          "tp": 1144075,
+          "fp": 1377748,
+          "fn": 687689,
+          "P": 0.45366982536046346,
+          "R": 0.624575545758078,
+          "IoU": 0.3564638487097104,
+          "v2b_IoU": 0.3625441459022068,
+          "v2b_tp": 1156307,
+          "delta_IoU": 0.00608029719249642
+        },
+        "12": {
+          "id": 12,
+          "name": "other-ground",
+          "tp": 12571,
+          "fp": 63198,
+          "fn": 104096,
+          "P": 0.16591218044318917,
+          "R": 0.10775112071108368,
+          "IoU": 0.06989130736941596,
+          "v2b_IoU": 0.07716301034786559,
+          "v2b_tp": 14101,
+          "delta_IoU": 0.007271702978449632
+        },
+        "13": {
+          "id": 13,
+          "name": "building",
+          "tp": 2917989,
+          "fp": 896993,
+          "fn": 951675,
+          "P": 0.7648762169782191,
+          "R": 0.7540677950333672,
+          "IoU": 0.6121667659326022,
+          "v2b_IoU": 0.6190398052494928,
+          "v2b_tp": 2961466,
+          "delta_IoU": 0.006873039316890539
+        },
+        "14": {
+          "id": 14,
+          "name": "fence",
+          "tp": 400488,
+          "fp": 995637,
+          "fn": 331290,
+          "P": 0.28685683588503896,
+          "R": 0.547280732681223,
+          "IoU": 0.231842377193668,
+          "v2b_IoU": 0.23704021689218552,
+          "v2b_tp": 404196,
+          "delta_IoU": 0.005197839698517531
+        },
+        "15": {
+          "id": 15,
+          "name": "vegetation",
+          "tp": 691533,
+          "fp": 921956,
+          "fn": 617778,
+          "P": 0.42859480293946844,
+          "R": 0.5281655771623396,
+          "IoU": 0.3099283949433214,
+          "v2b_IoU": 0.31579259287355066,
+          "v2b_tp": 666065,
+          "delta_IoU": 0.005864197930229242
+        },
+        "16": {
+          "id": 16,
+          "name": "trunk",
+          "tp": 22638,
+          "fp": 60557,
+          "fn": 158727,
+          "P": 0.27210769877997476,
+          "R": 0.12482011413448019,
+          "IoU": 0.09357561528095833,
+          "v2b_IoU": 0.13791037497605238,
+          "v2b_tp": 39592,
+          "delta_IoU": 0.04433475969509405
+        },
+        "17": {
+          "id": 17,
+          "name": "terrain",
+          "tp": 660390,
+          "fp": 651803,
+          "fn": 817818,
+          "P": 0.503272003432422,
+          "R": 0.44675038966099495,
+          "IoU": 0.3100406523722178,
+          "v2b_IoU": 0.3090928690051506,
+          "v2b_tp": 642299,
+          "delta_IoU": -0.0009477833670671898
+        },
+        "18": {
+          "id": 18,
+          "name": "pole",
+          "tp": 37212,
+          "fp": 131821,
+          "fn": 119778,
+          "P": 0.22014636195299142,
+          "R": 0.2370342060003822,
+          "IoU": 0.12884550796195435,
+          "v2b_IoU": 0.15546492422705804,
+          "v2b_tp": 42922,
+          "delta_IoU": 0.026619416265103696
+        },
+        "19": {
+          "id": 19,
+          "name": "traffic-sign",
+          "tp": 1790,
+          "fp": 8012,
+          "fn": 77509,
+          "P": 0.1826157926953683,
+          "R": 0.022572794108374632,
+          "IoU": 0.02050142593716714,
+          "v2b_IoU": 0.13139023386816037,
+          "v2b_tp": 20759,
+          "delta_IoU": 0.11088880793099323
+        }
+      },
+      "excl_sign_mean_delta_IoU": 0.007692197895506674
+    }
+  },
+  "four_weather_equal_weight": {
+    "full_v2_F2_mean": 0.2013978866151188,
+    "v2b_F2_mean": 0.21675706415861554,
+    "full_v2_global_mean": 0.2030960675649917,
+    "v2b_global_mean": 0.21847008982269764,
+    "mean_delta_F2": 0.015359177543496748,
+    "mean_delta_global": 0.015374022257705913,
+    "historical_mean": 0.20385,
+    "v2b_minus_historical": 0.012907064158615533,
+    "per_weather_delta_F2": [
+      0.01660067983875202,
+      0.014581433822977793,
+      0.015806880347878517,
+      0.014447716164378658
+    ],
+    "per_seed_full_v2": {
+      "42": {
+        "F2": 0.2014047464096636,
+        "global_miou": 0.19960247374975332
+      },
+      "123": {
+        "F2": 0.20017241578393186,
+        "global_miou": 0.20593940638049213
+      },
+      "2024": {
+        "F2": 0.2026164976517609,
+        "global_miou": 0.2037463225647297
+      }
+    },
+    "per_seed_v2b": {
+      "42": {
+        "F2": 0.22049355138535154,
+        "global_miou": 0.21826356678636927
+      },
+      "123": {
+        "F2": 0.21616687725448883,
+        "global_miou": 0.22110568238503506
+      },
+      "2024": {
+        "F2": 0.21361076383600625,
+        "global_miou": 0.2160410202966886
+      }
+    }
+  },
+  "verdict": {
+    "cond1_dense_fog_f2_abs": {
+      "value": 0.2262438094375554,
+      "threshold": 0.22087,
+      "passed": true
+    },
+    "cond2_dense_fog_paired_ci_pos": {
+      "delta": 0.01660067983875202,
+      "frame_ci95": [
+        0.013468441984232813,
+        0.019749838137156372
+      ],
+      "sequence_ci95": [
+        0.011772816301544406,
+        0.020636459025900982
+      ],
+      "passed": true
+    },
+    "cond3_four_weather_mean_nonneg": {
+      "mean_delta": 0.015359177543496748,
+      "v2b_minus_historical": 0.012907064158615533,
+      "per_weather_delta_F2": [
+        0.01660067983875202,
+        0.014581433822977793,
+        0.015806880347878517,
+        0.014447716164378658
+      ],
+      "passed": true
+    },
+    "all_passed": true,
+    "decision": "PASS_BEYOND_SALSA_V2B"
+  }
+}
