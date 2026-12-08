@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-"""V2b 终考后离线深挖：只读 24 份 test CM + 已有汇总 JSON。
+"""V2b 终考后离线深挖：只读 dense_fog 的 6 份 test CM + 已有汇总 JSON。
 
 三块输出：
 1) 副作用归因：dense_fog 上 sign/trunk 空白帧误报的逐帧/逐序列定位（三种子均值）；
 2) 三方向统一对比表：方向十九(V1 test FAIL) / 方向二十(V2 val) / 方向二十一(V2b test PASS)；
 3) 失败案例：dense_fog ΔF2 最差 Top-10 帧，归因主要丢失类与误报类。
 
-红线：零前向、零重训、只读 test_cm_*.npz 与已有 JSON；不修改任何既有产物。
+红线：零前向、零重训、只读 test_cm_*.npz 与已有 JSON。
+注意：本脚本会重写自己的两份深挖产物（v2b_final_test_deepdive.json/.md），不触碰终考 summary/manifest/CM。
 """
 import os
 import json
@@ -48,6 +49,20 @@ def valid(cm):
     return v
 
 
+def assert_aligned(data):
+    """与终考汇总同口径：6 份 NPZ 的 ids/seq/GT(类1..19) 必须逐帧逐元素一致，
+    否则用 seed42 的 ids/seq 拼接其他种子会 silent 错配。"""
+    ref = data[("full_v2", 42)]
+    ids0, seq0 = ref["ids"], ref["seq"]
+    gt0 = valid(ref["cm"]).sum(1)[:, 1:]
+    for key, d in data.items():
+        if not (np.array_equal(ids0, d["ids"]) and np.array_equal(seq0, d["seq"])):
+            raise ValueError(f"deepdive alignment fail ids/seq: {key}")
+        if not np.array_equal(gt0, valid(d["cm"]).sum(1)[:, 1:]):
+            raise ValueError(f"deepdive alignment fail GT: {key}")
+    return ids0, seq0
+
+
 def f2_frame(cm):
     cm = np.asarray(cm, dtype=np.float64)
     tp = np.diagonal(cm, axis1=-2, axis2=-1)
@@ -71,8 +86,7 @@ def absent_fp_detail(cm_stack, c):
 def side_effect_attribution():
     """dense_fog 上 sign(19)/trunk(16) 空白帧误报的逐帧定位（三种子均值）。"""
     data = {(a, s): load(a, s, "dense_fog") for a in ARMS for s in SEEDS}
-    ids = data[("full_v2", 42)]["ids"]
-    seq = data[("full_v2", 42)]["seq"]
+    ids, seq = assert_aligned(data)
     result = {}
     for c in (19, 16):
         name = CLASS_NAMES[c]
@@ -158,8 +172,7 @@ def three_direction_comparison():
 def failure_cases():
     """dense_fog 上 ΔF2 最差 Top-10 帧（三种子均值差），归因主丢失类与误报类。"""
     data = {(a, s): load(a, s, "dense_fog") for a in ARMS for s in SEEDS}
-    ids = data[("full_v2", 42)]["ids"]
-    seq = data[("full_v2", 42)]["seq"]
+    ids, seq = assert_aligned(data)
     f2s = {}
     for a in ARMS:
         for s in SEEDS:
@@ -202,7 +215,7 @@ def failure_cases():
 def main():
     res = dict(
         part="V2b 终考后离线深挖",
-        note="只读 24 份 test_cm_*.npz 与已有汇总 JSON；零前向、零重训；不修改任何既有产物",
+        note="只读 dense_fog 6 份 test_cm_*.npz 与已有汇总 JSON；零前向、零重训；6 份已做 ids/seq/GT 全对齐校验",
         side_effect_attribution=side_effect_attribution(),
         three_direction_comparison=three_direction_comparison(),
         failure_cases_top10=failure_cases())
@@ -213,7 +226,7 @@ def main():
     # 报告
     L = []; A = L.append
     A("# V2b 终考后离线深挖报告\n")
-    A("> 只读 24 份逐帧 CM 与已有汇总 JSON；零前向、零重训。\n")
+    A("> 只读 dense_fog 6 份逐帧 CM 与已有汇总 JSON；零前向、零重训；副作用/失败案例仅针对 dense_fog。\n")
     A("## 1. 副作用归因：dense_fog 空白帧误报集中在哪些帧\n")
     se = res["side_effect_attribution"]
     for name, r in se.items():

@@ -35,52 +35,113 @@
   },
   "parity": {
     "s42": {
+      "absolute": {
+        "full_v2": {
+          "F2": 0.30148096011381564,
+          "ref_F2": 0.30148096011381564,
+          "diff_F2": 0.0,
+          "global_miou": 0.3022442564896816,
+          "ref_global": 0.3022442564896816,
+          "diff_global": 0.0
+        },
+        "full_lovasz_v2b": {
+          "F2": 0.33237729327236787,
+          "ref_F2": 0.33237729327236787,
+          "diff_F2": 0.0,
+          "global_miou": 0.3278655033249595,
+          "ref_global": 0.3278655033249595,
+          "diff_global": 0.0
+        }
+      },
       "delta_F2": 0.030896333158552225,
       "ref_delta_F2": 0.030896333158552225,
       "diff_F2": 0.0,
       "delta_global": 0.02562124683527789,
       "ref_delta_global": 0.02562124683527789,
       "diff_global": 0.0,
+      "abs_max_diff": 0.0,
       "passed": true
     },
     "s123": {
+      "absolute": {
+        "full_v2": {
+          "F2": 0.28974480195091673,
+          "ref_F2": 0.28974480195091673,
+          "diff_F2": 0.0,
+          "global_miou": 0.2976233875024325,
+          "ref_global": 0.2976233875024325,
+          "diff_global": 0.0
+        },
+        "full_lovasz_v2b": {
+          "F2": 0.31862335060174785,
+          "ref_F2": 0.31862335060174785,
+          "diff_F2": 0.0,
+          "global_miou": 0.32555894805994434,
+          "ref_global": 0.32555894805994434,
+          "diff_global": 0.0
+        }
+      },
       "delta_F2": 0.028878548650831115,
       "ref_delta_F2": 0.028878548650831115,
       "diff_F2": 0.0,
       "delta_global": 0.02793556055751184,
       "ref_delta_global": 0.02793556055751184,
       "diff_global": 0.0,
+      "abs_max_diff": 0.0,
       "passed": true
     },
     "s2024": {
+      "absolute": {
+        "full_v2": {
+          "F2": 0.28537336983409894,
+          "ref_F2": 0.28537336983409894,
+          "diff_F2": 0.0,
+          "global_miou": 0.29785185401353553,
+          "ref_global": 0.29785185401353553,
+          "diff_global": 0.0
+        },
+        "full_lovasz_v2b": {
+          "F2": 0.32766879884114714,
+          "ref_F2": 0.32766879884114714,
+          "diff_F2": 0.0,
+          "global_miou": 0.32445016940129756,
+          "ref_global": 0.32445016940129756,
+          "diff_global": 0.0
+        }
+      },
       "delta_F2": 0.04229542900704819,
       "ref_delta_F2": 0.04229542900704819,
       "diff_F2": 0.0,
       "delta_global": 0.026598315387762028,
       "ref_delta_global": 0.026598315387762028,
       "diff_global": 0.0,
+      "abs_max_diff": 0.0,
       "passed": true
     }
   },
   "other_weather_val_read": {
     "dense_fog": {
       "n_val": 78,
-      "status": "OK"
+      "status": "OK",
+      "note": "covered by 6-weight dense_fog val parity above"
     },
     "light_fog": {
       "n_val": 78,
       "bad": [],
-      "status": "OK"
+      "status": "OK",
+      "inference_checked": true
     },
     "rain": {
       "n_val": 16,
       "bad": [],
-      "status": "OK"
+      "status": "OK",
+      "inference_checked": true
     },
     "snow": {
       "n_val": 78,
       "bad": [],
-      "status": "OK"
+      "status": "OK",
+      "inference_checked": true
     }
   },
   "unlock_test": true

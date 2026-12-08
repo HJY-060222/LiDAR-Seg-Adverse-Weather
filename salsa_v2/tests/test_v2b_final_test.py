@@ -102,5 +102,58 @@ class TestFinalTestV2B(unittest.TestCase):
             self.assertAlmostEqual(got, direct, places=10)
 
 
+    def test_05_parity_catches_equal_offset_in_both_arms(self):
+        """GPT 2.3：F2/global 绝对值必须一致。旧逻辑只比差值，
+        两臂各自偏移同一常量时差值不变会误判通过；新逻辑必须拦截。"""
+        per_seed = {42: dict(F2_full=0.30, F2_v2b=0.33, gm_full=0.31, gm_v2b=0.34)}
+        checks = {
+            "s42_full_v2": dict(f2=0.30, global_miou=0.31),
+            "s42_full_lovasz_v2b": dict(f2=0.33, global_miou=0.34),
+        }
+        # 补齐 123/2024（与参考完全一致）
+        for s in (123, 2024):
+            per_seed[s] = dict(F2_full=0.30, F2_v2b=0.33, gm_full=0.31, gm_v2b=0.34)
+            checks[f"s{s}_full_v2"] = dict(f2=0.30, global_miou=0.31)
+            checks[f"s{s}_full_lovasz_v2b"] = dict(f2=0.33, global_miou=0.34)
+        p = ft.compute_parity(checks, per_seed)
+        self.assertTrue(all(v["passed"] for v in p.values()))
+
+        # 两臂同时 +0.01：差值不变，但绝对值偏移 → 必须判 False
+        shifted = dict(checks)
+        shifted["s42_full_v2"] = dict(f2=0.31, global_miou=0.32)
+        shifted["s42_full_lovasz_v2b"] = dict(f2=0.34, global_miou=0.35)
+        p2 = ft.compute_parity(shifted, per_seed)
+        self.assertFalse(p2["s42"]["passed"])
+        # 差值本身仍为 0，证明旧逻辑会漏掉
+        self.assertAlmostEqual(p2["s42"]["diff_F2"], 0.0, places=12)
+        self.assertGreater(p2["s42"]["abs_max_diff"], 0.005)
+
+    def test_06_deepdive_alignment_guard(self):
+        """deepdive 用 seed42 的 ids/seq 拼接其他种子，必须校验 6 份对齐。"""
+        import deepdive_v2b_final as dd
+        ids = np.array(["a_0", "a_1"])
+        seq = np.array(["a", "a"])
+        cm = np.zeros((2, 20, 20), dtype=np.int64)
+        cm[0, 9, 9] = 5
+        cm[1, 9, 9] = 7
+        d0 = dict(ids=ids, seq=seq, cm=cm.astype(float))
+        good = {(a, s): dict(ids=ids.copy(), seq=seq.copy(), cm=cm.astype(float).copy())
+                for a in dd.ARMS for s in dd.SEEDS}
+        out = dd.assert_aligned(good)
+        self.assertTrue(np.array_equal(out[0], ids))
+        # 篡改一份 GT → 必须抛错
+        bad = {k: dict(ids=v["ids"].copy(), seq=v["seq"].copy(), cm=v["cm"].copy())
+               for k, v in good.items()}
+        bad[("full_v2", 123)]["cm"][0, 9, 9] = 999
+        with self.assertRaises(ValueError):
+            dd.assert_aligned(bad)
+        # 篡改 ids → 必须抛错
+        bad2 = {k: dict(ids=v["ids"].copy(), seq=v["seq"].copy(), cm=v["cm"].copy())
+                for k, v in good.items()}
+        bad2[("full_lovasz_v2b", 42)]["ids"] = np.array(["a_0", "b_1"])
+        with self.assertRaises(ValueError):
+            dd.assert_aligned(bad2)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

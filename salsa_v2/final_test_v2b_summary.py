@@ -113,7 +113,8 @@ def main():
     if not os.path.isfile(lock):
         raise RuntimeError("test inference lock missing; refusing to summarize")
     mpath = os.path.join(AUD, "v2b_final_test_manifest.json")
-    mf = json.load(open(mpath, encoding="utf-8"))
+    with open(mpath, encoding="utf-8") as _f:
+        mf = json.load(_f)
     summary = dict(
         part="V2b 冻结后一次性四天气 test 终考统计",
         test_executed=True,

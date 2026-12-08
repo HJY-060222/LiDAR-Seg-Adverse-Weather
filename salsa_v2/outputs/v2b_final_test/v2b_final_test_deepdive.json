@@ -1,6 +1,6 @@
 {
   "part": "V2b 终考后离线深挖",
-  "note": "只读 24 份 test_cm_*.npz 与已有汇总 JSON；零前向、零重训；不修改任何既有产物",
+  "note": "只读 dense_fog 6 份 test_cm_*.npz 与已有汇总 JSON；零前向、零重训；6 份已做 ids/seq/GT 全对齐校验",
   "side_effect_attribution": {
     "traffic-sign": {
       "class_id": 19,

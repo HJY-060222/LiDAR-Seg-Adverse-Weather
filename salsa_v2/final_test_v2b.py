@@ -228,7 +228,8 @@ def cmd_manifest(args):
         got = sha256(p)
         if got != exp:
             raise ValueError(f"split sha mismatch {w}: {got} != {exp}")
-        d = json.load(open(p, encoding="utf-8"))
+        with open(p, encoding="utf-8") as _f:
+            d = json.load(_f)
         tr, va, te = (sorted(set(d[k])) for k in ("train", "val", "test"))
         cnt = (len(tr), len(va), len(te))
         if cnt != (nt, nv, nets):
@@ -263,6 +264,38 @@ def cmd_manifest(args):
     return 0
 
 
+def compute_parity(checks, per_seed, tol=1e-6):
+    """val 对拍：逐臂绝对值 + 两臂差值双重校验。
+
+    GPT 2.3 要求 F2 / global_miou 与参考逐项完全一致；仅比对差值会在
+    "两臂各自偏移相同量"时误判通过，故必须逐臂核对绝对值。
+    """
+    parity = {}
+    for seed in SEEDS:
+        r = per_seed[seed]
+        absolute = {}
+        for arm, fkey, gkey in (("full_v2", "F2_full", "gm_full"),
+                                ("full_lovasz_v2b", "F2_v2b", "gm_v2b")):
+            c = checks[f"s{seed}_{arm}"]
+            absolute[arm] = dict(
+                F2=c["f2"], ref_F2=r[fkey], diff_F2=abs(c["f2"] - r[fkey]),
+                global_miou=c["global_miou"], ref_global=r[gkey],
+                diff_global=abs(c["global_miou"] - r[gkey]))
+        got_f2 = checks[f"s{seed}_full_lovasz_v2b"]["f2"] - checks[f"s{seed}_full_v2"]["f2"]
+        got_gm = checks[f"s{seed}_full_lovasz_v2b"]["global_miou"] - checks[f"s{seed}_full_v2"]["global_miou"]
+        ref_f2 = r["F2_v2b"] - r["F2_full"]
+        ref_gm = r["gm_v2b"] - r["gm_full"]
+        abs_ok = all(v["diff_F2"] <= tol and v["diff_global"] <= tol for v in absolute.values())
+        delta_ok = abs(got_f2 - ref_f2) <= tol and abs(got_gm - ref_gm) <= tol
+        parity[f"s{seed}"] = dict(
+            absolute=absolute,
+            delta_F2=got_f2, ref_delta_F2=ref_f2, diff_F2=abs(got_f2 - ref_f2),
+            delta_global=got_gm, ref_delta_global=ref_gm, diff_global=abs(got_gm - ref_gm),
+            abs_max_diff=max(max(v["diff_F2"], v["diff_global"]) for v in absolute.values()),
+            passed=bool(abs_ok and delta_ok))
+    return parity
+
+
 def cmd_valcheck(args):
     os.makedirs(AUD, exist_ok=True)
     rig_precision()
@@ -275,7 +308,8 @@ def cmd_valcheck(args):
     if not mf["constants"]:
         raise RuntimeError("manifest incomplete")
     # 参考：three_seed_val_v2b.json 的逐种子 F2 / global
-    ref = json.load(open(os.path.join(OUT, "v2b_summary", "three_seed_val_v2b.json"), encoding="utf-8"))
+    with open(os.path.join(OUT, "v2b_summary", "three_seed_val_v2b.json"), encoding="utf-8") as _f:
+        ref = json.load(_f)
     per_seed = {r["seed"]: r for r in ref["per_seed"]}
     ids = frame_ids("dense_fog", "val", SPLITS["dense_fog"][0])
     if len(ids) != 78:
@@ -297,37 +331,47 @@ def cmd_valcheck(args):
             if dev == "cuda":
                 torch.cuda.empty_cache()
     tol = 1e-6
-    parity = {}
-    for seed in SEEDS:
-        r = per_seed[seed]
-        got_f2 = checks[f"s{seed}_full_lovasz_v2b"]["f2"] - checks[f"s{seed}_full_v2"]["f2"]
-        got_gm = checks[f"s{seed}_full_lovasz_v2b"]["global_miou"] - checks[f"s{seed}_full_v2"]["global_miou"]
-        # three_seed_val_v2b.json 的 per_seed 字段：F2_full / F2_v2b / gm_full / gm_v2b
-        ref_f2 = r["F2_v2b"] - r["F2_full"]
-        ref_gm = r["gm_v2b"] - r["gm_full"]
-        parity[f"s{seed}"] = dict(
-            delta_F2=got_f2, ref_delta_F2=ref_f2, diff_F2=abs(got_f2 - ref_f2),
-            delta_global=got_gm, ref_delta_global=ref_gm, diff_global=abs(got_gm - ref_gm),
-            passed=bool(abs(got_f2 - ref_f2) <= tol and abs(got_gm - ref_gm) <= tol))
-    # 其他三天气 val：只验证可读且无 NaN/Inf
+    parity = compute_parity(checks, per_seed, tol)
+    # 其他三天气 val：GPT 2.3 要求"读取与推理无异常、无 NaN/Inf"。
     val_read = {}
-    for w in WEATHERS:
-        if w == "dense_fog":
-            val_read[w] = dict(n_val=78, status="OK")
-            continue
-        ids_w = frame_ids(w, "val", SPLITS[w][0])
-        bad = []
-        for fid in ids_w:
-            p = os.path.join(ROOT, "02_processed", "rangeview", w, fid + ".npz")
-            try:
-                with np.load(p) as z:
-                    rr = z["range"]; it = z["intensity"]; yy = z["label"]; mm = z["mask"]
-                    assert rr.shape == (64, 2048) and it.shape == rr.shape
-                    assert yy.shape == rr.shape and mm.shape == rr.shape and mm.dtype == np.bool_
-                    assert int(yy.max()) <= 20
-            except Exception as e:
-                bad.append(dict(frame=fid, error=str(e)))
-        val_read[w] = dict(n_val=len(ids_w), bad=bad, status=("OK" if not bad else "FAIL"))
+    probe_m, _ = load_model("full_v2", 42, dev)  # 复用一份冻结权重做前向健全性探测
+    try:
+        for w in WEATHERS:
+            if w == "dense_fog":
+                # 该天气 val 已被上面 6 份权重的完整对拍推理覆盖，无需重复探测
+                val_read[w] = dict(n_val=SPLITS["dense_fog"][2], status="OK",
+                                   note="covered by 6-weight dense_fog val parity above")
+                continue
+            ids_w = frame_ids(w, "val", SPLITS[w][0])
+            bad = []
+            for fid in ids_w:
+                p = os.path.join(ROOT, "02_processed", "rangeview", w, fid + ".npz")
+                try:
+                    with np.load(p) as z:
+                        rr = np.asarray(z["range"], dtype=np.float32)
+                        it = np.asarray(z["intensity"], dtype=np.float32)
+                        yy = z["label"]; mm = z["mask"]
+                        assert rr.shape == (64, 2048) and it.shape == rr.shape
+                        assert yy.shape == rr.shape and mm.shape == rr.shape and mm.dtype == np.bool_
+                        assert int(yy.max()) <= 20
+                        assert np.isfinite(rr).all() and np.isfinite(it).all()
+                    # 真实前向：检查 logits 全有限且 argmax 在合法类域内
+                    xt = torch.from_numpy(np.stack([rr, it]).astype(np.float32)[None, ...]).to(dev)
+                    with torch.no_grad():
+                        logits, _ = probe_m(xt)
+                    if not bool(torch.isfinite(logits).all()):
+                        raise ValueError("non-finite logits in val inference")
+                    pred = logits.argmax(1).cpu().numpy()[0]  # (64,2048) 每像素预测
+                    if int(pred.min()) < 0 or int(pred.max()) >= NC:
+                        raise ValueError(f"pred out of range: [{pred.min()},{pred.max()}]")
+                except Exception as e:
+                    bad.append(dict(frame=fid, error=str(e)))
+            val_read[w] = dict(n_val=len(ids_w), bad=bad, status=("OK" if not bad else "FAIL"),
+                               inference_checked=True)
+    finally:
+        del probe_m
+        if dev == "cuda":
+            torch.cuda.empty_cache()
     all_ok = (all(v["passed"] for v in parity.values())
               and all(v["status"] == "OK" for v in val_read.values()))
     vp = dict(part="V2b val 对拍门控结果", tol=tol, checks=checks, parity=parity,
