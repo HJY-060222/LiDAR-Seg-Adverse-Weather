@@ -67,6 +67,7 @@ if ($Stage2) {
     Step "Stage2 recheck seed$s" { & $PY eval_v2.py recheck --seed $s 2>&1 | Tee-Object -FilePath (Join-Path $LOG "recheck_s$s.log") }
   }
   Step 'aggregate three seeds' { & $PY eval_v2.py aggregate 2>&1 | Tee-Object -FilePath (Join-Path $LOG 'aggregate.log') }
+  Step 'v2 delivery report' { & $PY v2_report.py 2>&1 | Tee-Object -FilePath (Join-Path $LOG 'v2_report.log') }
 } else {
   Write-Host "Stage2 not requested (-Stage2). Stop after seed42 gate."
 }

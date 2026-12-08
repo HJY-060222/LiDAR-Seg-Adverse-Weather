@@ -162,11 +162,12 @@ def train_one_arm(variant, exp_root, weather, seed, epochs, batch, patience, lr,
     log_path = os.path.join(out_dir, f"train_{variant}_s{seed}.csv")
     with open(log_path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["epoch", "ce", "l_pair", "lambda", "train_loss", "val_global_miou",
+        # GPT 指令 1.5：CSV 需保存 lr 真实值、逐轮耗时与峰值训练显存
+        w.writerow(["epoch", "ce", "l_pair", "lambda", "lr", "train_loss", "val_global_miou",
                     "val_frame_miou", "support_centers", "active_pairs",
                     "residual_abs_mean", "residual_p50", "residual_p95", "residual_p99",
                     "residual_max", "residual_constant_bias",
-                    *[f"samples_{k}" for k in SAMPLE_KEYS], "minutes"])
+                    *[f"samples_{k}" for k in SAMPLE_KEYS], "minutes", "peak_mem_mib"])
 
     best, bad, t0 = -1.0, 0, time.time()
     for ep in range(epochs):
@@ -255,8 +256,10 @@ def train_one_arm(variant, exp_root, weather, seed, epochs, batch, patience, lr,
         with open(log_path, "a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             nb = max(n_batches, 1)
+            lr_now = float(opt.param_groups[0]["lr"])
+            peak_mib = (torch.cuda.max_memory_allocated() / 1024.0 ** 2) if device == "cuda" and torch.cuda.is_available() else 0.0
             w.writerow([ep, f"{ce_tot/nb:.5f}", f"{pair_tot/nb:.5f}",
-                        f"{lam:.4f}", f"{tot/nb:.5f}", f"{gm:.6f}", f"{fm:.6f}",
+                        f"{lam:.4f}", f"{lr_now:.8f}", f"{tot/nb:.5f}", f"{gm:.6f}", f"{fm:.6f}",
                         sup_tot, act_tot,
                         f"{res_abs_sum/nb:.6f}",
                         f"{(sum(res_q['p50'])/len(res_q['p50'])) if res_q['p50'] else 0.0:.6f}",
@@ -265,7 +268,7 @@ def train_one_arm(variant, exp_root, weather, seed, epochs, batch, patience, lr,
                         f"{(max(res_q['max']) if res_q['max'] else 0.0):.6f}",
                         res_const,
                         *[samp_sum.get(k, 0) for k in SAMPLE_KEYS],
-                        f"{mins:.2f}"])
+                        f"{mins:.2f}", f"{peak_mib:.1f}"])
         if ep % log_every == 0:
             print(f"[{variant} s{seed}] ep{ep} loss={tot/max(n_batches,1):.4f} "
                   f"gMiou={gm:.6f} fMiou={fm:.6f} lam={lam:.3f} ({mins:.1f}min)", flush=True)
