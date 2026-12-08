@@ -68,3 +68,13 @@ python main.py manifest
 ## 证据等级提醒
 
 首轮 seed 42 验证若通过，只能说明"整套候选在低预算两圈形状上有正向信号"。是否宣称学到了三维形状，须做冻结几何负对照（置换 inner/outer，保留 d1/计数/支持，inner−outer 重算）；若正确几何与置换同样好，不能宣称形状收益。补种子、一次性 test 与端到端 bench 属下阶段，首版 CLI 不暴露 test 入口。
+
+## 方向二十二逻辑闭环（只读汇总，不训练/不推理/不碰 test）
+
+一键运行：
+
+```powershell
+& "E:\大三\论文\Scratch_Experiment\03_code（2）\salsa_v2\run_direction22_closure.ps1"
+```
+
+前置：已存在 `outputs/v3_b1_s42/`、`outputs/v3_pilot_s42/`、`outputs/v2b_final_test/` 的锁定产物。脚本先跑全量单测，再审计产物一致性/红线，最后生成 `outputs/direction22_closure/` 下的闭环 JSON、报告、证据表与门槛表。若审计失败则中止，不生成论文级报告。
