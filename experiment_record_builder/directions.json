@@ -1,0 +1,5154 @@
+[
+ {
+  "no": 1,
+  "name_cn": "一",
+  "title": "弱监督去噪与不确定性软加权路线验证",
+  "purpose": "验证弱监督去噪与不确定性软加权能否超过纯分割基线和修正后的两阶段统计滤波；建立跨天气双向泛化评测；验证不确定性对误分的检测能力。预注册协议：参数冻结（frozen_config.json + SHA）、三种子、patience=10、ddof=1、帧级 bootstrap 10000、测试集每配置一次、异常入台账。",
+  "final_summary": "三条闭环结论（写入中/英阴性结论论文并冻结）： ①在当前数据与训练协议下，弱监督去噪与不确定性软加权未超过纯分割或修正后的两阶段滤波。 ②不同恶劣天气之间存在显著但不对称的迁移退化。 ③不确定性对误分具有中等排序能力（AUROC≈0.705），可支持选择性预测（剔除最不确定 10% 像素使剩余准确率提升 2.66–2.90 个百分点），但不构成分割性能提升。 关键数字（新管线封箱）：B1 浓雾 0.21898±0.00244 / 雪 0.11721 / 雨 0.15107 / 轻雾 0.14916；B2c 浓雾 0.15129；A8 浓雾 0.20929；A8−B2c 浓雾 +0.03603 [0.01487,0.05693]（Holm p=0.009）；O1−B1 四天气均显著为负。 结论边界：不写\"WADS 负迁移普遍性\"\"容量不是瓶颈\"\"预训练没有价值\"\"副头优于预测熵\"\"跨天气鲁棒性提高\"。 为后续留下的诊断：Oracle 互补上限 dense_fog +0.0716；局部可修正率 d2=0.639、d3=0.379、comp=0.309；误分集中在边界与 0–20m；不确定性 Q1 误率 12.5% → Q5 52.3%。",
+  "overall": "阴性",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "1.1 方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "验证弱监督去噪与不确定性软加权能否超过纯分割基线和修正后的两阶段统计滤波；建立跨天气双向泛化评测；验证不确定性对误分的检测能力。预注册协议：参数冻结（frozen_config.json + SHA）、三种子、patience=10、ddof=1、帧级 bootstrap 10000、测试集每配置一次、异常入台账。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "1.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "封存",
+    "evidence": "",
+    "detail": "数据投影与划分 —— 运行 python s02_project_lidar.py，把点云投影为 64×2048 距离图像（WADS 独立 fov_up=15 与强度归一，npz 含 point_idx）；接着运行 python s03_make_splits.py --mode official 生成官方划分，序列互斥并哈希封存。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "27106 帧；1.0",
+    "verdict": "",
+    "evidence": "",
+    "detail": "数据审计 —— 运行 python s02_project_lidar.py --check 做只读诊断（35 组 27106 帧，WADS 强度 max=1.0、视场外剔除、逐行无堆积）；再运行 python s25_tests.py，44 项单测全过（滤波一致性、划分互斥、强度归一、point_idx 回指）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "8GB",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心矩阵重跑 —— 运行 python s27_gate2_queue.py --all，48 job（B1/B2c/B3/B5/O1/A8/M01/A1/A2/A3 × 三种子 + B1/O1 × 三天气）；统一官方划分、50 epoch+patience10、bs=32、lr=1e-4、无 KITTI 预训练；PUB1/CAP10x 因 8GB 显存用 bs=8（台账例外）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "评估与对照 —— 依次运行 python s08_eval.py（四天气评估、逐帧 npy）→ python s16_calibration.py（验证集拟合温度、测试集 ECE、帧级 AUROC CI）→ python s29_uncertainty_compare.py（副头 vs 熵 vs MSP）→ python s28_export_assets.py（逐像素资产）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "可纠正性诊断 —— 运行 python s31_correctability.py，得到 B1/B2c/B5 的 Oracle 互补上限、局部可修正率、错误分层（天气/类对/距离/边界）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "结果封箱 —— 运行 python s32_freeze_results.py，把 05_results/final/ 作为唯一结果源（data_audit、split/run_manifest、frame_metrics、final_results、final_statistics、main_comparisons，Holm 自动）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "期间修复并计入异常台账：WADS 强度量纲、帧级随机划分泄露、ddof 混用、bootstrap 伪重复、B2 评估期漏滤波、s02 投影张量长度 bug。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "1.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "三条闭环结论（写入中/英阴性结论论文并冻结）：",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "①",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "①在当前数据与训练协议下，弱监督去噪与不确定性软加权未超过纯分割或修正后的两阶段滤波。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "②",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "②不同恶劣天气之间存在显著但不对称的迁移退化。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "③",
+    "config": "",
+    "metrics": "2.90 个；0.705；2.66；2.90",
+    "verdict": "",
+    "evidence": "",
+    "detail": "③不确定性对误分具有中等排序能力（AUROC≈0.705），可支持选择性预测（剔除最不确定 10% 像素使剩余准确率提升 2.66–2.90 个百分点），但不构成分割性能提升。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.21898±0.00244；[0.01487,0.05693]；0.21898；0.00244；0.11721；0.15107；0.14916；0.15129；0.20929；0.03603；0.01487；0.05693；0.009",
+    "verdict": "",
+    "evidence": "",
+    "detail": "关键数字（新管线封箱）：B1 浓雾 0.21898±0.00244 / 雪 0.11721 / 雨 0.15107 / 轻雾 0.14916；B2c 浓雾 0.15129；A8 浓雾 0.20929；A8−B2c 浓雾 +0.03603 [0.01487,0.05693]（Holm p=0.009）；O1−B1 四天气均显著为负。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "结论边界：不写\"WADS 负迁移普遍性\"\"容量不是瓶颈\"\"预训练没有价值\"\"副头优于预测熵\"\"跨天气鲁棒性提高\"。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "12.5%；52.3%；0.0716；0.639；0.379；0.309；12.5；52.3",
+    "verdict": "",
+    "evidence": "",
+    "detail": "为后续留下的诊断：Oracle 互补上限 dense_fog +0.0716；局部可修正率 d2=0.639、d3=0.379、comp=0.309；误分集中在边界与 0–20m；不确定性 Q1 误率 12.5% → Q5 52.3%。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 18
+ },
+ {
+  "no": 2,
+  "name_cn": "二",
+  "title": "轻量几何特征注入与频域诊断探索",
+  "purpose": "天气 C0-log C4 Δ 95% CI Holm p 判定 浓雾(主) 0.0772 0.0780 +0.0009 [−0.0008,0.0025] 0.894 证据不足 雪 0.0686 0.0721 +0.0053 [0.0036,0.0071] 0.0 显著 雨 0.0718 0.0814 +0.0015 [−0.0021,0.0052] 0.894 证据不足 轻雾 0.0639 0.0656 −0.0002 [−0.0029,0.0022] 0.894 证据不足 说明：本章为寻找稳定增益的探索；按实际数据，结果为阴性，不写成阳性成功。 在前述诊断定位的边界+近距离混淆上，寻找稳定阳性算法：轻量几何通道输入（对数距离、强度、近似高度、回波掩码、相对距离跳变）；频域解耦仅作为条件式候选（须先验证增益）。主要假设：相对同协议 C0 取得验证集 ΔmIoU ≥ 0.01。",
+  "final_summary": "阶段二（验证集，种子 42）：C0 0.21671 → C1 0.23659（+0.020）→ C2 0.24427（+0.008）→ C3 0.23933 → PFD 0.24524（+0.001 vs C2）。5 通道几何是最大增量（+2.0 点）。 阶段四（测试集，三种子，156 帧/天气，Bonferroni）：C2 浓雾 0.1461 vs B1 0.14886（Δ−0.0028，CI [−0.0060, 0.0005]，不显著）、vs B2 0.1296（Δ+0.0165，显著）；PFD 浓雾 0.15125 vs B1 0.14886（Δ+0.0024，CI [−0.0005, 0.0053]，不显著）、vs B2 显著。雪/雨/轻雾两配置同样只显著超过 B2。 诚实结论：C2 与 PFD 在测试集均未显著超过 B1（浓雾 CI 均跨零），仅显著超过两阶段 B2；验证集 C1 +2.0 点的提升在测试集衰减为 −0.003~+0.001。**阳性线不成立**，最终退回阴性保底稿（B1 最优，本文方法不如 B1/B2c）。这是验证集筛选效应在测试集衰减的典型案例，如实报告。",
+  "overall": "阴性",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "天气",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "C0-log",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "C4",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "Δ",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "95% CI",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "Holm p",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "判定",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "浓雾(主)",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0772",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0772",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0780",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0780",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0009",
+    "verdict": "",
+    "evidence": "",
+    "detail": "+0.0009",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0008；0.0025",
+    "verdict": "",
+    "evidence": "",
+    "detail": "[−0.0008,0.0025]",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.894",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.894",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "证据不足",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "雪",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0686",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0686",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0721",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0721",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0053",
+    "verdict": "",
+    "evidence": "",
+    "detail": "+0.0053",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "[0.0036,0.0071]；0.0036；0.0071",
+    "verdict": "",
+    "evidence": "",
+    "detail": "[0.0036,0.0071]",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "显著",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "雨",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0718",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0718",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0814",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0814",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0015",
+    "verdict": "",
+    "evidence": "",
+    "detail": "+0.0015",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0021；0.0052",
+    "verdict": "",
+    "evidence": "",
+    "detail": "[−0.0021,0.0052]",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.894",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.894",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "证据不足",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "轻雾",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0639",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0639",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0656",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0656",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0002",
+    "verdict": "",
+    "evidence": "",
+    "detail": "−0.0002",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0029；0.0022",
+    "verdict": "",
+    "evidence": "",
+    "detail": "[−0.0029,0.0022]",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.894",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.894",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "证据不足",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "说明：本章为寻找稳定增益的探索；按实际数据，结果为阴性，不写成阳性成功。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "2.1 方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.01",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "在前述诊断定位的边界+近距离混淆上，寻找稳定阳性算法：轻量几何通道输入（对数距离、强度、近似高度、回波掩码、相对距离跳变）；频域解耦仅作为条件式候选（须先验证增益）。主要假设：相对同协议 C0 取得验证集 ΔmIoU ≥ 0.01。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "2.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1. 阶段二几何先导 —— 运行 python rv_experiment.py screen --weather dense_fog --seed 42，比较 C0（2 通道基线）、C1（5 通道几何）、C2（+循环移位）、C3（+类别加权）、PFD（C2+FFT 频域解耦）；仅验证集筛选，测试集零访问。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "2. 阶段三频域解耦（PFD-Net）—— 在 C2 基础上输入经 FFT 分离低/高频，低频 1×1 投影、高频 sigmoid 门控回注，再进 LiteUNet；参数量 117,927（仅多 35）。此机制在下一步的 confirm 命令中验证。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "156 帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "3. 阶段四最终确认 —— 依次运行 python rv_experiment.py confirm --config C2 与 python rv_experiment.py confirm --config PFD（各三种子四天气）；官方划分、156 帧/天气、帧级配对 bootstrap 10000、Bonferroni 修正；测试集每配置只评一次。随后 python s10_plot_figures.py / python s22_sensors_figures.py 出图。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "2.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段二（验证集，种子 42）",
+    "config": "",
+    "metrics": "2.0 点；0.21671；0.23659；0.020；0.24427；0.008；0.23933；0.24524；0.001；2.0",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段二（验证集，种子 42）：C0 0.21671 → C1 0.23659（+0.020）→ C2 0.24427（+0.008）→ C3 0.23933 → PFD 0.24524（+0.001 vs C2）。5 通道几何是最大增量（+2.0 点）。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段四（测试集，三种子，156 帧/天气，Bonferroni）",
+    "config": "",
+    "metrics": "156 帧；0.1461；0.14886；0.0028；0.0060；0.0005；0.1296；0.0165；0.15125；0.0024；0.0053",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段四（测试集，三种子，156 帧/天气，Bonferroni）：C2 浓雾 0.1461 vs B1 0.14886（Δ−0.0028，CI [−0.0060, 0.0005]，不显著）、vs B2 0.1296（Δ+0.0165，显著）；PFD 浓雾 0.15125 vs B1 0.14886（Δ+0.0024，CI [−0.0005, 0.0053]，不显著）、vs B2 显著。雪/雨/轻雾两配置同样只显著超过 B2。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "2.0 点；2.0；0.003；0.001",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "诚实结论：C2 与 PFD 在测试集均未显著超过 B1（浓雾 CI 均跨零），仅显著超过两阶段 B2；验证集 C1 +2.0 点的提升在测试集衰减为 −0.003~+0.001。**阳性线不成立**，最终退回阴性保底稿（B1 最优，本文方法不如 B1/B2c）。这是验证集筛选效应在测试集衰减的典型案例，如实报告。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 46
+ },
+ {
+  "no": 3,
+  "name_cn": "三",
+  "title": "雪天LiDAR语义可判定性学习",
+  "purpose": "本方向研究：对于已经产生有效回波的LiDAR点，当前观测是否足以支持固定类别体系下的可靠语义判断。SemanticSTF以invalid（label=20）标记语义不可判定点。本方向不再将其简单作为ignore丢弃，而是利用该标签学习逐点可判定性，并检验这种监督能否提供不同于MSP、预测熵、普通误分预测和第20类直接分类的信息。 主要评价对象为SemanticSTF雪天；浓雾、轻雾和雨天用于界定标签支持与跨天气适用边界，不预设四天气均成立。语义分支仅对19个有效类别计算损失；可判定性分支以valid=0、invalid=1为监督目标，最终修正协议的dec训练掩码固定为valid|invalid，ignore不参与dec训练或评价。 研究假设分为四层：①invalid标签在雪天具有足够样本支持且可学习；②联合训练模型在修正掩码后仍能复现雪天识别能力；③invalid识别不同于普通误分与安全误分识别；④模型能够以可接受的误拒判率、时延和显存部署。任一核心环节不成立，均收窄或停止相应主张，不通过测试集调参追逐阳性。",
+  "final_summary": "（1）标签审计证明雪天是最适合检验语义可判定性的天气。s37中，snow的invalid占比为5.42%，671/694帧含invalid；dense_fog和light_fog均为1.22%，rain仅0.30%。该比例为相应审计总体口径，不与后续test患病率混用。 天气 invalid占比 含invalid帧 熵AUPRC 密度AUPRC dense_fog 1.22% 266/637 0.0847 0.0382 snow 5.42% 671/694 0.1905 0.1418 rain 0.30% 48/114 0.0537 0.0360 light_fog 1.22% 323/631 0.0448 0.0259 （2）冻结先导和原联合训练均提供了初始可学习性证据。s38冻结头的AUPRC在dense_fog、snow、rain和light_fog上分别为0.1788、0.4531、0.2451和0.3958，均高于相应熵和密度基线；但雨天后续测试支持不足，不能据此宣称雨天成立。 天气 test invalid占比 s40 AUPRC（3种子） recall@5%FPR 判读 snow 22.74% 0.522 原协议雪天阳性 dense_fog 8.34% 0.248 弱 light_fog 1.77% 0.292 弱 rain 约0 无法评价 — 测试支持不足 （3）分",
+  "overall": "阳性",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "3.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "本方向研究：对于已经产生有效回波的LiDAR点，当前观测是否足以支持固定类别体系下的可靠语义判断。SemanticSTF以invalid（label=20）标记语义不可判定点。本方向不再将其简单作为ignore丢弃，而是利用该标签学习逐点可判定性，并检验这种监督能否提供不同于MSP、预测熵、普通误分预测和第20类直接分类的信息。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "19个",
+    "verdict": "",
+    "evidence": "",
+    "detail": "主要评价对象为SemanticSTF雪天；浓雾、轻雾和雨天用于界定标签支持与跨天气适用边界，不预设四天气均成立。语义分支仅对19个有效类别计算损失；可判定性分支以valid=0、invalid=1为监督目标，最终修正协议的dec训练掩码固定为valid|invalid，ignore不参与dec训练或评价。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "研究假设分为四层：①invalid标签在雪天具有足够样本支持且可学习；②联合训练模型在修正掩码后仍能复现雪天识别能力；③invalid识别不同于普通误分与安全误分识别；④模型能够以可接受的误拒判率、时延和显存部署。任一核心环节不成立，均收窄或停止相应主张，不通过测试集调参追逐阳性。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "3.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1. 阶段1 标签支持与无训练基线审计 —— 运行 python s37_decidability_audit.py：统计四天气 invalid 比例、含 invalid 帧数与评价支持，比较熵/MSP/距离/密度对 invalid 的识别；AUPRC 须与自然正样本比例同报，雨天测试集缺 invalid 则不作结论。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "2. 阶段2 冻结特征先导 —— 运行 python s38_decidability_pilot.py：冻结特征训练最小可判定性头，检验 invalid 监督是否含超出置信度与几何统计的可学习信号；仅用于决定是否进入联合训练，不与后续模型同协议比较。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "3. 阶段3 原联合训练与四天气评价 —— 运行 python s39_decidability_train.py（Range/Intensity 两通道联合训练 LiteUNet(5)+19 类语义头+可判定性头，四天气×种子 42/123/2024 共 12 run），再运行 python s40_decidability_eval.py（验证集选 checkpoint、测试集评 AUPRC 与 recall@5%FPR，语义/dec 损失各用有效掩码）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "4. 阶段4 替代监督对照与排错 —— 运行 python s44_train_head.py、python s45_joint_control.py、python s46_metric_matrix.py：s44 冻结 B1 的 1×1 头仅作冻结特征迁移诊断，不与 s39 直接比较；不同正类定义/患病率的 AUPRC 不横向比监督优劣。s45 的 J-invalid 早期训练未过有效性检查，原 s46 含该失败 run 的矩阵整体不作结论；检查确认 dec 损失、梯度、输出方差与过拟合能力均存在，故失败不归因于任务不可学，也不纳入正式对照。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "5. 阶段5 训练口径分组诊断 —— 运行 python s54_diag_groups.py：针对训练时 ignore 作 dec_t=0、测试时排除 ignore 的差异，在 val+test 分别评价 valid vs invalid、ignore vs invalid、valid+ignore vs invalid 并比较三组 dec 分数分布；仅解释行为，不替代单变量重训。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "6. 阶段6 训练掩码单变量复核 —— 运行 python s55_ab_mask.py：seed42 下 A 复制原掩码 m（含 ignore）、B 仅将 dec 训练掩码改为 valid|invalid；数据、归一、模型、优化器、选模规则一致，以 best val 的 checkpoint 评 test AUPRC；单种子差值仅作机制诊断。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "7. 阶段7 最终 B 与干净对照封箱 —— 运行 python s55_three_seed.py 与 python s53_result_ledger.py：冻结 B 协议 m_f=valid|invalid，种子 42/123/2024 复现，三种子均值±样本标准差为主结果；另设 clean_matrix、overlap、auiou、bootstrap 结果族，比较 J-invalid/J-invalid20/J-correctness/MSP/熵。J-correctness 用 1−p(correct) 作风险分、B1 预测错误为正类；跨任务考察 recall@固定 FPR、风险—覆盖率与高风险重叠。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "4.02/5.30；2.51%；5.30 ms；5.80 ms；1250 MiB；0.32217；0.58795；0.05009；2.51；1.0；0.0791；4.02；5.30；5.80",
+    "verdict": "",
+    "evidence": "",
+    "detail": "8. 阶段8 校准、KITTI 与部署复核 —— 依次运行 python s56_threshold_audit.py（val/test 一致聚合协议，阈值 0.32217）、python s55_test_recall_fpr.py（snow test recall 0.58795、FPR 0.05009、KITTI 误拒判 2.51%）、python s55_auiou_baselines.py（AUIoU 匹配基线）、python s59_temperature_scaling.py（温度缩放，最优 T=1.0）。十分箱 ECE 0.0791，多数分箱观测频率高于预测概率＝欠自信。模型 p50/p95=4.02/5.30 ms，几何+模型 p95=5.80 ms，参数 119,494，峰值显存 1250 MiB。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.2190",
+    "verdict": "",
+    "evidence": "",
+    "detail": "9. 阶段9 台账与投稿图件 —— 依次运行 python s54_pairwise_ci.py、python s61_backbone_paired.py、python s62_backbone_ledger.py（逐帧配对与第二骨干归档），python s54_manuscript_ledger.py（台账共 94 行、9 结果族，每行附 source 与 SHA256），python s55_pr_reliability_data.py 与 python s55_submission_figures.py（5 幅英文图：fig1_framework/fig2_crossweather/fig3_finalB_pr_cal_v2/fig4_mask_seeds/fig5_controls_overlap；fig3 用最终 B snow test 逐像素输出绘真 PR 与 10-bin 可靠性图），最后 python s57_salsa_full_finalB.py --seed 42/123/2024 --summarize（第二骨干）。图表只从台账及源文件生成，baseline_recheck 不与旧 B1=0.2190 混用。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "3.3 实验结论",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实验结论",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "5.42%；1.22%；0.30%；694帧；5.42；1.22；0.30",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（1）标签审计证明雪天是最适合检验语义可判定性的天气。s37中，snow的invalid占比为5.42%，671/694帧含invalid；dense_fog和light_fog均为1.22%，rain仅0.30%。该比例为相应审计总体口径，不与后续test患病率混用。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "天气",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "invalid占比",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "含invalid帧",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "熵AUPRC",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "密度AUPRC",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "dense_fog",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "1.22%；1.22",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1.22%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "266/637",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0847",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0847",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0382",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0382",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "snow",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "5.42%；5.42",
+    "verdict": "",
+    "evidence": "",
+    "detail": "5.42%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "671/694",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.1905",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.1905",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.1418",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.1418",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "rain",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.30%；0.30",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.30%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "48/114",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0537",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0537",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0360",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0360",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "light_fog",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "1.22%；1.22",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1.22%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "323/631",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0448",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0448",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0259",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.0259",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.1788；0.4531；0.2451；0.3958",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（2）冻结先导和原联合训练均提供了初始可学习性证据。s38冻结头的AUPRC在dense_fog、snow、rain和light_fog上分别为0.1788、0.4531、0.2451和0.3958，均高于相应熵和密度基线；但雨天后续测试支持不足，不能据此宣称雨天成立。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "天气",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "test invalid占比",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "s40 AUPRC（3种子）",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "recall@5%FPR",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "判读",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "snow",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "22.74%；22.74",
+    "verdict": "",
+    "evidence": "",
+    "detail": "22.74%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "0.723 ± 0.027",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "± 0.027",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.522",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.522",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "原协议雪天阳性",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "dense_fog",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "8.34%；8.34",
+    "verdict": "",
+    "evidence": "",
+    "detail": "8.34%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "0.246 ± 0.062",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "± 0.062",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.248",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.248",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "弱",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "light_fog",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "1.77%；1.77",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1.77%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "0.094 ± 0.022",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "± 0.022",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.292",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.292",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "弱",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "rain",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "约0",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "无法评价",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "—",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "测试支持不足",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.7002；0.9775；0.696；0.034；0.0038；0.281",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（3）分组诊断和单变量复核排除了“ignore直接造成虚高”的解释。s54中，valid vs invalid、ignore vs invalid及valid+ignore vs invalid的AUPRC分别为0.7002、0.9775和0.696；valid、ignore和invalid的dec分数均值分别为0.034、0.0038和0.281。ignore分数低于valid，不直接解释valid—invalid排序。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "s55配置",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "训练dec掩码",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "best val AUPRC",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "test AUPRC",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "epoch",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "A 原配置（seed 42）",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "m（含ignore）",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.6022",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.6022",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.7353",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.7353",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "49",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "B 修正掩码（seed 42）",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "valid | invalid",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.6023",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.6023",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.7290",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.7290",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "33",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0063",
+    "verdict": "",
+    "evidence": "",
+    "detail": "seed 42上B−A为−0.0063，说明排除ignore未造成明显下降；该结果支持修正协议可学习，但不构成三种子统计不劣证明。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.7505±0.0083；0.723±0.027；0.7505；0.0083；0.723；0.027；0.729",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（4）最终B形成当前主结果。修正掩码B协议在种子42/123/2024上的test AUPRC为0.7505±0.0083。s39的0.723±0.027保留为原协议三种子结果，s55 B的0.729保留为单种子复核值；论文主文统一引用最终B三种子汇总值。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "干净结果族",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "配置/比较",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "证据边界",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "clean_matrix",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "J-invalid",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.6142",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.6142",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "评价集合与最终B test分列",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "clean_matrix",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "J-invalid20",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.5342",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.5342",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "[0.150,0.276]；0.211；0.150；0.276",
+    "verdict": "",
+    "evidence": "",
+    "detail": "共同dev低于J-invalid；配对Δ=+0.211 [0.150,0.276]",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "bootstrap",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "J-invalid−MSP",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.417",
+    "verdict": "",
+    "evidence": "",
+    "detail": "ΔAUPRC +0.417",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "Holm结果按台账；正文不写p=0",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "bootstrap",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "J-invalid−熵",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.330",
+    "verdict": "",
+    "evidence": "",
+    "detail": "ΔAUPRC +0.330",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "同上",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "overlap",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "高风险区域重叠",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "6.8%；6.8",
+    "verdict": "",
+    "evidence": "",
+    "detail": "6.8%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "须同时注明k和重叠定义",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "auiou",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "AUIoU",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "0.1371 ± 0.0464（46帧，coverage 0.5–1.0）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "± 0.0464（46帧，coverage 0.5–1.0）",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "本流程不手抄未提供的数值",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.1318/0.1349；[0.150,0.276]；[0.331,0.439]；0.6142；0.5342；0.1435；0.1318；0.1349；0.211；0.150；0.276；0.386；0.331；0.439",
+    "verdict": "",
+    "evidence": "",
+    "detail": "干净监督矩阵（共同snow dev）中，J-invalid AUPRC=0.6142，J-invalid20=0.5342，J-correctness=0.1435，MSP/熵=0.1318/0.1349。逐帧配对结果显示：J-invalid相对J-invalid20的ΔAUPRC为+0.211，95%CI [0.150,0.276]；相对J-correctness为+0.386，95%CI [0.331,0.439]，经Holm校正在保守报告分辨率下p<10^-3。该显著性结论仅属于共同dev对照，不与最终B test的0.7505混为同一评价总体。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "6.8%；97.8%；6.8；97.8",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（5）invalid与模型误分具有不同识别结构。overlap结果族中，高风险区域重叠仅6.8%，invalid分数对B1普通误分的识别低于MSP，支持“语义不可判定”不能替代普通误分或安全误分检测。用户汇总中的“invalid点97.8%为误分”须先核对独立语义真值与误分定义；若只是将19类预测不等于invalid标签视为误分，则不作为论文证据。方向四的安全负结果保持不变。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（6）最终B完成同一模型口径下的工程复核。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "项目",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "协议与解释边界",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "冻结阈值",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.32217",
+    "verdict": "",
+    "evidence": "",
+    "detail": "0.32217",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "snow验证集按FPR=5%确定，KITTI不重选",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "校准",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0791",
+    "verdict": "",
+    "evidence": "",
+    "detail": "ECE = 0.0791",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "如实报告，不表述为校准优秀",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "KITTI误拒判",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "2.51%；2.51",
+    "verdict": "",
+    "evidence": "",
+    "detail": "2.51%",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "11序列",
+    "verdict": "",
+    "evidence": "",
+    "detail": "11序列、5317万有效点；须与snow test同阈值recall/FPR联合引用",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "模型本体时延",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "4.02 ms；5.30 ms；4.02；5.30",
+    "verdict": "",
+    "evidence": "",
+    "detail": "p50 4.02 ms / p95 5.30 ms",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "与几何+模型分开报告",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "几何+模型时延",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "5.80 ms；5.80",
+    "verdict": "",
+    "evidence": "",
+    "detail": "p95 5.80 ms",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "未测环节列清前不称端到端完整链路",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "参数量",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "119,494",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终B完整模型",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "峰值显存",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "1250 MiB",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1250 MiB",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终B实测",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "方向五s52",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "17.15 ms；17.15",
+    "verdict": "",
+    "evidence": "",
+    "detail": "候选生成17.15 ms",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "独立结果族，不计入invalid模型",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.1371±0.0464；0.162%；46帧；0.5；1.0；0.1371；0.0464；0.75383；0.1316；0.00286；0.162",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（补充）AUIoU按ACDC定义在coverage 0.5–1.0上计算，结果为0.1371±0.0464（46帧）。由于没有匹配AUIoU基线，该数值仅作描述，不写“表现良好”。旧阈值0.75383及由不一致聚合协议得到的召回0.1316、FPR 0.00286和KITTI 0.162%全部作废，不进入投稿稿件。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "2.51%；0.58795；0.05009；2.51",
+    "verdict": "",
+    "evidence": "",
+    "detail": "（7）方向三的最终结论限定为：显式invalid监督能够在SemanticSTF雪天上学习语义不可判定性，该能力在排除ignore的修正协议下复现，并区别于普通误分检测。最终B在一致聚合协议下的雪天test召回为0.58795、FPR为0.05009，接近验证集名义FPR；同一阈值在KITTI上的误拒判率为2.51%，说明操作点具有域依赖性，而非普适稳定。recall和FPR是类别条件指标，其变化不归因于患病率本身。现有证据不支持四天气通用、全点mIoU提高、安全关键误分下降或独立外部雪天确认。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 145
+ },
+ {
+  "no": 4,
+  "name_cn": "四",
+  "title": "雪天安全可判定性的零训练验证与独立确认",
+  "purpose": "方向三已在修正B协议下证明雪天invalid具有可学习性，但“invalid识别”不等于“安全相关误分（person/bicycle → road/sidewalk）可被拦截”。方向四使用当时封存的可判定性输出回答：在相同things覆盖率C_T=90%下，可判定性分数能否比MSP/熵拦截更多安全误分。总原则是先完成零训练验证，再决定是否投入完整训练；不一开始就实现LiON、Invascal或重新训练B1。",
+  "final_summary": "阶段0 产物：snow_manifest.csv、snow_split.json、invalid_statistics_by_frame.csv、s39_s40_evidence/。停止条件：若有效 person/bicycle→road/sidewalk 误判只存在于极少数帧，直接停止安全主终点（置信区间无可靠基础）。 阶段1（零训练过桥实验，不训练任何模型）： 阶段2（训练最小可判定性头及机制对照）： 阶段3（校准集确定阈值 + 完成安全评价）： 阶段4（冻结预注册并进行独立确认）： 阶段4 冻结预注册与独立确认 —— 运行 python s47_confirm.py（confirm 集为空则拒跑，不用 dev 冒充）：假设在确认集、things 覆盖率 90% 时 D-invalid 残余误判率低于开发集预选基线。三档：①统计与工程均成立（95%CI 上限<0 且下降≥3 点）；②仅统计成立（CI<0 但不足 3 点，写小效应）；③阴性（点估计不利或 CI 跨零，停止，不加模块或换阈值追阳性）。正式种子 42/123/2024，冻结后对确认集评一次。 阶段5（完成工程验证）： 阶段5 工程验证 —— RTX 4070 Laptop、batch=1 全链路测参数量占比、辅助头/ B1 / B1+辅助头时延、中位数/P95/峰值显存；“<1ms”为设计目标，实测满足才写入。拒判保",
+  "overall": "停止",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "4.1 方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "封存",
+    "evidence": "",
+    "detail": "方向三已在修正B协议下证明雪天invalid具有可学习性，但“invalid识别”不等于“安全相关误分（person/bicycle → road/sidewalk）可被拦截”。方向四使用当时封存的可判定性输出回答：在相同things覆盖率C_T=90%下，可判定性分数能否比MSP/熵拦截更多安全误分。总原则是先完成零训练验证，再决定是否投入完整训练；不一开始就实现LiON、Invascal或重新训练B1。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "4.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段0（封存证据 + 重建雪天数据协议）",
+    "config": "",
+    "metrics": "",
+    "verdict": "封存",
+    "evidence": "",
+    "detail": "阶段0（封存证据 + 重建雪天数据协议）：",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "0.1 补齐 s39/s40 证据 —— 运行 python s42_phase0_audit.py --weather",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "补齐 s39/s40 证据 —— 运行 python s42_phase0_audit.py --weather snow：收集 run_id、config_hash、帧清单与 split_hash、种子/检查点/骨干版本、标签与 invalid 映射版本、每帧 y_true/B1 预测/可判定性分数/MSP/熵、每次运行 invalid 阳性比例与 AUPRC（不只 0.723 均值）；同一次运行的两种后处理不算独立重复。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "0.2 修正标签与投影口径 —— 三类状态：有效语义（可判定=1，用原类别）、invalid（可判定=0，不算 19 类",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "修正标签与投影口径 —— 三类状态：有效语义（可判定=1，用原类别）、invalid（可判定=0，不算 19 类语义损失）、普通 ignore（不参与训练）；不得把 ignore、无回波与天气 invalid 合并。以 point_idx 实际保留点为训练单位，被投影丢弃点不提供不可见监督；重投影后另报投影碰撞分层。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "0.3 重新冻结雪天划分 —— 开发集（训练辅助头/选基线）、校准集（定阈值）、确认集（只评一次）；确认集不含 s39/",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "重新冻结雪天划分 —— 开发集（训练辅助头/选基线）、校准集（定阈值）、确认集（只评一次）；确认集不含 s39/s40 建模或调参帧，此前访问过的官方 test 只作探索性历史结果，不重新包装为独立终测。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段0 产物：snow_manifest.csv、snow_split.json、invalid_statistics_by_frame.csv、s39_s40_evidence/。停止条件：若有效 person/bicycle→road/sidewalk 误判只存在于极少数帧，直接停止安全主终点（置信区间无可靠基础）。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段1（零训练过桥实验，不训练任何模型）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（零训练过桥实验，不训练任何模型）：",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "1.1 生成逐点分析表 —— frame_id、sequence_id、cell_id/point_id、y_true、",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "生成逐点分析表 —— frame_id、sequence_id、cell_id/point_id、y_true、y_pred_b1、q_determinability、msp、entropy、raw_mask、is_invalid、is_projection_collision。安全误分定义为 y∈{person,bicycle} 且 ŷ∈{road,sidewalk}，只能发生在有效语义标注点，不能用 invalid 点代替。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "1.2 检验三种能力 —— A invalid 识别（患病率、AUPRC、recall@5%FPR、逐帧分布）；B 普通",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "检验三种能力 —— A invalid 识别（患病率、AUPRC、recall@5%FPR、逐帧分布）；B 普通误分识别（有效点上比较三分数对 B1 误分的排序，判断可判定性头是否只是错误检测器）；C 安全误分识别（相同 C_T=90% 下比较残余误判率、拦截召回、person/bicycle 覆盖率、正确 things 保留率）。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "1.3 过桥决策 —— 运行 python s43_bridge.py（零训练，不训练模型）：继续＝C_T=90% 时比",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "过桥决策 —— 运行 python s43_bridge.py（零训练，不训练模型）：继续＝C_T=90% 时比 MSP/熵拦截更多安全误分且残余误判率更低；补数据再判＝点估计有利但 bootstrap CI 跨零；停止＝只识别 invalid 较好但对有效 things 误分不优于 MSP/熵；禁止＝全局改善但 person/bicycle 覆盖率骤降或正确 things 被大量拒判。产物 bridge_by_frame.csv、bridge_summary.json、bridge_risk_coverage.pdf；仅此阶段通过才进入训练。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段2（训练最小可判定性头及机制对照）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（训练最小可判定性头及机制对照）：",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "2.1 冻结原分割模型 —— 冻结 B1 骨干与 19 类语义头，可判定性分支对骨干特征 detach，不联合微调，保证",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "冻结原分割模型 —— 冻结 B1 骨干与 19 类语义头，可判定性分支对骨干特征 detach，不联合微调，保证全点预测与 mIoU 不变；首轮仅 1×1 卷积或线性头，不引入复杂 Adapter。B1 约 0.118M 参数。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "2.2 两个同构训练头 —— D-invalid（监督 invalid vs 有效语义）回答能否学标注定义的不可判定性；",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "两个同构训练头 —— D-invalid（监督 invalid vs 有效语义）回答能否学标注定义的不可判定性；D-correctness（监督 B1 预测正确 vs 错误）回答普通正确性监督是否足够；后者须用交叉拟合/不重叠预测生成标签，不能依赖 B1 训练集高度拟合预测。两头输入、参数量、预算、划分、类别不平衡处理、阈值校准一致；先导种子 42/123，不上 LiON/Invascal。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "2.3 简单结构基线 —— 增加“invalid 作为第 20 类”直接分类基线，排除“纳入输出即足够”的解释；单独训练",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "简单结构基线 —— 增加“invalid 作为第 20 类”直接分类基线，排除“纳入输出即足够”的解释；单独训练，不与冻结 B1 混为同一实验族。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段3（校准集确定阈值 + 完成安全评价）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（校准集确定阈值 + 完成安全评价）：",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "3.1 主操作点 —— 固定 C_T=90%（person/bicycle 保留 90%、拒判 10%），阈值只在校准集",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "主操作点 —— 固定 C_T=90%（person/bicycle 保留 90%、拒判 10%），阈值只在校准集确定；全局 90%、things 80% 为辅助操作点，不参与主结论。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "3.2 唯一主要终点 —— 相同 C_T=90% 下 D-invalid 相对最佳基线的残余误判率差 Δr；最佳基线在开",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "唯一主要终点 —— 相同 C_T=90% 下 D-invalid 相对最佳基线的残余误判率差 Δr；最佳基线在开发集确定，确认阶段只保留这一个比较。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "3.3 辅助指标 —— 全点 AURC、things 安全 AURC、invalid AUPRC 与 recall@5%",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "辅助指标 —— 全点 AURC、things 安全 AURC、invalid AUPRC 与 recall@5%FPR、things-to-stuff 拦截召回、正确 things 保留率、person/bicycle 覆盖率、每帧残余误分数、投影碰撞分层。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "3.4 统计纪律 —— 配对帧级/序列块 bootstrap 10000 次、ddof=1、多比较 Holm 校正；保存",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "统计纪律 —— 配对帧级/序列块 bootstrap 10000 次、ddof=1、多比较 Holm 校正；保存重采样所需最小逐帧统计。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段4（冻结预注册并进行独立确认）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（冻结预注册并进行独立确认）：",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "3 点",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段4 冻结预注册与独立确认 —— 运行 python s47_confirm.py（confirm 集为空则拒跑，不用 dev 冒充）：假设在确认集、things 覆盖率 90% 时 D-invalid 残余误判率低于开发集预选基线。三档：①统计与工程均成立（95%CI 上限<0 且下降≥3 点）；②仅统计成立（CI<0 但不足 3 点，写小效应）；③阴性（点估计不利或 CI 跨零，停止，不加模块或换阈值追阳性）。正式种子 42/123/2024，冻结后对确认集评一次。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段5（完成工程验证）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（完成工程验证）：",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "1ms",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5 工程验证 —— RTX 4070 Laptop、batch=1 全链路测参数量占比、辅助头/ B1 / B1+辅助头时延、中位数/P95/峰值显存；“<1ms”为设计目标，实测满足才写入。拒判保留 semantic_state=UNKNOWN、occupancy_state=OCCUPIED_OR_UNKNOWN，不删除占据地图点；主张限于感知输出残余误风险，不外推整车安全。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段6（通过后补复杂基线与论文图表）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段6（通过后补复杂基线与论文图表）：",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段6 通过后的补充 —— 过桥与确认成立后再补 LiON/Invascal 同协议适配、WADS 雪噪声排序代理（仅附录）、SemanticKITTI 误拒判；正文四组结果：三类空间分布差异、同覆盖率安全误判下降、头机制消融、保留率/时延/失败案例。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "4.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段0（s42 已跑）",
+    "config": "",
+    "metrics": "15.93%；694 帧；46 帧；32 帧；0 帧；15.93",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段0（s42 已跑）：snow 共 694 帧，有效点 26,037,828、invalid 点 4,932,496（占有效+invalid 的 15.93%），671/694 帧含 invalid；开发集 46 帧、校准集 32 帧（均来自 val，B1 未训练），确认集 0 帧——s39/s40 已用全部 snow 帧，现有数据不存在独立确认集。产物见 05_results/phase0/。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段1（s43 零训练过桥，决策 stop）",
+    "config": "",
+    "metrics": "0.132/0.135；0.555；0.562；0.132；0.135；0.440；0.596；0.591；0.00437；0.00350；0.00455；0.038；0.230",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（s43 零训练过桥，决策 stop）：A invalid 识别 —— 可判定性头 AUPRC 0.555、recall@5%FPR 0.562，远高于 MSP/熵（0.132/0.135）；B 普通误分识别 —— 头 0.440，低于 MSP 0.596、熵 0.591；C 安全误分识别（C_T=90%）—— 头残余率 0.00437、熵 0.00350、MSP 0.00455，头拦截召回 0.038、熵 0.230。三项中只有 A 优于基线，C 不优于熵。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.723",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "结论：过桥 stop。可判定性头能识别 invalid（A），但对有效点上的普通误分与安全误分不优于 MSP/熵（B/C）；按玻尔停止条件“只识别 invalid、对有效 things 误分不优于 MSP/熵 → 停止安全主线”，不启动 s44 训练。方向四的安全假设不成立；方向三的“雪天 invalid 识别（test AUPRC 0.723）”仍是成立的阳性结果。该负结果记录为“invalid 监督 ≠ 安全误分识别”，写入讨论，并说明安全主线需要另立监督（如 B1 误分的交叉拟合标签）而非 invalid 标签。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "遗留：阶段4 独立确认需外部新数据（WADS 雪序列或 SemanticSTF 未用序列）；s47 在确认集为空时拒跑，不用 dev 冒充。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 32
+ },
+ {
+  "no": 5,
+  "name_cn": "五",
+  "title": "交叉拟合的候选修正收益学习",
+  "purpose": "研究问题：在冻结 B1 及原语义头的条件下，对当前预测与一个或多个局部候选类别，直接学习“执行该候选修正是否产生净收益”，替代以不确定性、invalid 或几何跳变间接推断可修正性的做法。首轮以 dense_fog 全点 mIoU 为主要终点，snow 仅作次要验证，不预设四天气共同成立。 现有依据：方向一留下 Oracle 互补上限 dense_fog +0.0716、局部可修正率 d2=0.639、d3=0.379、comp=0.309，以及不确定性 Q1 至 Q5 误率递增。上述结果只说明候选修正空间与误分排序信号存在，不证明净增益足够或可学习；d2/d3/comp 定义须先从 s31 代码和逐点输出复核。 核心机制：以交叉拟合或 B1 未参与训练的帧构造候选相关收益标签，学习逐点修正收益；推理时仅执行预测收益超过校准阈值的候选，其余点保留 B1 原预测。创新核查限定为“候选相关的净收益监督＋非正收益不执行的保护规则”，不将局部平滑、后验修正、轻量辅助头或不确定性门控本身作为首创。 目标与边界：争取形成全点分割阳性算法，但不预设阳性，不承诺国内外无人涉及。只有净 Oracle 上限、收益可学习性、独立确认和工程测量依次通过后，才形成新方法结论；任一环节失败均如实记录并停止。",
+  "final_summary": "阶段0（s42 --weather dense_fog）：dense_fog 共 637 帧，dev 46 / calib 32 / confirm 156；confirm 用未被 s39/s40 使用的 test 集（曾被 s08 用于 B1 历史评估）。 阶段1（s48 净 Oracle）：B1 mIoU 0.23382；d2 始终修正 0.23363（−0.00019）；d3 始终修正 0.23514（+0.00132）；逐点 Oracle（accuracy 上界）0.26047（+0.02665）。转移：错→对 17,222、对→错 18,852、错→错 454,453、对→对 1,098,434。Gate 0.005：PASS。 阶段2（s49/s50）：D-value AUPRC 0.046（随机水平 0.0164）；D-correctness AUPRC 0.922。 阶段3（s51）：D-value 门控 ΔmIoU −0.00065（FAIL），修正率 1.42%、有害率 0.53%。 结论：Oracle 阳性（+2.7 点空间），但 D-value 不可学习（AUPRC 0.046、门控 −0.00065）；按玻尔“仅 Oracle 阳性而 D-value 非阳性 → 停止，不通过增加模块追逐增益”，方向五停止，保留为诊断性负结果：“候选修正的净 Oracle ",
+  "overall": "停止",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "5.1 方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "研究问题：在冻结 B1 及原语义头的条件下，对当前预测与一个或多个局部候选类别，直接学习“执行该候选修正是否产生净收益”，替代以不确定性、invalid 或几何跳变间接推断可修正性的做法。首轮以 dense_fog 全点 mIoU 为主要终点，snow 仅作次要验证，不预设四天气共同成立。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.0716；0.639；0.379；0.309",
+    "verdict": "",
+    "evidence": "",
+    "detail": "现有依据：方向一留下 Oracle 互补上限 dense_fog +0.0716、局部可修正率 d2=0.639、d3=0.379、comp=0.309，以及不确定性 Q1 至 Q5 误率递增。上述结果只说明候选修正空间与误分排序信号存在，不证明净增益足够或可学习；d2/d3/comp 定义须先从 s31 代码和逐点输出复核。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心机制：以交叉拟合或 B1 未参与训练的帧构造候选相关收益标签，学习逐点修正收益；推理时仅执行预测收益超过校准阈值的候选，其余点保留 B1 原预测。创新核查限定为“候选相关的净收益监督＋非正收益不执行的保护规则”，不将局部平滑、后验修正、轻量辅助头或不确定性门控本身作为首创。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "目标与边界：争取形成全点分割阳性算法，但不预设阳性，不承诺国内外无人涉及。只有净 Oracle 上限、收益可学习性、独立确认和工程测量依次通过后，才形成新方法结论；任一环节失败均如实记录并停止。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "5.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段0 结果族与数据纪律核查 —— 仅用 s02→s03 official→s25 全通过资产（见方向一命令）；先核对方向二部分 B1 数值与封箱族协议差异、解释 C4 表 Δ 与两端不直接对齐的行，未完成前不据此选基线。冻结 run_id、config_hash、split_hash、prediction_dir、point_idx、raw_mask、逐点标签、B1 logits，旧测试值只读归档。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "数据划分 —— dense_fog 分收益头开发集、阈值校准集、独立确认集，按序列/连续帧块互斥；优先用 B1 未见帧构造收益标签，不足则按序列 K 折交叉拟合，禁止把 B1 训练集拟合预测当无偏错误标签。确认集不参与候选/特征/阈值/超参选择；无未用帧则只报探索性结果，不以 dev 冒充确认集。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1 候选修正与净 Oracle 预检 —— 运行 python s48_repair_oracle.py：冻结 B1，用预固定的距离—强度邻域 logit 候选，首轮仅 d2、d3 与 comp，不加新骨干；逐点记录原预测、候选类别、真值、不确定性、距离、边界、投影碰撞，统计错→对/对→错/错→另一错/对→对四类转移。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "收益标签 —— a_i,k = ℓ(ŷ_i,y_i) − ℓ(k,y_i)，ℓ 为训练前冻结的类加权分割损失；a>0 有益、a<0 有害、a=0 无净收益。mIoU 非逐点可分解，Oracle 除逐点收益外须直接重算全点及逐类 IoU，不把准确率收益当 mIoU 收益。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.005",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "净 Oracle Go/No-Go —— 分别算“逐点最优候选”“始终修正”“固定 d2/d3 修正”的配对 ΔmIoU、修正率、有害修正率；若逐点最优相对同协议 B1 平均净增益不足 0.005 或仅来自极少数帧/类，则停止、不训收益头（0.005 是研发门槛，非结果预测）。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2 交叉拟合收益头先导 —— 依次运行 python s49_build_repair_labels.py、python s50_repair_value_train.py：冻结 B1 与语义头，收益分支对骨干特征 detach；首轮仅 1×1 或线性头，输入 B1 特征、原预测概率、候选概率、MSP、熵及预固定局部统计，不得用测试标签构造输入。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "同构机制对照 —— D-value 学候选相关收益 a_i,k，D-correctness 学 B1 预测是否正确；两头输入、参数量、预算、划分、类别不平衡处理一致，正确性标签同样只能来自未训练帧或交叉拟合；先导种子 42/123，不联合微调，不堆叠方向三/四拒判模块。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "推理保护规则 —— 运行 python s51_repair_value_eval.py：对全部候选算预测收益，仅当最大预测收益>校准阈值 τ 才执行对应候选，否则保留 B1；τ 只在校准集确定；对照含始终修正、同修正率随机修正、MSP/熵门控、D-correctness 门控、固定 d2/d3。输出由 point_idx 回指点序，投影碰撞点单独分层。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3 先导评价 —— 主要终点为 dense_fog 开发集全点 mIoU 相对同协议 B1 的配对差；辅助含逐类 IoU、整体准确率、正确点保留率、修正率、有害修正率、错→另一错比例、边界/距离分层及 snow 次要结果；同帧多种子均值 + 帧级/序列块 bootstrap 10000、ddof=1、Holm 校正。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.005",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "先导 Go/No-Go —— 两种子均正向且平均 ΔmIoU≥0.005，且 D-value 优于始终修正、随机同比例、最佳 MSP/熵门控，才进入完整实验；若仅 Oracle 阳性而 D-value 非阳性，写“存在修正空间但当前特征不可学习”，停止、不追增益。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4 创新核查与完整对照 —— 过门后围绕实际机制检索后验语义修正、局部一致性、选择性细化、错误预测、候选相关价值学习、成本敏感决策，逐项对照 VoxelFix/RePL；只有监督目标、候选构造、保护规则可辨识差异时才保留创新表述，不写全球首创。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.005",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "完整实验 —— 冻结 pre_registration_v5.md：唯一主要比较为 D-value 对同协议 B1 的 dense_fog 全点 ΔmIoU；最佳门控基线开发集预选，确认阶段不重挑；正式种子 42/123/2024，冻结后评确认集一次；阳性要求 95%CI 下限>0，不足 0.005 但 CI 不跨零只报小效应。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5 工程验证 —— 运行 python s52_repair_deploy.py（先导 FAIL 未进入主线）：RTX 4070、batch=1 测参数量、收益头/候选生成/B1/B1+修正时延、峰值显存，报中位数与 p95；工程价值限于可接受开销降低残余风险，不以架构新颖性替代部署测量，不外推整车安全。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "5.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段0（s42 --weather dense_fog）",
+    "config": "",
+    "metrics": "637 帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段0（s42 --weather dense_fog）：dense_fog 共 637 帧，dev 46 / calib 32 / confirm 156；confirm 用未被 s39/s40 使用的 test 集（曾被 s08 用于 B1 历史评估）。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段1（s48 净 Oracle）",
+    "config": "",
+    "metrics": "0.23382；0.23363；0.00019；0.23514；0.00132；0.26047；0.02665；0.005",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（s48 净 Oracle）：B1 mIoU 0.23382；d2 始终修正 0.23363（−0.00019）；d3 始终修正 0.23514（+0.00132）；逐点 Oracle（accuracy 上界）0.26047（+0.02665）。转移：错→对 17,222、对→错 18,852、错→错 454,453、对→对 1,098,434。Gate 0.005：PASS。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段2（s49/s50）",
+    "config": "",
+    "metrics": "0.046；0.0164；0.922",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（s49/s50）：D-value AUPRC 0.046（随机水平 0.0164）；D-correctness AUPRC 0.922。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段3（s51）",
+    "config": "",
+    "metrics": "1.42%；0.53%；0.00065；1.42；0.53",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（s51）：D-value 门控 ΔmIoU −0.00065（FAIL），修正率 1.42%、有害率 0.53%。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "0.79%；2.7 点；930参数；3.18 ms；17.15 ms；18.68 ms；2.7；0.046；0.00065；0.79；3.18；17.15；18.68；140.8",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "结论：Oracle 阳性（+2.7 点空间），但 D-value 不可学习（AUPRC 0.046、门控 −0.00065）；按玻尔“仅 Oracle 阳性而 D-value 非阳性 → 停止，不通过增加模块追逐增益”，方向五停止，保留为诊断性负结果：“候选修正的净 Oracle 存在，但轻量特征学不会其收益；瓶颈在收益可学习性，不在修正空间”。阶段5（s52后续已跑）：收益头930参数（0.79%），B1时延3.18 ms、候选生成17.15 ms、完整测量总时延18.68 ms、峰值显存140.8 MB。候选生成开销较高，且D-value门控已失败，不改变方向五停止结论；s52结果仅作工程边界，不计入invalid模型开销。。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 25
+ },
+ {
+  "no": 6,
+  "name_cn": "六",
+  "title": "物理引导的跨天气invalid样本合成与真实监督校准",
+  "purpose": "目的方向：针对浓雾、轻雾和雨天invalid样本稀缺、真实监督不足的问题，利用现有SemanticKITTI晴天点云和SemanticSTF真实天气标签，研究物理退化模型驱动的invalid样本合成方法。算法贡献不在普通天气增强，而在于根据回波衰减、异常散射和可见性变化生成具有明确valid/invalid监督语义的训练样本，再用少量真实天气数据校准合成标签与真实标注之间的差异。 核心假设：现有晴天数据能够提供丰富的场景与类别结构，物理模型能够提供天气退化的可控制因素，真实invalid标签则用于约束合成监督的适用范围。若合成样本能够改善低资源天气的invalid识别，同时不损害雪天主结果，可形成“物理引导invalid合成＋真实监督校准”的独立算法路线。",
+  "final_summary": "【最终结论 2026-12-06：NO-GO，正式预算复核两种子确认，方向六停止】按玻尔建议用正式预算复核（light_fog、460帧训练、50ep、patience10、池化AUPRC选模、test封闭只评一次、seed42+123），四组real_only/plain_aug/phys_inv/full。test池化AUPRC：seed42 real_only 0.0947、plain_aug 0.0906、phys_inv 0.0875、full 0.0729；seed123 real_only 0.0846、plain_aug 0.0643、phys_inv 0.0608、full 0.0496。两种子上full均为四组最低，phys_inv也低于real_only——GO判据(full>real_only且full>plain_aug)在两种子、val/test上全部False。结论：正式预算下物理invalid合成与校准不仅无正向信号，反而系统性差于真实数据单独训练和普通增强；Sim2Real标签偏差未解决。方向六停止，不再增加物理参数，不写入论文正文。结果05_results/d6_formal_confirm*.json(含逐帧AP)；test仅为既有划分复核。 复现性核验条件：由于checkpoint保存被跳过，必须确认结果评价使用内存中按验证集池化AUPRC选",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "6.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：针对浓雾、轻雾和雨天invalid样本稀缺、真实监督不足的问题，利用现有SemanticKITTI晴天点云和SemanticSTF真实天气标签，研究物理退化模型驱动的invalid样本合成方法。算法贡献不在普通天气增强，而在于根据回波衰减、异常散射和可见性变化生成具有明确valid/invalid监督语义的训练样本，再用少量真实天气数据校准合成标签与真实标注之间的差异。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：现有晴天数据能够提供丰富的场景与类别结构，物理模型能够提供天气退化的可控制因素，真实invalid标签则用于约束合成监督的适用范围。若合成样本能够改善低资源天气的invalid识别，同时不损害雪天主结果，可形成“物理引导invalid合成＋真实监督校准”的独立算法路线。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "6.2 操作过程（先导实际执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（先导实际执行）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实际操作（2026-12-06 先导）—— 运行 python pilot_v3_d6.py（修正版，取代 pilot_d6_physics_synthesis.py / pilot_fix_d6.py）：seed42，五组对照 real_only/plain_aug/phys_input/phys_inv/full，训练标签 inv_train 与评价真值 inv_eval 分离；在 range-view 上按距离/强度/可见性做参数化退化（远距衰减、异常散射、可见性下降），物理判据标候选 invalid 且不读测试标签；评价 light_fog，m_f=valid|invalid，val AUPRC 选模、test 只评一次。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "正式复核运行记录：整合脚本前台执行曾被SIGTERM终止，改为后台后可持续训练；checkpoint写入04_runs/d6_formal时曾发生PermissionError，随后增加写入失败跳过和结果JSON降级保存。Windows DataLoader在num_workers=2下还暴露make_tf局部闭包无法pickle的问题，已将闭包改为顶层可pickle的Transform类，并用num_workers=2完成四组smoke后重跑正式seed 42/123。上述运行故障不作为阴性结果的科学证据，最终判读仅依据完整结果文件中的两种子指标。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "6.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结论 2026-12-06：NO-GO，正式预算复核两种子确认，方向六停止】",
+    "config": "",
+    "metrics": "460帧；0.0947；0.0906；0.0875；0.0729；0.0846；0.0643；0.0608；0.0496",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终结论 2026-12-06：NO-GO，正式预算复核两种子确认，方向六停止】按玻尔建议用正式预算复核（light_fog、460帧训练、50ep、patience10、池化AUPRC选模、test封闭只评一次、seed42+123），四组real_only/plain_aug/phys_inv/full。test池化AUPRC：seed42 real_only 0.0947、plain_aug 0.0906、phys_inv 0.0875、full 0.0729；seed123 real_only 0.0846、plain_aug 0.0643、phys_inv 0.0608、full 0.0496。两种子上full均为四组最低，phys_inv也低于real_only——GO判据(full>real_only且full>plain_aug)在两种子、val/test上全部False。结论：正式预算下物理invalid合成与校准不仅无正向信号，反而系统性差于真实数据单独训练和普通增强；Sim2Real标签偏差未解决。方向六停止，不再增加物理参数，不写入论文正文。结果05_results/d6_formal_confirm*.json(含逐帧AP)；test仅为既有划分复核。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "复现性核验条件：由于checkpoint保存被跳过，必须确认结果评价使用内存中按验证集池化AUPRC选出的最优状态，而不是最后一轮或随机状态；同时保存最优epoch、验证分数和逐帧评价。若该条件不能由代码与日志确认，则“池化AUPRC选模”表述应撤回，结果只能作为未完整复选的负向观测。缺少可写checkpoint不妨碍描述已保存的数值，但会削弱独立复跑和模型级复核能力。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 9
+ },
+ {
+  "no": 7,
+  "name_cn": "七",
+  "title": "射线一致的语义有效性—占据联合学习",
+  "purpose": "目的方向：利用LiDAR射线在返回点之前提供自由空间证据、在返回位置提供占据证据这一传感器几何特性，研究语义有效性、语义类别与占据状态的联合学习。该方向将invalid点视为“语义未知但仍可能具有占据证据”，避免把语义不可判定等同于无物体或可删除空间。 核心假设：现有点云即使缺少稠密占据真值，也可以通过射线约束构造自由空间与占据监督。联合学习可能使invalid检测获得更多几何证据，并改善未知区域在环境建模中的保守表达。该方向的论文价值取决于能否同时证明invalid识别和射线/占据一致性收益，而不是简单增加一个辅助损失。",
+  "final_summary": "【正式预算与协议】使用d7_formal_confirm.py完成460帧×50 epoch、patience 10、池化AUPRC选模及三种子汇总；种子42/123分别运行，随后执行--summarize。正式判读以相同评价总体上的baseline、mtl和ray_joint为准，不将先导val与正式test混为同一结果族。 【先导历史结果，已被正式确认取代】几何判据修正后free_ratio=0.313，通过几何自洽检查。低预算先导val为baseline 0.0759、occ_only 0.0312、mtl 0.0731、ray_joint 0.0947，曾形成机制信号；但先导仅25帧×6 epoch并采用逐帧选模，且既有test仅ray_joint 0.2404对baseline 0.2387。上述结果只保留为研发历史，不再作为GO或阳性依据。 【正式三种子结果：NO-GO】test AUPRC为baseline 0.7428±0.0055 > mtl 0.7380 > ray_joint 0.7377；ray_joint三颗种子均低于baseline，三颗种子的test GO判定均为False。val上ray_joint>baseline仅在seed 42成立，seed 123和2024均反转。ray_joint−baseline的配对bootstrap差为−0.0004",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "7.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：利用LiDAR射线在返回点之前提供自由空间证据、在返回位置提供占据证据这一传感器几何特性，研究语义有效性、语义类别与占据状态的联合学习。该方向将invalid点视为“语义未知但仍可能具有占据证据”，避免把语义不可判定等同于无物体或可删除空间。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：现有点云即使缺少稠密占据真值，也可以通过射线约束构造自由空间与占据监督。联合学习可能使invalid检测获得更多几何证据，并改善未知区域在环境建模中的保守表达。该方向的论文价值取决于能否同时证明invalid识别和射线/占据一致性收益，而不是简单增加一个辅助损失。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "7.2 操作过程（先导与正式确认实际执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（先导与正式确认实际执行）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.313",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实际操作（2026-12-06 先导 + 正式确认）—— 先运行 python pilot_v3_d7.py（修正版，取代 pilot_d7_ray_occupancy.py / pilot_fix_d7.py）：射线几何一致性检查（相邻回波间空洞=自由空间，free_ratio=0.313 通过）后做四组对照 baseline/occ_only/mtl/ray_joint；联合模型 OccNet（DecidabilityNet + Conv(22,64,1)→Conv(64,2,1) 占据头），损失=seg CE+dec BCE+occ BCE。再依次运行 python d7_formal_confirm.py --seed 42、python d7_formal_confirm.py --seed 123、python d7_formal_confirm.py --summarize 做正式预算确认（一键 run_next_steps.ps1）。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "7.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【正式预算与协议】",
+    "config": "",
+    "metrics": "460帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【正式预算与协议】使用d7_formal_confirm.py完成460帧×50 epoch、patience 10、池化AUPRC选模及三种子汇总；种子42/123分别运行，随后执行--summarize。正式判读以相同评价总体上的baseline、mtl和ray_joint为准，不将先导val与正式test混为同一结果族。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【先导历史结果，已被正式确认取代】",
+    "config": "",
+    "metrics": "25帧；0.313；0.0759；0.0312；0.0731；0.0947；0.2404；0.2387",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "【先导历史结果，已被正式确认取代】几何判据修正后free_ratio=0.313，通过几何自洽检查。低预算先导val为baseline 0.0759、occ_only 0.0312、mtl 0.0731、ray_joint 0.0947，曾形成机制信号；但先导仅25帧×6 epoch并采用逐帧选模，且既有test仅ray_joint 0.2404对baseline 0.2387。上述结果只保留为研发历史，不再作为GO或阳性依据。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【正式三种子结果：NO-GO】",
+    "config": "",
+    "metrics": "0.7428±0.0055；[0.0015, 0.0071]；0.7428；0.0055；0.7380；0.7377；0.0004；0.0036；0.0029；0.0015；0.0071",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【正式三种子结果：NO-GO】test AUPRC为baseline 0.7428±0.0055 > mtl 0.7380 > ray_joint 0.7377；ray_joint三颗种子均低于baseline，三颗种子的test GO判定均为False。val上ray_joint>baseline仅在seed 42成立，seed 123和2024均反转。ray_joint−baseline的配对bootstrap差为−0.0004，95%CI [−0.0036, 0.0029]，区间跨零，不支持收益。ray_joint相对mtl虽有小幅优势，配对95%CI [0.0015, 0.0071]为正，但该对照不能替代相对baseline的主要终点，也不足以证明射线一致机制有效。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结论：方向七正式停止】",
+    "config": "",
+    "metrics": "",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终结论：方向七正式停止】正式确认未复现先导验证集信号，射线一致联合学习没有超过同协议baseline。方向七从“先导有机制信号、待正式预算确认”降级为NO-GO，不进入论文正文，不继续调参或追加模块追逐阳性。该结论排除当前OccNet、射线监督、训练预算和评价协议下的联合算法，不否定所有占据或时序几何方法。方向三最终B仍是当前唯一主线阳性成果；方向六、八、九、十的“先导未定/代理NO-GO”状态不因本方向正式阴性而自动改变。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 10
+ },
+ {
+  "no": 8,
+  "name_cn": "八",
+  "title": "类别条件最优传输的跨天气invalid特征迁移",
+  "purpose": "目的方向：针对雪天invalid监督较充分而其他天气invalid样本稀缺的问题，研究从雪天到浓雾、轻雾和雨天的类别条件特征迁移。算法不使用目标天气测试标签，而是利用未标注目标帧，将源域valid/invalid特征分布与目标域进行结构化对齐，同时保持语义类别和几何属性的可分性。 核心假设：普通全局域对齐可能混合valid与invalid特征，类别条件最优传输能够依据特征距离、几何相似性和预测置信度构建运输代价，使雪天学习到的invalid结构更有选择地迁移到其他天气。该方向具有明确的优化目标和跨域学习机制，适合检验跨天气invalid阳性。",
+  "final_summary": "【最终结果：先导未定/代理NO-GO信号】目标val真值代理评价：source_direct 0.2548、global_corral 0.2541、global_ot 0.1620、class_ot 0.1564。class_ot未超过direct/CORAL/global_ot，代理层面NO-GO。修复：B3(pending误判GO)、B6(特征标签错位/类别代价写错)、B13(随机软标签→模型真实预测)、探针固定种子。限制：冻结特征+线性探针代理，非端到端；结论仅限代理信号，标'先导未定'，不写成端到端NO-GO。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "8.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：针对雪天invalid监督较充分而其他天气invalid样本稀缺的问题，研究从雪天到浓雾、轻雾和雨天的类别条件特征迁移。算法不使用目标天气测试标签，而是利用未标注目标帧，将源域valid/invalid特征分布与目标域进行结构化对齐，同时保持语义类别和几何属性的可分性。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "核心假设：普通全局域对齐可能混合valid与invalid特征，类别条件最优传输能够依据特征距离、几何相似性和预测置信度构建运输代价，使雪天学习到的invalid结构更有选择地迁移到其他天气。该方向具有明确的优化目标和跨域学习机制，适合检验跨天气invalid阳性。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "8.2 操作过程（先导实际执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（先导实际执行）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "2000 点",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实际操作（2026-12-06 先导）—— 运行 python pilot_v2_d8.py：源域 snow 带标签、目标域 light_fog 未标注训练帧（目标标签不参与运输/选模/阈值）；冻结最终 B 抽 seg20+geo2 特征，手写 Sinkhorn 熵正则 OT（各下采样 2000 点避免 O(Ns·Nt) 爆炸），四组对照 source_direct/global_corral/global_ot/class_ot（类别条件用模型真实软预测分层），冻结特征+线性探针在目标 val 真值上评价。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "8.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结果：先导未定/代理NO-GO信号】",
+    "config": "",
+    "metrics": "0.2548；0.2541；0.1620；0.1564",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终结果：先导未定/代理NO-GO信号】目标val真值代理评价：source_direct 0.2548、global_corral 0.2541、global_ot 0.1620、class_ot 0.1564。class_ot未超过direct/CORAL/global_ot，代理层面NO-GO。修复：B3(pending误判GO)、B6(特征标签错位/类别代价写错)、B13(随机软标签→模型真实预测)、探针固定种子。限制：冻结特征+线性探针代理，非端到端；结论仅限代理信号，标'先导未定'，不写成端到端NO-GO。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 7
+ },
+ {
+  "no": 9,
+  "name_cn": "九",
+  "title": "几何保持的图结构invalid推理与空间相关学习",
+  "purpose": "目的方向：针对现有逐像素invalid分类忽略空间相关性的问题，将点云或距离图像划分为几何保持的局部节点，利用图结构学习invalid证据在相邻区域之间的传播。算法重点不是简单平滑预测，而是让传播权重由距离、强度、局部结构和边界共同决定，从而在空间一致性与有效边界保持之间取得平衡。 核心假设：雪天invalid往往呈局部聚集，但普通均值平滑会侵蚀小目标和边界。学习型图传播能够利用区域上下文补充弱回波证据，同时通过几何边权阻止跨边界传播，有可能改善宏平均AUPRC、边界召回和校准。",
+  "final_summary": "【最终结果：先导未定/代理NO-GO信号】图精修真训练+可学习头+固定种子后val：finalB 0.3022、smooth 0.2328、graph_nogeom 0.2976、graph_geom 0.2976。图未超过逐点finalB，代理层面NO-GO；graph_nogeom与graph_geom数值相同，几何边权在8×32粗块1层消息传递下无可分辨差异(实现局限)。修复：B7(随机未训练→真训练+可学习dec头)、固定种子、best权重恢复。限制：冻结骨干代理评价，标'先导未定'。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "9.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：针对现有逐像素invalid分类忽略空间相关性的问题，将点云或距离图像划分为几何保持的局部节点，利用图结构学习invalid证据在相邻区域之间的传播。算法重点不是简单平滑预测，而是让传播权重由距离、强度、局部结构和边界共同决定，从而在空间一致性与有效边界保持之间取得平衡。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：雪天invalid往往呈局部聚集，但普通均值平滑会侵蚀小目标和边界。学习型图传播能够利用区域上下文补充弱回波证据，同时通过几何边权阻止跨边界传播，有可能改善宏平均AUPRC、边界召回和校准。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "9.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实际操作（2026-12-06 先导）—— 运行 python pilot_v2_d9.py：range-view 按 8×32 块划节点（每帧 512 节点），节点特征=块内通道均值+强度标准差+边界指示；手写 1 层消息传递（未装 torch_geometric），几何边权用特征差 exp 权重，可学习 dec 头真训练；冻结最终 B（seed42 best.pth）后加图精修，四组对照 finalB/固定平滑/graph_nogeom/graph_geom。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "9.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结果：先导未定/代理NO-GO信号】",
+    "config": "",
+    "metrics": "0.3022；0.2328；0.2976",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终结果：先导未定/代理NO-GO信号】图精修真训练+可学习头+固定种子后val：finalB 0.3022、smooth 0.2328、graph_nogeom 0.2976、graph_geom 0.2976。图未超过逐点finalB，代理层面NO-GO；graph_nogeom与graph_geom数值相同，几何边权在8×32粗块1层消息传递下无可分辨差异(实现局限)。修复：B7(随机未训练→真训练+可学习dec头)、固定种子、best权重恢复。限制：冻结骨干代理评价，标'先导未定'。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 7
+ },
+ {
+  "no": 10,
+  "name_cn": "十",
+  "title": "invalid覆盖约束的主动学习与标注效率优化",
+  "purpose": "目的方向：将研究目标从“使用全部标签提高模型性能”转为“在有限标注预算下最大化invalid学习效果”。利用现有数据集中的标签模拟标注 oracle，研究兼顾预测不确定性、valid/invalid原型覆盖、天气覆盖和空间多样性的主动选点或选区算法。该方向不需要新增数据或真实人工标注，可直接评估相同标注预算下的性能与达到目标性能所需预算。 核心假设：随机或纯熵采样会大量选择普通valid点，在invalid稀缺天气上浪费标注预算。引入invalid原型覆盖和天气—几何多样性后，可能用更少标签达到相同AUPRC，形成具有明确应用价值的标注效率算法。",
+  "final_summary": "【最终结果：先导未定/代理NO-GO信号】真值标签查询+封闭评价的预算曲线：full_coverage在0/4预算点超过random与entropy，代理层面NO-GO；coreset在1%/5%预算出现NaN(无invalid正样本)。修复：B8(用预测当标签→真值gt==20按块聚合)、探针固定种子。限制：冻结特征代理，标'先导未定'，不写成端到端NO-GO。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "10.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：将研究目标从“使用全部标签提高模型性能”转为“在有限标注预算下最大化invalid学习效果”。利用现有数据集中的标签模拟标注 oracle，研究兼顾预测不确定性、valid/invalid原型覆盖、天气覆盖和空间多样性的主动选点或选区算法。该方向不需要新增数据或真实人工标注，可直接评估相同标注预算下的性能与达到目标性能所需预算。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：随机或纯熵采样会大量选择普通valid点，在invalid稀缺天气上浪费标注预算。引入invalid原型覆盖和天气—几何多样性后，可能用更少标签达到相同AUPRC，形成具有明确应用价值的标注效率算法。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "10.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实际操作（2026-12-06 先导）—— 运行 python pilot_v2_d10.py：冻结最终 B 特征模拟 oracle，8×32 区域块为查询单位（标签仅选中后公开）；六策略 random/entropy/margin/coreset/invalid_unc/full_coverage，预算 1%/2%/5%/10%，每轮用选中真值标签训线性探针，评价帧 val 始终封闭。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "10.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结果：先导未定/代理NO-GO信号】",
+    "config": "",
+    "metrics": "",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终结果：先导未定/代理NO-GO信号】真值标签查询+封闭评价的预算曲线：full_coverage在0/4预算点超过random与entropy，代理层面NO-GO；coreset在1%/5%预算出现NaN(无invalid正样本)。修复：B8(用预测当标签→真值gt==20按块聚合)、探针固定种子。限制：冻结特征代理，标'先导未定'，不写成端到端NO-GO。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 7
+ },
+ {
+  "no": 11,
+  "name_cn": "十一",
+  "title": "深度冲突引导的 SALSA 解码器上采样",
+  "purpose": "继承方向二的几何研究动机，但将其作为一个未被旧实验检验的新候选：不再向LiteUNet注入几何输入通道，而是在SALSA-full最后一级d2→f1双线性上采样中，利用原始距离与粗网格代表距离之间的冲突调整特征插值。基模型、干预位置和作用机制均不同于方向二，原方向二的阴性结论不能代替本方向检验。 核心假设：标准双线性插值可能在遮挡边界、细前景和距离突变区域混合不兼容的粗特征；距离引导输出G与原输出U按U+a(G−U)混合后，可能减少有效语义点误分。首轮仅引入一个可学习标量a=sigmoid(alpha_logit)，干预区由原始回波mask、充分邻域支持和冲突强度J≥0.20确定。 本方向主要终点为dense_fog有效语义点上的全局mIoU，必须与invalid AUPRC、AUIoU和校准结果分族。目标是检验能否形成SALSA-guided相对同协议SALSA-full的语义mIoU阳性，不预设“超越SALSA”，也不把本方向写成既有阴性论文的延续优化。",
+  "final_summary": "【任务A/B：通过】SALSA-full dense_fog val基线复现：seed 42 base mIoU=0.299159，R Oracle增益+0.1181，R+ Oracle增益+0.1694；seed 123分别为0.302542、+0.1192、+0.1709；seed 2024分别为0.300497、+0.1172、+0.1679。三种子R+理想增益均远超预设+0.010门槛，说明冲突区域存在较大的理想可恢复错误空间，但该Oracle不代表现实算法可学习或实现这部分收益。 【冲突诊断】条件错误率随J分箱上升：J=0.0–0.1为17.9%，0.1–0.2为18.8%，0.2–0.4为28.4%，0.4–1.0为30.5%；语义边界错误率为50.2%。该结果支持冲突区域富含误分，但不能单独证明距离引导插值是有效修正机制。 【任务C：No-Go，决定性】seed 42：miou_orig=0.299159，miou_guided=0.299194，miou_permuted=0.299150，guided−orig=+0.000035，guided−permuted=+0.000044；seed 123：0.302542、0.302609、0.302617，两个差值分别为+0.000066和−0.000009；seed 2024：0.300497、0.300562、0",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "11.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "继承方向二的几何研究动机，但将其作为一个未被旧实验检验的新候选：不再向LiteUNet注入几何输入通道，而是在SALSA-full最后一级d2→f1双线性上采样中，利用原始距离与粗网格代表距离之间的冲突调整特征插值。基模型、干预位置和作用机制均不同于方向二，原方向二的阴性结论不能代替本方向检验。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "0.20",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：标准双线性插值可能在遮挡边界、细前景和距离突变区域混合不兼容的粗特征；距离引导输出G与原输出U按U+a(G−U)混合后，可能减少有效语义点误分。首轮仅引入一个可学习标量a=sigmoid(alpha_logit)，干预区由原始回波mask、充分邻域支持和冲突强度J≥0.20确定。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "本方向主要终点为dense_fog有效语义点上的全局mIoU，必须与invalid AUPRC、AUIoU和校准结果分族。目标是检验能否形成SALSA-guided相对同协议SALSA-full的语义mIoU阳性，不预设“超越SALSA”，也不把本方向写成既有阴性论文的延续优化。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "11.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "1. GPT推荐的标准准备顺序：在已有02_processed/与04_runs/的数据根目录下获取Range-View-代码，进入代码目录后先运行 python rv_experiment.py smoke --device cuda，再运行 python tests_salsa_guided.py，随后运行 python rv_experiment.py manifest --manifest-mode generate 和 python rv_experiment.py check --weather dense_fog。该顺序用于依次完成CUDA探活、数值自检、数据/权重指纹清单和数据集识别。依赖安装应保留现有可用CUDA版PyTorch，只补缺失包，不让requirements.txt盲目替换本机PyTorch。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "2. 本次实际完成状态的记录边界：已明确回报完成tests_salsa_guided.py六项测试、权重/数据识别、diagnose和intervene。截图中的smoke、manifest generate与pack-reports属于GPT推荐顺序，但未逐项提供实际日志，因此不在本记录中补写为已执行；若后续补跑，应保存对应命令、时间戳和输出文件。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "3. 代码与权重核查（已完成）：使用GPT提供的ZIP，提交2ac4093；实际运行根目录rv_experiment.py，SHA记录为415a678771f277aa，与ZIP内一致。03_code中的旧版SHA记录为cb5ff17f74e3af25，本次未使用。check确认现有SALSA_s42、SALSA_s123和SALSA_s2024权重及数据划分均被识别，未下载新数据。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "4. 任务A/B（已完成）：按README运行 python rv_experiment.py diagnose --model SALSA-full --weather dense_fog --split val --seeds 42 123 2024 --source legacy --device cuda。完成SALSA-full基线复现、冲突分箱、R/R+区域Oracle和逐帧结果保存。结果目录为05_results/salsa_guided/diagnose_v2/diagnose/dense_fog_val/；原diagnose目录图片被预览器占用，因此补跑写入diagnose_v2。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.20；0.50",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "5. 任务C（已完成）：实际运行 python rv_experiment.py intervene --model SALSA-full --weather dense_fog --split val --seeds 42 123 2024 --source legacy --device cuda --tau 0.20 --blend-a 0.50。截图省略tau与blend-a，可能依赖程序默认值；本流程保留实际使用的显式参数，防止默认值变化造成结果不可复现。GPT README第22、179行及代码均只设计一套permuted联合slot置换，用于打乱有效邻居槽位中的距离—特征对应；Feature-permute与Range-permute是此前评审提出的可选扩展，不属于GPT原设计的必做项目，因此本次不存在“代码少做一套置换”的问题。结果目录为05_results/salsa_guided/intervene/dense_fog_val/。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.20",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "6. 核心代码机制核查（已完成）：逐行核对salsa_model.py后，compute_coarse_grid按2×2粗网格计算有效距离中位数；compute_conflict_info生成每像素粗邻居距离、冲突强度J、支持度和干预区R（J≥0.20）；_range_guided_upsample计算U+a·(G−U)，距离权重由双线性权重与exp[−|距离差|/(τ·max)]相乘，并仅在R区生效。permute_seed用于联合slot置换。所核查函数、命令参数和README第179行联合判据相互一致，未发现核心实现偏离GPT描述；该结论限于本次核查范围，不等同于证明全部代码不存在任何缺陷。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "10.6%；5.8%；4.8%；10.6；0.2；0.4；5.8；1.0；4.8",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "7. 不变性与效应量级核查（已完成）：max_a0_diff=0，outside_Rp_changed_guided/permuted=0，说明a=0数值等价及R+区域外零改动两项检查通过。R区约占有效点10.6%（J=0.2–0.4占5.8%，J=0.4–1.0占4.8%），且R内权重还受指数距离衰减约束，因此实际特征改变受到明显限制。全局评价总体约257万点，少量净混淆转移即可对应小数点后第5位的mIoU变化。R_w2c_guided=323表示Wrong→Correct计数，不能解释为全部预测改变点数；上述代码结构和小效应量级相互一致，是本次固定参数下效应有限的实现层面解释，而不是对所有距离引导方法的普遍否定。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "8. 停止规则（已执行）：任务C要求guided−orig>0且guided−permuted>0；第二项在seed 123和2024上为负，故不运行fit/train，不进入四天气confirm、配对bootstrap或端到端bench。不得使用scripts/run_beyond_salsa.sh等一键流程绕过门槛继续训练；只有未来重新定义并预注册新的干预机制后，才可另立实验。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "9. 结果打包（可选，非训练步骤）：如使用 python rv_experiment.py pack-reports --tag host_run1，只将其视为本地轻量结果归档。打包前检查内容，不纳入数据集、模型权重或大型中间文件，不自动执行git push或公开上传；该命令是否已实际运行需以日志为准。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "11.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【任务A/B：通过】",
+    "config": "",
+    "metrics": "0.299159；0.1181；0.1694；0.302542；0.1192；0.1709；0.300497；0.1172；0.1679；0.010",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【任务A/B：通过】SALSA-full dense_fog val基线复现：seed 42 base mIoU=0.299159，R Oracle增益+0.1181，R+ Oracle增益+0.1694；seed 123分别为0.302542、+0.1192、+0.1709；seed 2024分别为0.300497、+0.1172、+0.1679。三种子R+理想增益均远超预设+0.010门槛，说明冲突区域存在较大的理想可恢复错误空间，但该Oracle不代表现实算法可学习或实现这部分收益。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【冲突诊断】",
+    "config": "",
+    "metrics": "17.9%；18.8%；28.4%；30.5%；50.2%；0.0；0.1；17.9；0.2；18.8；0.4；28.4；1.0；30.5",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【冲突诊断】条件错误率随J分箱上升：J=0.0–0.1为17.9%，0.1–0.2为18.8%，0.2–0.4为28.4%，0.4–1.0为30.5%；语义边界错误率为50.2%。该结果支持冲突区域富含误分，但不能单独证明距离引导插值是有效修正机制。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【任务C：No-Go，决定性】",
+    "config": "",
+    "metrics": "0.299159；0.299194；0.299150；0.000035；0.000044；0.302542；0.302609；0.302617；0.000066；0.000009；0.300497；0.300562；0.300583；0.000065",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【任务C：No-Go，决定性】seed 42：miou_orig=0.299159，miou_guided=0.299194，miou_permuted=0.299150，guided−orig=+0.000035，guided−permuted=+0.000044；seed 123：0.302542、0.302609、0.302617，两个差值分别为+0.000066和−0.000009；seed 2024：0.300497、0.300562、0.300583，两个差值分别为+0.000065和−0.000021。guided−orig虽三种子均为正，但绝对变化仅约3.5×10⁻⁵至6.6×10⁻⁵，且真实引导在2/3种子上不如统一置换，未通过README规定的联合门槛。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【代码审计补充】",
+    "config": "",
+    "metrics": "0.20；0.50",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【代码审计补充】机制、运行命令和判读均符合GPT原始描述：diagnose使用三种子、legacy来源与CUDA；intervene显式固定tau=0.20、a=0.50；联合判据为guided−orig>0且guided−permuted>0。本次未跑fit、未调tau或blend-a追逐阳性、未更换种子。因此No-Go不是由命令遗漏或单/双置换误解造成的；结论强度限定为“当前代码实现的固定参数距离引导未显示可辨识收益”。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【SALSA工程审计补充】",
+    "config": "",
+    "metrics": "10.6%；15.8%；12.8%；50.4%；0.2；10.6；15.8；12.8；50.4；0.0048",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【SALSA工程审计补充】修复文件名截取、嵌套YAML和manifest按seed分块三处脚本问题后，dense_fog原始bin/label为637/637且同名配对637，train/val/test命中403/78/156全部对齐；原始x,y,z,intensity,ring五通道和point_idx可用。高冲突区J≥0.2约占10.6%像素并贡献15.8%错误，语义边界约5%像素贡献12.8%错误、条件错误率50.4%；car聚焦Oracle仅+0.0048，不足单独立项。bicycle/motorcycle的IoU空值对应support=0，不是脚本误判；NO_SAVED_TEST_PERCLASS_FOR_SALSA与端到端raw字段MISSING按实记录，未重跑test。上述审计只补充错误结构和数据可行性，不改变方向十一任务C的No-Go，也不为相同距离引导机制重新开训。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结论：负结果，停止】",
+    "config": "",
+    "metrics": "0.17；0.5；0.20",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "【最终结论：负结果，停止】Oracle显示R+区域约有+0.17 mIoU的理想可恢复空间，但固定a=0.5、tau=0.20的距离引导冻结干预仅产生极小变化，且未稳定优于联合slot置换。核心代码核查与不变性检查支持该结果不是由所核查的命令或机制实现偏离造成，现有证据不支持收益来自距离冲突机制。因此不运行fit，不宣称SALSA-guided优于SALSA-full，也不写入论文正文。该结论仅排除当前参数化和冻结干预设置下的局部上采样机制，不否定其他参数、可训练变体或所有几何引导方法，也不改变方向二或invalid可靠性研究的既有结论。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 21
+ },
+ {
+  "no": 12,
+  "name_cn": "十二",
+  "title": "投影碰撞单元的语义—有效性集合解码",
+  "purpose": "目的方向：针对多个三维点投影到同一RangeView单元时被单一最近点或单一标签代表的问题，利用现有point_idx、raw_mask和原始点序，将每个碰撞单元建模为包含距离、强度、语义与valid/invalid状态的多点集合。研究目标是先预测单元内标签集合，再依据每个原始点的观测属性完成逐点解码，而不是继续修改普通卷积或上采样模块。 核心假设：碰撞单元内可能存在语义冲突、valid/invalid冲突和前后遮挡关系，单标签投影会系统性丢失细杆、行人和边界点信息。若碰撞相关错误具有足够可恢复空间，集合预测与逐点解码可能改善碰撞点子集的语义和invalid识别。该方向在本轮检索中未发现直接同构工作，但不构成国内外无人做过的证明。",
+  "final_summary": "【阶段1零训练诊断结果 2026-12-06：No-Go，方向十二停止】dense_fog val 40帧：①碰撞单元占比0.006（9443/1,566,975）、碰撞点占比0.0121（18,954/1,566,980）——碰撞本身极少；②碰撞单元内语义冲突率0.6277（5,927/9,443）虽高，但valid/invalid冲突仅399单元（0.0423）——绝对数量小；③碰撞点占保留点1.21%；④乐观Oracle可修复1,074单元（占碰撞有效单元26%），但相对全图有效点仅约0.07%mIoU上界。按玻尔No-Go条件\"碰撞点占比或Oracle上界过低\"，碰撞占比0.6%与全局上界0.07%均过低，立即停止，不写集合监督构造/模型/训练代码（阶段2-5不执行）。结果：05_results/pilot_d12_collision.json。口径：上界为乐观代理、非算法可达增益；未用测试标签调参。 边界：本结论仅排除当前dense_fog val投影碰撞的局部可恢复空间，不否定其他天气或稠密遮挡场景；若未来重开须先预注册新的碰撞定义与更高价值场景，不得用test结果反推方向。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "12.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：针对多个三维点投影到同一RangeView单元时被单一最近点或单一标签代表的问题，利用现有point_idx、raw_mask和原始点序，将每个碰撞单元建模为包含距离、强度、语义与valid/invalid状态的多点集合。研究目标是先预测单元内标签集合，再依据每个原始点的观测属性完成逐点解码，而不是继续修改普通卷积或上采样模块。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：碰撞单元内可能存在语义冲突、valid/invalid冲突和前后遮挡关系，单标签投影会系统性丢失细杆、行人和边界点信息。若碰撞相关错误具有足够可恢复空间，集合预测与逐点解码可能改善碰撞点子集的语义和invalid识别。该方向在本轮检索中未发现直接同构工作，但不构成国内外无人做过的证明。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "12.2 操作过程",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（pilot_v2_d12_collision.py，零训练诊断，已完成）",
+    "config": "",
+    "metrics": "2个；40帧；12.3",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "阶段1（pilot_v2_d12_collision.py，零训练诊断，已完成）：从01_data/SemanticSTF原始.bin重投影到64×2048（与s02同款ring映射与最近点保留），按frame_id聚合碰撞单元（同一(row,col)有≥2个视场内点）。统计四问：①碰撞单元占比；②单元内语义冲突与valid/invalid冲突；③碰撞点占比（真实误分占比需模型预测，此处给上界代理）；④理想解决碰撞错误的乐观mIoU上界（被遮挡点含异类有效语义即视为可修复）。dense_fog val前40帧结果见12.3；未写任何集合网络，未训练。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（集合监督构造）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（集合监督构造）：对每个单元保存有序点列表及集合标签S_c={(r_i,I_i,y_i,v_i)}，区分单点单元、同类多点单元、跨类多点单元和含invalid混合单元。所有集合标签只来自训练帧，验证和测试仍按原始点级真值评价。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（模型与对照）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（模型与对照）：采用排列不变的集合匹配或Hungarian/EM式分配损失，再使用点级距离、强度和相对位置进行逐点解码。设置单标签基线、集合预测但无逐点解码、完整集合解码和随机分配负对照；参数量、训练预算、数据顺序和选模规则保持一致。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（先导评价）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（先导评价）：先运行seed 42，主要终点为碰撞点子集宏平均指标或预注册的碰撞点mIoU/AUPRC改善；辅助报告非碰撞点性能、全点mIoU、invalid AUPRC、ECE和逐点解码混淆。出现明确机制信号后补seed 123，再决定是否三种子确认。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（工程与查新）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（工程与查新）：测量集合构建、匹配损失和逐点解码的额外开销，分别报告训练与推理成本。系统核查RangeView多点碰撞、集合预测和遮挡解码相关研究；只有具体集合监督和解码机制存在可辨识差异时才保留创新表述。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "12.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【阶段1零训练诊断结果 2026-12-06：No-Go，方向十二停止】",
+    "config": "",
+    "metrics": "1.21%；0.07%；0.6%；40帧；0.006；0.0121；0.6277；0.0423；1.21；0.07；0.6",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【阶段1零训练诊断结果 2026-12-06：No-Go，方向十二停止】dense_fog val 40帧：①碰撞单元占比0.006（9443/1,566,975）、碰撞点占比0.0121（18,954/1,566,980）——碰撞本身极少；②碰撞单元内语义冲突率0.6277（5,927/9,443）虽高，但valid/invalid冲突仅399单元（0.0423）——绝对数量小；③碰撞点占保留点1.21%；④乐观Oracle可修复1,074单元（占碰撞有效单元26%），但相对全图有效点仅约0.07%mIoU上界。按玻尔No-Go条件\"碰撞点占比或Oracle上界过低\"，碰撞占比0.6%与全局上界0.07%均过低，立即停止，不写集合监督构造/模型/训练代码（阶段2-5不执行）。结果：05_results/pilot_d12_collision.json。口径：上界为乐观代理、非算法可达增益；未用测试标签调参。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "边界：本结论仅排除当前dense_fog val投影碰撞的局部可恢复空间，不否定其他天气或稠密遮挡场景；若未来重开须先预注册新的碰撞定义与更高价值场景，不得用test结果反推方向。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 12
+ },
+ {
+  "no": 13,
+  "name_cn": "十三",
+  "title": "跨帧语义持续性与观测有效性分解学习",
+  "purpose": "目的方向：利用现有WADS和SemanticSTF序列，将同一静态三维位置的“持续性语义状态”和每帧的“瞬态观测有效性”显式分解。真实表面的语义应跨帧保持稳定，而valid/invalid可随天气、距离和视角改变；未再次观测的位置作为删失信息处理，不能直接视为不存在。 核心假设：跨帧对应提供单帧点云缺少的持续性证据，可抑制天气噪声造成的瞬时虚假语义和标签闪烁，并支持“持续存在但当前不可判定”的UNKNOWN输出。普通时序分割和标签传播已有研究，本方向的潜在贡献仅在语义持续性、观测有效性及删失建模的联合结构。",
+  "final_summary": "【阶段1数据可行性结果：No-Go，当前数据不支持】SemanticSTF未提供本方法所需的逐帧位姿，现有静态外参标定不能替代帧间运动补偿；帧间隔≥10且不连续，无法建立满足本方向要求的连续跨帧对应和可靠配准残差。按预设停止条件，不进行时序分解网络、删失目标或在线训练。该结论是现有数据接口与监督前提不满足，不是模型训练阴性。 边界：若未来仅从现有WADS原始序列中找到并核验可用的逐帧位姿与连续对应，可作为新的数据可行性证据重新评估；在未完成该核查前，不将方向十三列为可训练候选，也不宣称其算法假设已经被实验证伪。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "13.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：利用现有WADS和SemanticSTF序列，将同一静态三维位置的“持续性语义状态”和每帧的“瞬态观测有效性”显式分解。真实表面的语义应跨帧保持稳定，而valid/invalid可随天气、距离和视角改变；未再次观测的位置作为删失信息处理，不能直接视为不存在。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：跨帧对应提供单帧点云缺少的持续性证据，可抑制天气噪声造成的瞬时虚假语义和标签闪烁，并支持“持续存在但当前不可判定”的UNKNOWN输出。普通时序分割和标签传播已有研究，本方向的潜在贡献仅在语义持续性、观测有效性及删失建模的联合结构。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "13.2 操作过程（阶段1实际执行，后续未执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（阶段1实际执行，后续未执行）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（拟新增pilot_v2_d13_temporal.py，数据可行性检查）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（拟新增pilot_v2_d13_temporal.py，数据可行性检查）：核查序列编号、时间戳、位姿和坐标系，按序列阻断训练、验证与测试，避免相邻帧跨划分泄漏。首轮仅研究静态stuff和清晰静态物体，动态person、vehicle等暂不纳入持续性约束。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（对应质量门槛）",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段2（对应质量门槛）：有位姿时使用位姿投影建立跨帧对应，无位姿时仅在现有ICP能够稳定复现的前提下补充对应。统计匹配点数量、几何残差、语义一致率、invalid变化率和再观测次数；若稳定对应不足或语义一致性明显受错误配准支配，停止训练。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（分解模型与对照）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（分解模型与对照）：设置共享的持续性语义表示和逐帧validity预测，对重复观测加入语义一致性损失，对未再观测位置使用删失或生存目标，对当前观测保留invalid监督。对照包括单帧模型、普通跨帧一致性、无删失的分解模型和完整模型。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（评价）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（评价）：主要终点预注册为独立验证序列上的invalid宏平均AUPRC或跨帧语义翻转率之一，辅助报告池化AUPRC、ECE、UNKNOWN比例、静态地图语义一致率、瞬时虚假障碍率和全点mIoU。不同终点不得事后互相替代。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（工程与统计）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（工程与统计）：记录位姿/ICP、对应搜索和时序更新的在线开销，区分训练时使用未来帧与在线推理只能使用历史帧两种协议。先导使用seed 42/123，进入正式实验后按序列块配对bootstrap并报告p50/p95延迟。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "13.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【阶段1数据可行性结果：No-Go，当前数据不支持】",
+    "config": "",
+    "metrics": "",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【阶段1数据可行性结果：No-Go，当前数据不支持】SemanticSTF未提供本方法所需的逐帧位姿，现有静态外参标定不能替代帧间运动补偿；帧间隔≥10且不连续，无法建立满足本方向要求的连续跨帧对应和可靠配准残差。按预设停止条件，不进行时序分解网络、删失目标或在线训练。该结论是现有数据接口与监督前提不满足，不是模型训练阴性。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "边界：若未来仅从现有WADS原始序列中找到并核验可用的逐帧位姿与连续对应，可作为新的数据可行性证据重新评估；在未完成该核查前，不将方向十三列为可训练候选，也不宣称其算法假设已经被实验证伪。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 12
+ },
+ {
+  "no": 14,
+  "name_cn": "十四",
+  "title": "反事实语义不变—观测有效性等变学习",
+  "purpose": "目的方向：对同一现有帧施加成对的天气退化干预，要求持续有效点的语义预测保持不变，同时要求invalid输出随已知的可见性变化发生相应改变。该方向可复用方向六的退化代码，但研究问题从“合成更多invalid样本”转为“对语义和有效性施加不同的反事实约束”。 核心假设：普通天气增强可能同时扰动语义和invalid特征，导致模型依赖强度或点密度捷径。语义不变与有效性等变的联合目标有望提高真实天气下的语义稳定性和invalid响应能力，且干预只用于训练，推理阶段不增加模型开销。",
+  "final_summary": "【标签可行性检查：当前版本No-Go，禁止启动训练】新增invalid中有1219点（2.7%）来自原ignore，而非原始valid点；这使共同有效点的语义一致性掩码失效，违反方向十四的监督前提。当前反事实样本生成器不得用于训练，已有先导不能解释为算法性能阴性。 处理边界：可先把原ignore/无有效语义真值的点从候选invalid生成与一致性掩码中完全排除，再重新运行同一只读检查；只有违规点为0且标签分布检查通过，才可考虑训练。由于方向六已显示同一类物理退化的Sim2Real负结果，修复ignore并不自动使方向十四具有高优先级；还需说明反事实约束如何克服合成—真实标签偏差。否则保持暂停，不通过直接训练追逐阳性。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "14.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：对同一现有帧施加成对的天气退化干预，要求持续有效点的语义预测保持不变，同时要求invalid输出随已知的可见性变化发生相应改变。该方向可复用方向六的退化代码，但研究问题从“合成更多invalid样本”转为“对语义和有效性施加不同的反事实约束”。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：普通天气增强可能同时扰动语义和invalid特征，导致模型依赖强度或点密度捷径。语义不变与有效性等变的联合目标有望提高真实天气下的语义稳定性和invalid响应能力，且干预只用于训练，推理阶段不增加模型开销。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "14.2 操作过程（标签检查实际执行，训练未执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（标签检查实际执行，训练未执行）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（拟新增pilot_v2_d14_counterfactual.py）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（拟新增pilot_v2_d14_counterfactual.py）：为每个训练帧构造两个参数不同的退化视图，保存共同保留点、可见性变化、invalid变化及干预参数。共同有效点与新增invalid点分别建立掩码，禁止使用真实验证或测试标签生成训练干预。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（联合目标）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（联合目标）：总损失由原始监督、共同有效点的语义一致性和可见性变化驱动的validity等变项组成。语义一致性不得作用于已知变为invalid的点；等变目标必须与真实干预标签一致，不能简单要求两个视图的invalid输出相同。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（必要对照）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（必要对照）：设置无增强、普通天气增强、语义一致性-only、invalid等变-only、完整联合目标和随机干预标签负对照。所有组共享骨干、真实训练帧、训练预算和验证集选模规则，防止收益仅来自额外样本数量。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（先导评价）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（先导评价）：seed 42筛选后补seed 123。分别在真实snow与一个非雪天气验证集上评价语义mIoU、invalid池化/宏平均AUPRC、ECE和recall@固定FPR，并检查不同强度与距离区间是否仍存在明显捷径。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（创新核查与消融）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（创新核查与消融）：对照LAWA、PhyDAWS及其他天气鲁棒增强研究，消融语义一致性、有效性等变和成对干预。论文贡献只能落在两类输出的差异化反事实约束，不宣称物理天气增强本身首次出现。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "14.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【标签可行性检查：当前版本No-Go，禁止启动训练】",
+    "config": "",
+    "metrics": "2.7%；1219点；2.7",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【标签可行性检查：当前版本No-Go，禁止启动训练】新增invalid中有1219点（2.7%）来自原ignore，而非原始valid点；这使共同有效点的语义一致性掩码失效，违反方向十四的监督前提。当前反事实样本生成器不得用于训练，已有先导不能解释为算法性能阴性。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "处理边界：可先把原ignore/无有效语义真值的点从候选invalid生成与一致性掩码中完全排除，再重新运行同一只读检查；只有违规点为0且标签分布检查通过，才可考虑训练。由于方向六已显示同一类物理退化的Sim2Real负结果，修复ignore并不自动使方向十四具有高优先级；还需说明反事实约束如何克服合成—真实标签偏差。否则保持暂停，不通过直接训练追逐阳性。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 12
+ },
+ {
+  "no": 15,
+  "name_cn": "十五",
+  "title": "风险预算驱动的分层推理与风险—延迟优化",
+  "purpose": "目的方向：面向RTX 4070 Laptop等资源受限部署，研究由invalid风险和语义冲突驱动的分层推理：轻量阶段处理明确区域，仅对高风险或边界区域执行高分辨率细化。研究目标是在固定风险水平下降低端到端延迟，而不是单纯减少FLOPs或模型参数。 核心假设：恶劣天气帧中需要复杂处理的区域可能只占一部分，合理的风险分配能够在保持invalid recall和语义性能的同时降低p95延迟。通用动态早退和空间自适应推理已有研究，本方向只有在风险约束和真实端到端测量上形成明显优势时才具有继续价值。",
+  "final_summary": "【零训练profile结果：存在理论节省空间，但仅限工程后备】现有风险分层检查未排除动态推理的计算节省可能性；尚未形成可支持的论文算法阳性，也未完成真实端到端p95收益测量。当前不开发分层模型，不把理论节省等同于实际加速。 后续边界：只有在明确固定recall或p95主要终点、完成不规则筛选/内存访问/回射开销测量后，才可重新评价工程价值。通用早退已有研究基础，本方向不作为当前新算法主线。 阶段性总体结论：方向三最终B仍是当前唯一主线阳性成果。方向六已获正式两种子NO-GO，方向十三为当前数据不可行，方向十四为当前标签生成器未通过，方向十五仅为工程后备。不得把上述不同证据等级统一写成“十五个算法均经正式训练证明无效”；如以投稿为目标，可停止新增探索并转入稿件一致性核对。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "15.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：面向RTX 4070 Laptop等资源受限部署，研究由invalid风险和语义冲突驱动的分层推理：轻量阶段处理明确区域，仅对高风险或边界区域执行高分辨率细化。研究目标是在固定风险水平下降低端到端延迟，而不是单纯减少FLOPs或模型参数。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：恶劣天气帧中需要复杂处理的区域可能只占一部分，合理的风险分配能够在保持invalid recall和语义性能的同时降低p95延迟。通用动态早退和空间自适应推理已有研究，本方向只有在风险约束和真实端到端测量上形成明显优势时才具有继续价值。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "15.2 操作过程（零训练profile已执行，模型未开发）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（零训练profile已执行，模型未开发）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（拟新增pilot_v2_d15_risk_budget.py，零训练 profiling）",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段1（拟新增pilot_v2_d15_risk_budget.py，零训练 profiling）：利用现有逐点分数和错误标签，统计不同风险区域的比例、条件错误率及invalid召回贡献，估算“只对最高风险x%区域细化”的计算节省上界。若高风险区域接近全图或潜在节省过小，停止模型开发。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（分层模型）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（分层模型）：建立轻量早退或低分辨率预测与高风险区域细化两个阶段，风险阈值和计算预算只在验证集确定。高风险定义必须包含invalid风险，不得只使用普通MSP置信度后重新命名为新机制。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（对照与主要终点）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（对照与主要终点）：设置完整模型、统一降采样、普通置信度早退和风险预算分层四组。主要终点采用固定invalid recall下的端到端p95延迟，或固定p95延迟预算下的invalid recall，二者在实验前选择其一；辅助报告mIoU、FPR、ECE和峰值显存。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（真实测量）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（真实测量）：RTX 4070 Laptop、batch=1下测量投影、轻量阶段、区域筛选、细化、原始点回射和主机标签返回，使用同步计时、预热和重复测量。不得以纯前向FLOPs或平均延迟替代端到端p95。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（复现与边界）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（复现与边界）：先导seed 42/123确认风险—延迟曲线，正式阶段三种子并按帧报告分层比例和高风险漏检。检查收益是否仅在低难度帧成立，避免以困难帧性能下降换取平均速度提升。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "15.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【零训练profile结果：存在理论节省空间，但仅限工程后备】",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "【零训练profile结果：存在理论节省空间，但仅限工程后备】现有风险分层检查未排除动态推理的计算节省可能性；尚未形成可支持的论文算法阳性，也未完成真实端到端p95收益测量。当前不开发分层模型，不把理论节省等同于实际加速。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "后续边界：只有在明确固定recall或p95主要终点、完成不规则筛选/内存访问/回射开销测量后，才可重新评价工程价值。通用早退已有研究基础，本方向不作为当前新算法主线。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "阶段性总体结论：方向三最终B仍是当前唯一主线阳性成果。方向六已获正式两种子NO-GO，方向十三为当前数据不可行，方向十四为当前标签生成器未通过，方向十五仅为工程后备。不得把上述不同证据等级统一写成“十五个算法均经正式训练证明无效”；如以投稿为目标，可停止新增探索并转入稿件一致性核对。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 13
+ },
+ {
+  "no": 16,
+  "name_cn": "十六",
+  "title": "最差天气风险与真实硬件延迟联合约束的架构搜索",
+  "purpose": "目的方向：将算法设计目标从固定骨干上的局部模块修改，转为在明确算子搜索空间内联合优化最差天气性能和RTX 4070 Laptop实测延迟。搜索变量仅包括既有LiteUNet/SALSA骨干的宽度、深度、分辨率和解码配置，不新增以创新命名的堆叠模块。该方向与方向十五不同：十五研究固定模型推理时的动态早退，本方向研究离线架构生成与硬件约束优化。 核心假设：平均天气或平均mIoU选择可能牺牲最困难天气；以最差天气风险为目标、以真实硬件延迟为约束，可能得到更适合资源受限部署的模型。通用硬件感知NAS已有研究，潜在贡献仅在于最差天气目标、invalid/语义风险约束和真实端到端评价，不宣称NAS本身首次出现。",
+  "final_summary": "【最终先导结果：No-Go，NAS路线停止】端到端计时为p50=33.5 ms、p95=52.5 ms，远超预注册12 ms预算。分段计时：投影p50/p95=28.6/30.0 ms，前向4.5/20.2 ms，解码0.27/0.77 ms，回射代理0.002/0.003 ms。单帧前向约3.4–4.0 ms虽可落入12 ms预算，但投影构成端到端瓶颈，改变骨干无法解决该开销。结果同时确认width_mult未真正生效，四个宽度值实际测量同一默认网络，未形成有效架构搜索。 最终处理：不进入完整NAS、候选训练或最差天气收益评价，不宣称架构搜索阳性。当前瓶颈属于投影实现与工程加速问题，而不是NAS算法问题；若未来单独研究投影加速，须另立工程方向并重新测量原始点云到标签的完整链路。本结论不证明所有硬件约束架构均无效，只排除当前实现和预算下的继续投入价值。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "16.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：将算法设计目标从固定骨干上的局部模块修改，转为在明确算子搜索空间内联合优化最差天气性能和RTX 4070 Laptop实测延迟。搜索变量仅包括既有LiteUNet/SALSA骨干的宽度、深度、分辨率和解码配置，不新增以创新命名的堆叠模块。该方向与方向十五不同：十五研究固定模型推理时的动态早退，本方向研究离线架构生成与硬件约束优化。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：平均天气或平均mIoU选择可能牺牲最困难天气；以最差天气风险为目标、以真实硬件延迟为约束，可能得到更适合资源受限部署的模型。通用硬件感知NAS已有研究，潜在贡献仅在于最差天气目标、invalid/语义风险约束和真实端到端评价，不宣称NAS本身首次出现。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "16.2 操作过程（先导实际执行，完整NAS未启动）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（先导实际执行，完整NAS未启动）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（拟新增pilot_v2_d16_nas.py，搜索前审计）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（拟新增pilot_v2_d16_nas.py，搜索前审计）：冻结一个小而明确的搜索空间，包括宽度倍率、残差块数、输入分辨率和已有解码器选项。主要终点预注册为固定p95延迟预算下四天气验证集的最差天气全局mIoU；invalid AUPRC、ECE和峰值显存作为辅助或保护指标，不在搜索后更换主要终点。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（硬件评价）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（硬件评价）：在RTX 4070 Laptop、batch=1下建立候选配置的真实延迟表，计时包含投影、前向、解码和原始点回射。无法实测的配置不得只用FLOPs推断最终时延；搜索阶段可使用延迟预测器，但最终候选必须回到真实硬件复测。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（搜索对照）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（搜索对照）：设置LiteUNet/SALSA固定骨干、相同预算随机搜索、仅优化平均天气的NAS、仅优化延迟的NAS和完整最差天气—硬件联合搜索。搜索只访问train/val，各组使用相同训练代理预算、搜索次数和最终训练预算。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（先导与正式确认）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（先导与正式确认）：先用小规模代理训练排除明显无效搜索空间，再对冻结的少量候选进行完整训练。先导seed 42/123用于判断搜索稳定性，最终候选三种子训练，并按天气和帧保存混淆矩阵、延迟及配置哈希。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（统计与创新核查）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（统计与创新核查）：报告最差天气mIoU、各天气完整结果、端到端p50/p95和搜索总成本；采用同帧配对bootstrap评价最终模型与固定骨干。系统对照硬件感知NAS、多目标NAS和鲁棒优化文献，只有目标函数、约束和实证存在独立贡献时才保留算法创新表述。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "16.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终先导结果：No-Go，NAS路线停止】",
+    "config": "",
+    "metrics": "28.6/30.0；4.5/20.2；0.27/0.77；0.002/0.003；33.5 ms；52.5 ms；12 ms；30.0 ms；20.2 ms；0.77 ms；0.003 ms；4.0 ms；33.5；52.5",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终先导结果：No-Go，NAS路线停止】端到端计时为p50=33.5 ms、p95=52.5 ms，远超预注册12 ms预算。分段计时：投影p50/p95=28.6/30.0 ms，前向4.5/20.2 ms，解码0.27/0.77 ms，回射代理0.002/0.003 ms。单帧前向约3.4–4.0 ms虽可落入12 ms预算，但投影构成端到端瓶颈，改变骨干无法解决该开销。结果同时确认width_mult未真正生效，四个宽度值实际测量同一默认网络，未形成有效架构搜索。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "最终处理：不进入完整NAS、候选训练或最差天气收益评价，不宣称架构搜索阳性。当前瓶颈属于投影实现与工程加速问题，而不是NAS算法问题；若未来单独研究投影加速，须另立工程方向并重新测量原始点云到标签的完整链路。本结论不证明所有硬件约束架构均无效，只排除当前实现和预算下的继续投入价值。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 12
+ },
+ {
+  "no": 17,
+  "name_cn": "十七",
+  "title": "语义与invalid保持的可学习点采样率—性能优化",
+  "purpose": "目的方向：研究在固定点保留预算下，如何学习选择对语义分割和invalid识别最有价值的原始点，而不是修改分割骨干。该方向以点采样策略和预算约束为算法核心，与方向十五的网络内部动态早退不同，也不同于方向十的主动标注：十七在推理前减少输入点，十在训练时选择需要人工公开的标签。 核心假设：随机、最远点或均匀采样可能不成比例地丢弃细目标、边界和稀疏invalid证据。学习语义与invalid联合价值，可在较低保留率下维持任务性能。语义压缩和任务驱动采样已有研究，本方向潜在贡献仅为invalid保持、天气分层和预算—可靠性联合评价。",
+  "final_summary": "【普通启发式阳性】在5%和10%低保留预算下，confidence的真实AUPRC均超过random和uniform_grid，说明已有模型的invalid_score对低预算点选择具有实际排序价值。该结果仅支持“普通置信度采样有效”，不等同于新学习算法贡献。 【学习采样器阴性】seed 42的learned−confidence真实AUPRC差值在5%预算为−0.1975，10%预算为−0.0542，均为负且5%差距较大。learned的invalid recall仅0.045/0.113，confidence达到0.572/0.627，说明学习采样器没有学会优先保留invalid点，表现接近随机采样。 【最终结论：方向十七停止】当前学习采样算法未超过最强简单基线confidence，未通过先导门槛，不补跑其他种子，不进入论文正文，不宣称新的阳性算法或端到端加速。方向十七最终只保留低预算confidence启发式的诊断性结果；学习采样路线归档为负结果。",
+  "overall": "停止",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "17.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：研究在固定点保留预算下，如何学习选择对语义分割和invalid识别最有价值的原始点，而不是修改分割骨干。该方向以点采样策略和预算约束为算法核心，与方向十五的网络内部动态早退不同，也不同于方向十的主动标注：十七在推理前减少输入点，十在训练时选择需要人工公开的标签。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：随机、最远点或均匀采样可能不成比例地丢弃细目标、边界和稀疏invalid证据。学习语义与invalid联合价值，可在较低保留率下维持任务性能。语义压缩和任务驱动采样已有研究，本方向潜在贡献仅为invalid保持、天气分层和预算—可靠性联合评价。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "17.2 操作过程（真实指标与学习采样先导已执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（真实指标与学习采样先导已执行）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（pilot_v2_d17_realcheck.py，已执行）",
+    "config": "",
+    "metrics": "46个；42帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（pilot_v2_d17_realcheck.py，已执行）：使用完整finalB前向的invalid_score作为confidence，与原stage1保持同口径；确认46个seed 42帧分数全部属于val。实现--stage1-metrics，在5%/10%预算下输出random、uniform_grid、confidence的真实AUPRC（宏平均与池化）、mIoU、invalid recall/FPR、选中点SHA-256和逐帧结果，三种方法按相同帧配对。修复ap_pooled_hit未定义及汇总单元初始化遗漏。结果保存至05_results/pilot_d17_realcheck.json。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（pilot_v2_d17_learned.py，已执行）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（pilot_v2_d17_learned.py，已执行）：实现轻量学习采样器，训练采用straight-through——前向严格离散top-k、反向使用Gumbel soft梯度，评价采用真实top-k；预算仅为5%/10%。confidence对照仍使用完整前向invalid_score，学习采样器与下游任务链路分离，并保存五组对照、耗时和逐帧指标。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "5.1",
+    "verdict": "",
+    "evidence": "",
+    "detail": "实现核查：修复CE类别20越界、seg四维与y_seg二维的batch维度不齐、两个预算共享一次采样器前向导致第二次反向图释放、评价阶段二维掩码索引一维数组等问题。统一stage1/stage2只在valid+invalid点中采样，避免无标签点进入评价。run_d17_learned.ps1显式按UTF-8读取JSON，避免Windows PowerShell 5.1默认编码导致门槛误判。冒烟后完整重跑seed 42，避免冒烟输出覆盖正式结果。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "46帧；0.7081；0.5578；0.4853；0.6484；0.5182；0.5085",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "阶段1门槛：46帧真实AUPRC汇总中，5%预算confidence 0.7081 > uniform_grid 0.5578 > random 0.4853；10%预算confidence 0.6484 > uniform_grid 0.5182 > random 0.5085。说明普通置信度采样在低预算下能够改善保留点上的invalid识别，允许进入学习采样先导，但不构成新学习算法阳性。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "20帧",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段2与停止规则：完成seed 42训练和20帧评价后，learned未超过confidence，positive_signal=false。按预注册“seed 42先出现正向信号才补其他种子”的规则，不执行123/2024，不运行-AllSeeds。学习采样结果保存至05_results/pilot_d17_learned.json，包含200条逐帧对照及delta。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "52 ms",
+    "verdict": "",
+    "evidence": "",
+    "detail": "工程边界：confidence来自完整finalB前向，不能用于证明finalB自身推理加速；二次下游处理约33–52 ms/帧，与D16端到端p95同量级。即使学习采样器获胜，也必须计入confidence生成、采样、排序和下游推理总成本。普通confidence采样只能讨论发送端点选择、离线筛选或减少另一个下游模型的输入规模。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "17.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【普通启发式阳性】",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "【普通启发式阳性】在5%和10%低保留预算下，confidence的真实AUPRC均超过random和uniform_grid，说明已有模型的invalid_score对低预算点选择具有实际排序价值。该结果仅支持“普通置信度采样有效”，不等同于新学习算法贡献。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【学习采样器阴性】",
+    "config": "",
+    "metrics": "0.045/0.113；0.572/0.627；0.1975；0.0542；0.045；0.113；0.572；0.627",
+    "verdict": "阴性",
+    "evidence": "",
+    "detail": "【学习采样器阴性】seed 42的learned−confidence真实AUPRC差值在5%预算为−0.1975，10%预算为−0.0542，均为负且5%差距较大。learned的invalid recall仅0.045/0.113，confidence达到0.572/0.627，说明学习采样器没有学会优先保留invalid点，表现接近随机采样。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结论：方向十七停止】",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "【最终结论：方向十七停止】当前学习采样算法未超过最强简单基线confidence，未通过先导门槛，不补跑其他种子，不进入论文正文，不宣称新的阳性算法或端到端加速。方向十七最终只保留低预算confidence启发式的诊断性结果；学习采样路线归档为负结果。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 14
+ },
+ {
+  "no": 18,
+  "name_cn": "十八",
+  "title": "单帧扫描线的有效性门控状态建模",
+  "purpose": "目的方向：利用LiDAR单帧内ring—azimuth扫描顺序，将距离图像视为每条扫描线上的有序序列，学习有效性门控的状态更新，而不是构建粗块图或依赖跨帧位姿。该方向与方向九的空间图传播和方向十三的跨帧建模在核心数据结构上不同，全部信息来自当前帧。 核心假设：相邻方位上的真实表面通常具有连续状态，而天气噪声和孤立invalid回波不应无差别传播。有效性门控可以控制状态继承与重置，在保持扫描线连续性的同时抑制噪声扩散。球面网络和通用状态空间模型已有基础，潜在贡献仅限于扫描线状态更新中的有效性门控及在线常数内存推理。",
+  "final_summary": "【最终结构检验：No-Go，方向十八停止】真实/行内置换转移数比为0.0666，低于0.5，说明相对简单行内置换存在聚集结构；但真实/距离条件置换比为0.8298、真实/强度条件置换比为0.8051，均高于0.5门槛。真实转移数只比距离或强度分箱条件置换少约17%–19%，说明大部分扫描线结构可由距离/强度梯度及其边际分布解释，不能归因于独立的方位有序性。 最终处理：条件置换负对照未通过，阶段2–5的有效性门控状态模型、同构训练和在线评测均不启动。方向十八不进入论文正文，不通过更换SSM或增加门控模块继续追逐阳性。该结论限于当前ring-azimuth表示、转移统计和条件置换协议，不否定所有球面序列模型。",
+  "overall": "No-Go",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "18.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：利用LiDAR单帧内ring—azimuth扫描顺序，将距离图像视为每条扫描线上的有序序列，学习有效性门控的状态更新，而不是构建粗块图或依赖跨帧位姿。该方向与方向九的空间图传播和方向十三的跨帧建模在核心数据结构上不同，全部信息来自当前帧。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：相邻方位上的真实表面通常具有连续状态，而天气噪声和孤立invalid回波不应无差别传播。有效性门控可以控制状态继承与重置，在保持扫描线连续性的同时抑制噪声扩散。球面网络和通用状态空间模型已有基础，潜在贡献仅限于扫描线状态更新中的有效性门控及在线常数内存推理。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "18.2 操作过程（零训练结构检验完成，模型未开发）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（零训练结构检验完成，模型未开发）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（拟新增pilot_v2_d18_scanline.py，零训练结构检验）",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段1（拟新增pilot_v2_d18_scanline.py，零训练结构检验）：沿每条ring按azimuth统计valid/invalid run长度、转移概率和语义边界，与保持边际分布的随机置换扫描线比较。若invalid序列结构不显著强于置换，或结构完全可由距离/强度边际分布解释，则停止训练。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（状态模型）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（状态模型）：按h_{r,c}=f(h_{r,c−1},x_{r,c},g_{r,c})更新状态，其中g由当前观测和预测有效性控制继承或重置。明确方位环绕、缺失像素、ring边界和无效回波处理；在线版本只能使用历史方位状态，不使用未来点。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（同构对照）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（同构对照）：设置逐点/卷积finalB、无门控扫描线状态模型、普通一维卷积或通用SSM、完整有效性门控模型。保持参数量、输入、训练预算和选模规则可比，防止将通用序列模块的收益误写为有效性门控贡献。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（先导评价）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（先导评价）：主要终点为验证集invalid宏平均AUPRC，辅助报告池化AUPRC、ECE、边界带FPR、全点mIoU和孤点/长invalid段分层性能。seed 42出现信号后补123；入围后三种子并保存逐点与逐帧输出。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（工程与查新）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（工程与查新）：测量单帧扫描延迟、峰值显存和随方位长度增长的状态内存，验证是否实现常数状态内存。对照SphNet、扫描线/球面模型和通用SSM研究，不将球面表示或状态空间模块本身作为创新。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "18.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结构检验：No-Go，方向十八停止】",
+    "config": "",
+    "metrics": "0.0666；0.5；0.8298；0.8051",
+    "verdict": "No-Go",
+    "evidence": "",
+    "detail": "【最终结构检验：No-Go，方向十八停止】真实/行内置换转移数比为0.0666，低于0.5，说明相对简单行内置换存在聚集结构；但真实/距离条件置换比为0.8298、真实/强度条件置换比为0.8051，均高于0.5门槛。真实转移数只比距离或强度分箱条件置换少约17%–19%，说明大部分扫描线结构可由距离/强度梯度及其边际分布解释，不能归因于独立的方位有序性。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "最终处理：条件置换负对照未通过，阶段2–5的有效性门控状态模型、同构训练和在线评测均不启动。方向十八不进入论文正文，不通过更换SSM或增加门控模块继续追逐阳性。该结论限于当前ring-azimuth表示、转移统计和条件置换协议，不否定所有球面序列模型。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 12
+ },
+ {
+  "no": 19,
+  "name_cn": "十九",
+  "title": "双圈局部三维形状对比与目标类语义残差学习",
+  "purpose": "目的方向：在保留原始SALSA-full双线性主干的基础上，利用同一激光回波附近的内圈表面形状与稍远外圈环境形状之间的差异，学习vegetation、trunk、pole和traffic-sign四个类别的轻量logit残差。候选着重区分植被背景中的树干以及标志牌与支撑结构，不使用方向十一的距离冲突门控或引导上采样。 核心假设：中心物体与外围背景在原始xyz局部几何上可能具有可分结构，inner、outer及inner−outer描述能够为SALSA已有语义特征提供补充。该方向继承方向二的几何动机和方向十一的误差诊断，但输入信息、干预位置和训练目标均不同，可独立评价。新增分支预期2,788参数，零残差初始化下必须与SALSA-full完全一致；所有精度和速度收益均待验证。",
+  "final_summary": "【先导结果】完整SALSA-shape在seed 42达到全部先导线，但总体收益主要来自traffic-sign；shape−full排除traffic-sign后的其余16类平均IoU变化约−0.001430，不能表述为全类别普遍改善。 【机制归因】full_pair几乎完全追平shape，且正确几何相对置换仅+0.002108。双圈形状描述与残差分支没有显示必要增量价值，收益由目标类排序监督主导；简单logit偏置只能解释部分收益。 【最终结论：方向十九封存】停止SALSA-shape和shape_ce，不为双圈分支补seed 123/2024，不进入test，不宣称三维形状算法阳性。保留的full_pair另立方向二十，独立评价其跨种子、跨序列、误报代价和创新性。",
+  "overall": "封存",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "19.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：在保留原始SALSA-full双线性主干的基础上，利用同一激光回波附近的内圈表面形状与稍远外圈环境形状之间的差异，学习vegetation、trunk、pole和traffic-sign四个类别的轻量logit残差。候选着重区分植被背景中的树干以及标志牌与支撑结构，不使用方向十一的距离冲突门控或引导上采样。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "788参数",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设：中心物体与外围背景在原始xyz局部几何上可能具有可分结构，inner、outer及inner−outer描述能够为SALSA已有语义特征提供补充。该方向继承方向二的几何动机和方向十一的误差诊断，但输入信息、干预位置和训练目标均不同，可独立评价。新增分支预期2,788参数，零残差初始化下必须与SALSA-full完全一致；所有精度和速度收益均待验证。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "19.2 操作过程（代码、先导、消融与独立复评均已完成）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（代码、先导、消融与独立复评均已完成）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（工程与基础验收）",
+    "config": "",
+    "metrics": "0.29916936；0.299159；1.036；7.63；1.0；0.0616",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（工程与基础验收）：新建salsa_shape_v1/并移植SALSA-full双线性路径。旧full、新full和零残差shape实现逐点预测一致、logits差为0，parity三行global mIoU均约0.29916936；与历史0.299159的约1.036×10⁻⁵差异如实保留，不修改评价器追数。原始xyz对齐误差7.63×10⁻⁶ m，train排序损失批激活率1.0，支持区理想上界+0.0616，17项单测通过。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（首轮作废与关键修复）",
+    "config": "",
+    "metrics": "0.0067",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（首轮作废与关键修复）：首轮约+0.0067结果因support_map未传入、pair_loss未实际执行且曾错误索引坐标而非logit，全部作废。正式重跑前修复排序损失、共享初始化哈希、train激活率口径、几何置换设备冲突、样本键名及残差统计；补充每对样本数、有效批次、残差分位数和常数偏置检查。修复后真实batch的L_pair非零且shape_head获得非零梯度。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（seed 42正式双臂先导）",
+    "config": "",
+    "metrics": "403帧；50轮；0.299592；0.314454；0.014862；0.009852；0.068；0.344；0.085；0.168；0.031；0.008；1.169；0.174",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（seed 42正式双臂先导）：full与shape从相同共有层初始化，使用相同403帧、batch 8、50轮、AdamW、余弦调度、patience 10和验证集选模。full全局mIoU=0.299592，shape=0.314454，Δ=+0.014862，历史逐帧口径Δ=+0.009852；traffic-sign IoU 0.068→0.344，trunk 0.085→0.168，同时road约−0.031、vegetation约−0.008。shape训练L_pair由约1.169降至0.174且全程非零，不再是未执行损失造成的虚假结果。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（几何置换与零训练偏置）",
+    "config": "",
+    "metrics": "42.3%；78帧；21个；39帧；0.314454；0.312347；0.002108；42.3；0.3164；0.3202；0.3312",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（几何置换与零训练偏置）：正确几何0.314454，置换inner/outer为0.312347，差值仅+0.002108，原置换成功率约42.3%。将val 78帧按21个采集序列划分为校准39帧和评价39帧后，full约0.3164、最佳sign-only偏置约0.3202、shape约0.3312；简单偏置只能解释部分收益。此阶段修复logits通道/像素reshape错误、np.where索引越界及旧frame_cm错配影响，偏置评价采用自洽前向。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（两组训练消融）",
+    "config": "",
+    "metrics": "0.313756；0.305806；0.014164；0.000698",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（两组训练消融）：full_pair为无形状残差分支但加入相同排序损失的SALSA-full，shape_ce为保留形状分支但仅使用CE。full_pair=0.313756，shape_ce=0.305806；full_pair−full=+0.014164，而shape−full_pair仅+0.000698。full_pair在trunk、traffic-sign和pole上均接近或超过shape，表明排序监督解释几乎全部收益。full_pair仍使用几何support抽样，故只否定双圈描述与残差分支的必要性，不否定全部几何信息。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段6（独立复评）",
+    "config": "",
+    "metrics": "78帧；0.299590；0.314455；0.313771；0.305783；0.312528；2.3",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段6（独立复评）：新脚本不读取旧CM、signal_summary或metrics.py，从四个权重以FP32、batch=1、eval逐帧前向78帧并独立实现指标。复评full=0.299590、shape=0.314455、full_pair=0.313771、shape_ce=0.305783、置换几何=0.312528，全部落入5×10⁻⁴复评容差。逐类IoU差小于2.3×10⁻⁴，support不变且inner/outer确实被置换，排除主要训练与汇总代码错误解释。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "19.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【先导结果】",
+    "config": "",
+    "metrics": "0.001430",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【先导结果】完整SALSA-shape在seed 42达到全部先导线，但总体收益主要来自traffic-sign；shape−full排除traffic-sign后的其余16类平均IoU变化约−0.001430，不能表述为全类别普遍改善。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【机制归因】",
+    "config": "",
+    "metrics": "0.002108",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【机制归因】full_pair几乎完全追平shape，且正确几何相对置换仅+0.002108。双圈形状描述与残差分支没有显示必要增量价值，收益由目标类排序监督主导；简单logit偏置只能解释部分收益。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【最终结论：方向十九封存】",
+    "config": "",
+    "metrics": "",
+    "verdict": "封存",
+    "evidence": "",
+    "detail": "【最终结论：方向十九封存】停止SALSA-shape和shape_ce，不为双圈分支补seed 123/2024，不进入test，不宣称三维形状算法阳性。保留的full_pair另立方向二十，独立评价其跨种子、跨序列、误报代价和创新性。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 14
+ },
+ {
+  "no": 20,
+  "name_cn": "二十",
+  "title": "几何支持区目标类排序监督的零推理开销训练",
+  "purpose": "目的方向：保留原始SalsaNextLite推理网络及475,060参数，仅在训练期利用几何support选取样本，对trunk/vegetation、traffic-sign/vegetation和traffic-sign/pole三对类别实施双向排序监督。full_pair不调用shape_head，不增加推理分支，目标是检验训练期目标类纠错能否在零推理结构开销下改善浓雾语义分割。 核心假设与边界：易混类别的定向margin监督可能优于单纯类别偏置，同时避免双圈形状分支的额外复杂度。本方向继承方向十九的排序监督信号，但研究问题为训练期监督而非三维形状表示。V1完成dense_fog三种子开发集评价及一次性四天气test；V2为看过V1 test后建立的训练协议修订版，已完成Stage 1与Stage 2的train/val复核，不覆盖或改写V1历史结果。",
+  "final_summary": "【V1三种子开发集结果】full_pair在seed 42/123/2024的Δglobal分别为+0.014181、+0.029220、+0.021510，三种子均为正；pooled frame和sequence区间下界刚高于0。clean组均值+0.004012且seed 123反转，无sign真值帧误报250→6211。 【V1四天气test结果】统一F2口径下，dense_fog full/full_pair=0.20392/0.21557，Δ=+0.01166、frame CI[0.00801,0.01518]；light_fog为0.18349/0.18846，Δ=+0.00496、CI[0.0025,0.0075]；rain为0.20804/0.21956，Δ=+0.01152、CI[0.0075,0.0154]；snow为0.18388/0.19207，Δ=+0.00819、CI[0.0057,0.0108]。四天气等权配对差为+0.00908。 【V1终考判定：FAIL_FULL_PAIR】浓雾full_pair F2=0.21557，低于预注册0.22087绝对线，差0.00530；浓雾配对显著和四天气等权无退化两条通过。full_pair四天气均值0.20392仅比历史SALSA 0.20385高0.00007，不支持超越历史SALSA。dense_fog空白",
+  "overall": "FAIL（V1终考判负）",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "20.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "060参数",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：保留原始SalsaNextLite推理网络及475,060参数，仅在训练期利用几何support选取样本，对trunk/vegetation、traffic-sign/vegetation和traffic-sign/pole三对类别实施双向排序监督。full_pair不调用shape_head，不增加推理分支，目标是检验训练期目标类纠错能否在零推理结构开销下改善浓雾语义分割。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "核心假设与边界：易混类别的定向margin监督可能优于单纯类别偏置，同时避免双圈形状分支的额外复杂度。本方向继承方向十九的排序监督信号，但研究问题为训练期监督而非三维形状表示。V1完成dense_fog三种子开发集评价及一次性四天气test；V2为看过V1 test后建立的训练协议修订版，已完成Stage 1与Stage 2的train/val复核，不覆盖或改写V1历史结果。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "20.2 操作过程（V1三种子与终考、V2 Stage 1/2已完成）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（V1三种子与终考、V2 Stage 1/2已完成）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "403帧；78帧；21个；21序列；0.299590；0.313771；0.014181；0.003300",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V1阶段1（seed 42只读审计）：固定dense_fog train 403帧、val 78帧和21个采集序列，复评full=0.299590、full_pair=0.313771，Δglobal=+0.014181。独立输出19类TP/FP/FN、F1/F2逐帧口径、21序列LOSO和重叠/非重叠分组。traffic-sign在full_pair为TP=7447、FP=8237、FN=4881；5994属于shape臂FN。full_pair−full排除traffic-sign后的16类平均变化为−0.003300。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "[0.010886,0.035354]；19个；31秒；20个；0.292808；0.322028；0.029220；0.022874；0.010886；0.035354；0.003415；0.009562；0.016225；0.024461",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V1阶段2（seed 123与2024冻结复现）：两臂共享初始化并从头成对训练，默认不复用旧SALSA权重。seed 123独立复评full=0.292808、full_pair=0.322028，Δglobal=+0.029220，F1 Δ=+0.022874、95% CI[0.010886,0.035354]，F2 Δ=+0.003415、95% CI[−0.009562,0.016225]；LOO最小Δ=+0.024461，19个序列有sign/trunk改善。seed 2024经36项协议断言后训练53分31秒，复评full=0.293251、full_pair=0.314760，Δglobal=+0.021510，F2 Δ=+0.010006、95% CI[−0.001690,0.021214]；LOO最小Δ=+0.018252，20个序列改善。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "[0.000497,0.020078]；[0.000126,0.020403]；0.021637；0.007520；0.017473；0.003415；0.010006；0.000497；0.020078；0.000126；0.020403；0.010162；0.004705；0.006579",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V1阶段3（三种子统一复评）：新版复评脚本导出三种子逐帧混淆矩阵，aggregate.py只读汇总。Δglobal三种子均值+0.021637、样本标准差0.007520（ddof=1），3/3为正；ΔF2分别为+0.017473、+0.003415、+0.010006。pooled frame差值95% CI[0.000497,0.020078]，sequence block差值95% CI[0.000126,0.020403]。clean组差值分别为+0.010162、−0.004705、+0.006579，均值+0.004012。seed 123门控标签变化来自clean_reversal被降为诊断字段，数值未变。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "24.8",
+    "verdict": "阳性",
+    "evidence": "",
+    "detail": "V1阶段4（开发集误报核查）：在GT完全没有traffic-sign的验证帧上，sign假阳性像素三种子合计由full的250增至full_pair的6211，约24.8倍。该统计与全局mIoU、逐帧结果和序列分组共同构成V1开发集证据。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "46.64秒；1.1；46.64",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V1阶段5（一次性四天气test）：开测前按宿主机s08_eval.py源码统一为mask且y>0口径，不构造含y==0的第二套F2；六种权重SHA-256与既有复评记录一致，dense_fog val三种子对拍误差约1e-16，CM路径与历史直接算法最大差1.1×10⁻¹⁶。随后完成2模型×3种子×4天气共24组一次性test前向，耗时46.64秒，写入防重跑锁；后续统计只读取24份逐帧CM，没有第二次test前向。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "156帧；28帧；128帧；0.01945；0.00995",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V1阶段6（test离线汇总与披露）：dense_fog test 156帧中，28帧来自与train重叠的1条序列，128帧为干净未重叠序列；两组ΔF2分别为+0.01945和+0.00995。终考汇总同时报告四天气F2、frame CI、逐类指标和空白帧误报。因终考判负，第四节端到端测速未运行。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "403帧；400帧；50个；3帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V2阶段1（隔离工程与代码修复）：新建salsa_v2/，保留salsa_shape_v1/及final_test_d19/不变，data.py硬拒绝test。训练改为每轮按seed×1000+epoch独立重洗，两臂逐批逐帧同序，403帧每轮取400帧形成50个完整batch=8，丢弃3帧尾批；pair RNG独立。混淆矩阵统一为cm[pred,truth]，修正TP/FP/FN和pair_confusions方向；跨种子SD字段固定为先求每种子均值再按ddof=1计算。网络、优化器、排序损失、支持区和选模规则保持冻结。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V2阶段2（回归与审计）：19项单测全部通过，覆盖每轮重洗、drop_last、两臂同序、pair RNG隔离和非对称CM方向。另修复复评权重路径多拼接_v2及aggregate中LOSO全局/F2字段混用。V2复评数字由npz独立复算逐位吻合，评价口径与V1终考一致。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "78帧；10.05；77.00；0.46567；0.26281",
+    "verdict": "",
+    "evidence": "",
+    "detail": "V2阶段3（seed 42 Stage 1双臂训练）：full_v2与full_pair_v2共享初始化，SHA256前缀7037cdfa，逐张量相等，均无shape_head。两臂最佳epoch均为43；full_v2耗时10.05分钟，full_pair_v2耗时77.00分钟，双臂合计87分钟。full_pair_v2末轮CE=0.46567、L_pair=0.26281。完成后仅在dense_fog val 78帧独立复评，test_access=forbidden。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "",
+    "config": "",
+    "metrics": "0.299240±0.002604；0.321466±0.004589；0.022226±0.001985；0.292200±0.008330；0.306069±0.009002；0.013870±0.015692；[0.004218,0.023991]；[0.004104,0.023253]；21序列；5序列；11帧；16序列；67帧；0.299240",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "V2阶段4（Stage 2补种子与产物归档）：seed 123与2024的full_v2、full_pair_v2双臂训练和dense_fog val逐帧CM均已完成并通过校验，供V2b同种子复评直接调用，未重训旧基线。三种子详细数值已由three_seed_val_v2.json实算补全：global mIoU的full_v2/full_pair_v2三种子均值分别为0.299240±0.002604与0.321466±0.004589，Δglobal=+0.022226±0.001985（ddof=1，3/3为正）；三种子逐帧F2均值分别为0.292200±0.008330与0.306069±0.009002，ΔF2=+0.013870±0.015692。逐种子Δglobal为+0.024518/+0.021061/+0.021099，逐种子ΔF2为+0.000279/+0.010287/+0.031043。pooled frame与sequence差值95% CI分别为[0.004218,0.023991]与[0.004104,0.023253]；LOSO最小Δglobal=+0.018604、最小ΔF2=+0.011142，21序列全正。clean不重叠组5序列11帧ΔF2=−0.000625，overlap组16序列67帧ΔF2=+0.016249。V2全程test_access=forbidden。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "20.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【V1三种子开发集结果】",
+    "config": "",
+    "metrics": "0.014181；0.029220；0.021510；0.004012",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【V1三种子开发集结果】full_pair在seed 42/123/2024的Δglobal分别为+0.014181、+0.029220、+0.021510，三种子均为正；pooled frame和sequence区间下界刚高于0。clean组均值+0.004012且seed 123反转，无sign真值帧误报250→6211。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【V1四天气test结果】",
+    "config": "",
+    "metrics": "0.20392/0.21557；0.18349/0.18846；0.20804/0.21956；0.18388/0.19207；[0.00801,0.01518]；[0.0025,0.0075]；[0.0075,0.0154]；[0.0057,0.0108]；0.20392；0.21557；0.01166；0.00801；0.01518；0.18349",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【V1四天气test结果】统一F2口径下，dense_fog full/full_pair=0.20392/0.21557，Δ=+0.01166、frame CI[0.00801,0.01518]；light_fog为0.18349/0.18846，Δ=+0.00496、CI[0.0025,0.0075]；rain为0.20804/0.21956，Δ=+0.01152、CI[0.0075,0.0154]；snow为0.18388/0.19207，Δ=+0.00819、CI[0.0057,0.0108]。四天气等权配对差为+0.00908。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【V1终考判定：FAIL_FULL_PAIR】",
+    "config": "",
+    "metrics": "2256像素；34371像素；0.21557；0.22087；0.00530；0.20392；0.20385；0.00007",
+    "verdict": "FAIL（V1终考判负）",
+    "evidence": "",
+    "detail": "【V1终考判定：FAIL_FULL_PAIR】浓雾full_pair F2=0.21557，低于预注册0.22087绝对线，差0.00530；浓雾配对显著和四天气等权无退化两条通过。full_pair四天气均值0.20392仅比历史SALSA 0.20385高0.00007，不支持超越历史SALSA。dense_fog空白帧误报中，traffic-sign由146增至2256像素，trunk由12781增至34371像素。V1终考结果按原判据保留，未重跑test或补测速。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【V2 seed 42基线修复结果】",
+    "config": "",
+    "metrics": "0.302244；0.299159；0.299590；0.326762；0.024518",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【V2 seed 42基线修复结果】full_v2 global mIoU=0.302244，高于历史SALSA_s42的0.299159和V1 full的0.299590；full_pair_v2=0.326762，Δglobal=+0.024518。该结果只支持seed 42单种子基线回升与全局增益保留，不构成V2三种子结论。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【V2 seed 42逐帧与逐类结果】",
+    "config": "",
+    "metrics": "0.301481/0.301760；0.1226/0.0495；59像素；9帧；1490像素；26帧；659像素；14帧；3019像素；20帧；0.301481；0.301760；0.000279；0.014368",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【V2 seed 42逐帧与逐类结果】full_v2/full_pair_v2的F2分别为0.301481/0.301760，ΔF2仅+0.000279；逐帧bootstrap 95% CI[−0.014368,+0.014718]，序列块95% CI[−0.016487,+0.014069]，均跨0。global LOSO最小+0.021625，F2 LOSO最小−0.003926。traffic-sign IoU 0.0579→0.3417、trunk 0.0752→0.1975，公共类回退抵消逐帧收益。 seed 42空白帧核查中，无sign帧的sign误报full_v2/full_pair_v2为59像素/9帧与1490像素/26帧；无trunk帧的trunk误报为659像素/14帧与3019像素/20帧。truck IoU为0.1226/0.0495。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【V2三种子最终结果】",
+    "config": "",
+    "metrics": "0.022226±0.001985；0.013870±0.015692；21序列；11帧；67帧；0.022226；0.001985；0.004218；0.004104；0.018604；0.011142；0.013870；0.015692；0.000279",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【V2三种子最终结果】修正训练协议后，full_pair相对full_v2的Δglobal三种子均值+0.022226±0.001985且3/3为正，pooled frame与sequence区间下界分别为+0.004218与+0.004104，21序列LOSO最小Δglobal=+0.018604且ΔF2最小+0.011142、全部为正，支持全局增益跨种子稳健。ΔF2三种子均值+0.013870±0.015692，但逐种子分化为+0.000279/+0.010287/+0.031043，且clean不重叠11帧ΔF2=−0.000625、收益集中于overlap的67帧（+0.016249），不宣称逐帧F2跨种子稳定。V2全部数字来自dense_fog val，全程test_access=forbidden。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【已完成范围】",
+    "config": "",
+    "metrics": "",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "【已完成范围】V1三种子、四天气一次性test及FAIL判据已归档；V2代码修复、19项单测、seed 42 Stage 1及seed 123/2024 Stage 2均已完成，三种子权重与逐帧CM已归档并通过对齐校验。V2未访问任何天气test。V2b作为不使用L_pair和几何support的新损失候选，另立方向二十一记录。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 22
+ },
+ {
+  "no": 21,
+  "name_cn": "二十一",
+  "title": "逐帧Lovász-Softmax区域重叠监督的零结构改动训练",
+  "purpose": "目的方向：在V2修正后的训练协议上，将方向二十的目标类排序监督替换为逐帧present-only Lovász-Softmax，使用L=CE+0.5×L_lovasz直接优化类别区域重叠。推理仍为原始SalsaNextLite，475,060参数，无shape_head；输入仅range/intensity，不使用xyz、L_pair、几何support、类别权重、PolarMix或推理阈值。 核心假设与边界：逐帧优化真值出现类的Lovász区域损失，可能同时改善global mIoU与逐帧F2，并减少方向二十的目标类偏置。Lovász-Softmax本身是已有方法，本候选当前只评价其在现有浓雾模型和修正训练协议下的实证价值，不预设通用算法创新成立。",
+  "final_summary": "【seed 42实测】full_v2的global/F2为0.302244/0.301481，full_pair_v2为0.326762/0.301760，full_lovasz_v2b为0.3278655033/0.3323772933。V2b相对full_v2的Δglobal=+0.0256215033、ΔF2=+0.0308962933；相对full_pair_v2的global约+0.001104、F2约+0.030617。 【三种子val汇总结果】V2b相对full_v2的ΔF2三种子均值+0.034023±0.007234、Δglobal=+0.026718±0.001162；pooled frame与sequence差值95% CI分别为[0.020990,0.048057]与[0.017889,0.051860]，global对应区间为[0.021396,0.034306]与[0.016857,0.040135]。新增种子123/2024的ΔF2均值+0.035587且两颗各自为正，21序列LOSO最小Δglobal=+0.022114、最小ΔF2=+0.028980且全部为正；clean不重叠5序列11帧ΔF2=+0.014652，overlap 16序列67帧+0.037204。全程test_access=forbidden。 【端到端测速结果】RTX 4070",
+  "overall": "PASS（V2b终考通过）",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "21.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "060参数；0.5",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：在V2修正后的训练协议上，将方向二十的目标类排序监督替换为逐帧present-only Lovász-Softmax，使用L=CE+0.5×L_lovasz直接优化类别区域重叠。推理仍为原始SalsaNextLite，475,060参数，无shape_head；输入仅range/intensity，不使用xyz、L_pair、几何support、类别权重、PolarMix或推理阈值。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "核心假设与边界：逐帧优化真值出现类的Lovász区域损失，可能同时改善global mIoU与逐帧F2，并减少方向二十的目标类偏置。Lovász-Softmax本身是已有方法，本候选当前只评价其在现有浓雾模型和修正训练协议下的实证价值，不预设通用算法创新成立。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "21.2 操作过程（seed 42已完成，补种子与测速按冻结协议登记）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（seed 42已完成，补种子与测速按冻结协议登记）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（seed 42实现与训练）",
+    "config": "",
+    "metrics": "50个；400帧；50轮",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（seed 42实现与训练）：从outputs/seed42_v2/init_full_s42_v2.pth启动，分别记录并核对init_file_sha256=0984255e…与shared_init_sha256=7037cdfa…。每轮50个完整batch=8、共400帧，逐轮重洗且drop_last；AdamW、Cosine调度、50轮、patience 10、AMP和val_global_miou选模均与V2一致。CE保持masked有效监督，Lovász在FP32下使用完整20通道softmax，逐帧仅遍历真值实际出现类，空监督帧跳过。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（单测与独立复评）",
+    "config": "",
+    "metrics": "78帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（单测与独立复评）：验证全ignore帧、单一类别单像素、无sign但高sign概率、FP32/AMP有限梯度及lam_lovasz=0时与纯CE等价。使用seed 42最佳V2b权重在dense_fog val 78帧以FP32、batch=1、eval、关闭AMP/TF32独立复评，并与同种子的full_v2和full_pair_v2逐帧CM对齐。产物隔离在outputs/v2b_seed42/，未访问test。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（源码审计与补种子协议）",
+    "config": "",
+    "metrics": "0.33237729327236787；0.3278655033249595",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（源码审计与补种子协议）：固定train_v2b.py、eval_v2b.py及测试文件，分别核对三个种子的初始文件SHA与共享张量SHA。扩展评估入口须对现有seed 42权重零重训复现F2=0.33237729327236787和global=0.3278655033249595，再进入V2b seed 123/2024训练。两个新种子只训练full_lovasz_v2b，不重训full_v2或full_pair_v2。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（三种子汇总与部署测速协议）",
+    "config": "",
+    "metrics": "78帧",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段4（三种子汇总与部署测速协议）：三种子汇总要求9份NPZ的78帧ID、序列、GT支持和权重哈希完全对齐，分别计算global与F2的frame/sequence bootstrap、正确LOSO顺序、新增两种子独立均值、排除sign、truck及空白帧误报。端到端测速仅使用seed 42权重与dense_fog val，在GPU空闲时与训练串行执行，分别记录RV前向、内存原始点云到CPU标签及磁盘到标签三条边界。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（五轮源码审计与种子复现门控）",
+    "config": "",
+    "metrics": "[0.016857,0.040135]；1.3；0.016857；0.040135；0.33237729327236787；0.3278655033249595",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段5（五轮源码审计与种子复现门控）：冻结train_v2b.py、eval_v2b.py、aggregate_v2b.py、bench_v2b_e2e.py及测试文件后逐项核对GPT协议，五轮独立审计修复四处实质问题：Δglobal序列块bootstrap未复用ΔF2同一套抽样索引（已按GPT 1.3.2修正，序列块CI改为[0.016857,0.040135]）、9份NPZ校验跳过full_v2臂权重哈希、reverify打印硬编码reproduced=True、聚合单测实际测错对象。补种子扩展以磁盘实测双哈希为准，Seed42零重训复现F2=0.33237729327236787和global=0.3278655033249595，与归档值精确一致；修复后32项单测全过。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段6（三种子汇总与端到端测速）",
+    "config": "",
+    "metrics": "0.034023±0.007234；0.026718±0.001162；21序列；78帧；5轮；4.99ms；11.92ms；7.31ms；26.14ms；7.73ms；24.17ms；0.034023；0.007234；0.026718",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段6（三种子汇总与端到端测速）：seed 123与2024仅训练full_lovasz_v2b，不重训full_v2或full_pair_v2。三种子9份NPZ按帧ID排序后ids、seq、GT支持（列1..19）与权重哈希全部对齐；ΔF2三种子均值+0.034023±0.007234、Δglobal=+0.026718±0.001162，新增种子123/2024的ΔF2均值+0.035587且两颗各自为正，21序列LOSO最小Δglobal=+0.022114、最小ΔF2=+0.028980。端到端测速在RTX 4070 Laptop GPU上以FP16和78帧×5轮共390样本完成，边界C（RV前向到CPU）p50=4.99ms、p95=11.92ms，边界A（原始点云到CPU标签）p50=7.31ms、p95=26.14ms，边界B（磁盘到标签）p50=7.73ms、p95=24.17ms，投影有效命中率均值0.99999999。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段7（冻结权重后一次性四天气test）",
+    "config": "",
+    "metrics": "140个；475060个；43.48秒；43.48",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段7（冻结权重后一次性四天气test）：开测前核对6份权重SHA-256、140个state_dict键、475060个model parameters、无shape_head，dense_fog val三臂对拍F2与global绝对误差均为0，其他三天气val做真实前向且logits全有限、预测值域合法；门控通过后执行2模型×3种子×4天气共24组一次性test前向，耗时43.48秒并写入防重跑锁，二次执行实测被拒绝。五轮审计又修复两处门控漏洞：val对拍原只比两臂差值未比绝对值（两臂同偏移会误判通过），其他三天气val原只读数据未做推理NaN/Inf检查。此后统计只读取24份逐帧CM，无第二次test前向。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段8（离线深挖与副作用归因）",
+    "config": "",
+    "metrics": "700像素；7091像素；-7帧；-03序列；29个；16帧；46个；9帧；0.142759；0.082114；0.053850；0.031534；0.012864；0.003850",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段8（离线深挖与副作用归因）：只读24份CM定位误报分布，traffic-sign空白帧误报由三种子平均44增至700像素、trunk由3542增至7091像素；sign误报集中于2018-12-12_15-39-49等序列，trunk误报Top-7帧全部来自2018-10-29_16-42-03序列，说明误报为场景聚集而非全局退化。19类IoU增益排序为traffic-sign +0.142759、truck +0.082114、pole +0.053850、trunk +0.031534，退化集中于fence −0.012864、vegetation −0.003850；dense_fog上29个sign空白帧误报增加且其中16帧F2同步下降，46个trunk空白帧误报增加且其中9帧F2下降。三方向统一对比按划分分别记录，不跨划分比较绝对值。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段9（闭环消融与简单方法边界）",
+    "config": "",
+    "metrics": "0.25/1.0；1947像素；501像素；8238个；0.25；1.0；0.5；0.303656；0.338425",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段9（闭环消融与简单方法边界）：在dense_fog val用同一共享初始化与冻结协议补跑present-only λ=0/0.25/1.0与全类监督λ=0.5四组单种子消融。present-only随λ增大F2由0.303656升至0.338425，但trunk空白帧误报由683升至1947像素；全类λ=0.5虽把trunk误报降到501像素，却使truck类IoU=0、TP=0（GT有8238个truck有效像素全部漏检），类坍塌直接违反后继方案必须保住truck的前置条件。没有任何简单超参或监督范围调整能同时做到保增益、保truck与降误报，缺口清晰可复现。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "21.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【seed 42实测】",
+    "config": "",
+    "metrics": "0.302244/0.301481；0.326762/0.301760；0.3278655033/0.3323772933；0.302244；0.301481；0.326762；0.301760；0.3278655033；0.3323772933；0.0256215033；0.0308962933；0.001104；0.030617",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【seed 42实测】full_v2的global/F2为0.302244/0.301481，full_pair_v2为0.326762/0.301760，full_lovasz_v2b为0.3278655033/0.3323772933。V2b相对full_v2的Δglobal=+0.0256215033、ΔF2=+0.0308962933；相对full_pair_v2的global约+0.001104、F2约+0.030617。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【三种子val汇总结果】",
+    "config": "",
+    "metrics": "0.034023±0.007234；0.026718±0.001162；[0.020990,0.048057]；[0.017889,0.051860]；[0.021396,0.034306]；[0.016857,0.040135]；21序列；5序列；11帧；16序列；67帧；0.034023；0.007234；0.026718",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【三种子val汇总结果】V2b相对full_v2的ΔF2三种子均值+0.034023±0.007234、Δglobal=+0.026718±0.001162；pooled frame与sequence差值95% CI分别为[0.020990,0.048057]与[0.017889,0.051860]，global对应区间为[0.021396,0.034306]与[0.016857,0.040135]。新增种子123/2024的ΔF2均值+0.035587且两颗各自为正，21序列LOSO最小Δglobal=+0.022114、最小ΔF2=+0.028980且全部为正；clean不重叠5序列11帧ΔF2=+0.014652，overlap 16序列67帧+0.037204。全程test_access=forbidden。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【端到端测速结果】",
+    "config": "",
+    "metrics": "50帧；5轮；4.9858ms；11.9165ms；7.3052ms；26.1422ms；7.7331ms；24.1679ms；2.1157ms；4.7931ms；0.3400ms；4.9858；11.9165；7.3052",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【端到端测速结果】RTX 4070 Laptop GPU在FP16、inference_mode、50帧预热与5轮重复下测390样本，边界C（RV前向到CPU）p50=4.9858ms、p95=11.9165ms，边界A（原始点云到CPU标签）p50=7.3052ms、p95=26.1422ms，边界B（磁盘到标签）p50=7.7331ms、p95=24.1679ms；边界A分段p50为上传投影2.1157ms、前向argmax 4.7931ms、回投影到CPU 0.3400ms。每帧前后同步CUDA，A严格按s02_project_lidar.py的row=63−ring投影，未改变推理网络。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【冻结后四天气test终考结果】",
+    "config": "",
+    "metrics": "[0.013468,0.019750]；364像素；8028像素；0.226244；0.22087；0.016601；0.013468；0.019750；0.015359；0.014581；0.015807；0.014448；0.20385；0.012907",
+    "verdict": "PASS（V2b终考通过）",
+    "evidence": "",
+    "detail": "【冻结后四天气test终考结果】三项预注册判据全部通过，裁决PASS_BEYOND_SALSA_V2B：dense_fog v2b F2=0.226244≥0.22087，配对ΔF2=+0.016601、frame CI[0.013468,0.019750]下界>0，四天气等权ΔF2=+0.015359且四天气各自为正（light +0.014581、rain +0.015807、snow +0.014448），v2b四天气均值比历史SALSA的0.20385高+0.012907；dense_fog胜/平/负为124/0/32。空白帧误报如实披露：无sign帧误报由25增至364像素、无trunk帧由4471增至8028像素（seed 42）。24份CM与一次性锁已归档，无第二次test前向。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【副作用与机制归因】",
+    "config": "",
+    "metrics": "700像素；29帧；16帧；7091像素；46帧；9帧；0.01166；0.01387；0.01660；0.142759；0.082114；0.053850；0.031534；0.014788",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【副作用与机制归因】三方向统一对比按划分分别记录：方向十九V1 test的ΔF2=+0.01166但终考判负，方向二十V2 val的ΔF2=+0.01387，方向二十一V2b test的ΔF2=+0.01660且终考通过。V2b的traffic-sign空白帧误报由三种子平均44增至700像素（29帧误报增加、16帧F2同步下降），trunk由3542增至7091像素（46帧增加、9帧F2下降），且误报高度集中于少数序列，属场景聚集而非全局退化。类级ΔIoU增益前五为traffic-sign +0.142759、truck +0.082114、pole +0.053850、trunk +0.031534、building +0.014788，退化集中于fence −0.012864、vegetation −0.003850；排除sign后仍为正，但clean不重叠帧的V2增益曾为负，故不宣称逐帧F2跨种子稳定。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【闭环消融与简单方法边界】",
+    "config": "",
+    "metrics": "0.25/0.5；0.303656/0.326857；0.332377/0.338425；1947像素；501像素；8238个；0.25；0.5；1.0；0.303656；0.326857；0.332377；0.338425；0.337512",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【闭环消融与简单方法边界】同一共享初始化与冻结协议的四组单种子消融显示：present-only λ=0/0.25/0.5/1.0的F2为0.303656/0.326857/0.332377/0.338425，trunk空白帧误报同步由683升至1947像素；全类监督λ=0.5的F2=0.337512、trunk误报仅501像素，但truck类IoU=0、TP=0（8238个有效真值点全部漏检），出现类坍塌。增益与误报同步上涨、全类又牺牲truck，说明调λ与调监督范围都无法同时满足保增益、保truck、降误报三项要求，后继方案存在清晰缺口。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【当前证据等级】",
+    "config": "",
+    "metrics": "0.034023±0.007234；0.034023；0.007234",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【当前证据等级】V2b已从seed 42单种子先导升级为三种子val稳健与四天气一次性test确认的完成证据：三种子val的ΔF2=+0.034023±0.007234且3/3为正、LOSO全正，冻结权重后四天气test三项预注册判据全部通过。结论限于冻结模型在既有划分上的一次性确认，并伴随场景聚集的空白帧误报上升；Lovász-Softmax本身是成熟方法，本方向不宣称算法创新。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【已完成范围】",
+    "config": "",
+    "metrics": "21.4",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "【已完成范围】seed 42训练与零重训精确复现、seed 123/2024补种子、三种子9份NPZ对齐汇总、端到端测速、五轮源码审计与门控修复、冻结权重后一次性四天气test与三项判据裁决、离线深挖副作用归因、present-only λ与全类监督闭环消融均已完成，产物已归档并推送GitHub；未重训旧基线、未改写V1历史结果、未进行第二次test前向。后继简单方法的先导诊断按21.4登记。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "21.4 后继诊断与方向闸门",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "后继诊断与方向闸门",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段1（K/H/S恒等式拆解）",
+    "config": "",
+    "metrics": "3.218/3.534；0.29964/0.30314；0.35261/0.32818；1.1；8.090；3.218；3.534；3.483；0.29964；0.30314；0.24583；0.35261；0.32818；0.25819",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段1（K/H/S恒等式拆解）：对dense_fog val的逐帧F2做纯离线恒等式拆解F=S/(K+H)，其中K为真值出现类数、H为缺席类被误报计数、S为命中项；三臂验证max_abs_err=1.1×10⁻¹⁶（阈值10⁻¹²，通过）。full_v2/full_pair_v2/full_lovasz_v2b的平均K均为8.090，平均H依次为3.218/3.534/3.483；按K分层后v2b在K≤7、8≤K≤10、K≥11三层的H均高于full_v2，但F2分别由0.29964/0.30314/0.24583升至0.35261/0.32818/0.25819，说明增益来自命中项S的提升而非误报减少，误报代价必须在后继方案中单独处理。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段2（折外类偏置与等召回Pareto）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段2（折外类偏置与等召回Pareto）：按采集序列GroupKFold 5折在train上做OOF偏置拟合，工作点（90%/80%/70%原始召回、匹配full_v2召回、FP≤150px、trunk与sign多类联合）全部由train OOF定义，不使用val调参；冻结b*后再迁移val计算等召回Pareto。脚本与单测已就绪，当前未提供运行结果。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "阶段3（Lovász-all四臂同台与label20前置审计）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "阶段3（Lovász-all四臂同台与label20前置审计）：Lovász-all Seed42训练、四臂同台复评与label20邻域覆盖审计脚本已就绪，均只读train/val并输出到v3_pilot_s42/独立目录；当前未提供运行结果。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【方向闸门】",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "【方向闸门】按GPT预设止损规则：若折外偏置或Lovász-all在等召回下已追平目标，则不新立方向，直接以方向二十一的结论写论文；若仍留出清晰可复现的真实缺口，再启动后继B1/B2方案并另立方向二十二记录。闭环消融已先行显示简单超参与监督范围调整无法同时保增益、保truck与降误报，第一张任务单负责在严格OOF与四臂同台口径下再次确认该缺口。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 27
+ },
+ {
+  "no": 22,
+  "name_cn": "二十二",
+  "title": "类别专属缺席监督与跨骨干稳健性的主方案验证",
+  "purpose": "目的方向：方向二十一21.4的三项先导已确认简单方法无法同时满足保增益、保truck与降误报，缺口清晰可复现，因此在方向二十一之外另立本方向，验证真正需要新训练的主方案。主方案B1为类别专属缺席监督：对traffic-sign和trunk等易误报类改用部分缺席监督，避免Lovász-all对全部缺席类一律施加压低概率梯度所造成的truck类坍塌。备选B2为利用原始label==20无效回波约束误报，但21.4的label20前置审计显示sign误报邻域含label20比例为0.0、trunk仅0.0335且弱于随机置换0.1169，前置条件偏弱，故B2降级为备选而非首选。 核心假设与边界：B1预期在保持V2b区域增益与truck类不退化的同时，压低空白帧误报；这正是方向二十一的present-only全类监督与Lovász-all全类监督之间的中间地带。推理仍为原始SalsaNextLite与475,060参数，无shape_head，输入仅range/intensity。本方向当前只完成先导诊断，B1/B2的正式训练与复评尚未启动，须待GPT给出具体方案后执行；不沿用方向二十一的冻结权重作任何test访问，train/val协议与双SHA门控继承既有工程。",
+  "final_summary": "【先导结论：缺口成立】三项简单方法各缺一项，无法同时满足保增益、保truck与降误报：折外偏置保召回则误报上升、降误报则召回下降；Lovász-all追平F2但truck类完全坍塌且global下降；label20与sign误报无空间关联，B2前置条件偏弱。方向二十一的止损条件不成立，差异清晰可复现，构成新方向的启动依据。 【B1与B2的取舍】B1类别专属缺席监督直接针对truck坍塌机制，在present-only与all-class之间取中间地带，是本方向首选；B2依赖label20无效回波解释误报，但前置审计显示sign误报与label20无关联、trunk关联弱于随机置换，前置条件不足，降级为备选。 【当前证据等级与边界】本方向目前只有先导诊断证据，全部来自dense_fog train/val与冻结权重前向，未做任何B1/B2训练、未访问任何天气test、未形成跨种子或终考结论。不得将先导缺口表述为B1已验证有效；方向二十一的四天气test PASS结论不受本方向影响。 【已完成范围与待办】已完成K/H/S拆解、折外偏置Pareto、Lovász-all四臂同台、label20前置审计及51项单测，相关代码与产物已提交推送。待办为GPT明确B1/B2方案后，按新任务单执行训练、复评与判据裁决；在此之前本方向保持先导状态，不进入论文正文的阳性结果章节。",
+  "overall": "先导完成，主方案待启动",
+  "rows": [
+   {
+    "section": "目的方向",
+    "stage": "22.1 目的方向",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "21.4；0.0；0.0335；0.1169",
+    "verdict": "",
+    "evidence": "",
+    "detail": "目的方向：方向二十一21.4的三项先导已确认简单方法无法同时满足保增益、保truck与降误报，缺口清晰可复现，因此在方向二十一之外另立本方向，验证真正需要新训练的主方案。主方案B1为类别专属缺席监督：对traffic-sign和trunk等易误报类改用部分缺席监督，避免Lovász-all对全部缺席类一律施加压低概率梯度所造成的truck类坍塌。备选B2为利用原始label==20无效回波约束误报，但21.4的label20前置审计显示sign误报邻域含label20比例为0.0、trunk仅0.0335且弱于随机置换0.1169，前置条件偏弱，故B2降级为备选而非首选。",
+    "conclusion": ""
+   },
+   {
+    "section": "目的方向",
+    "stage": "",
+    "config": "",
+    "metrics": "060参数",
+    "verdict": "待启动",
+    "evidence": "",
+    "detail": "核心假设与边界：B1预期在保持V2b区域增益与truck类不退化的同时，压低空白帧误报；这正是方向二十一的present-only全类监督与Lovász-all全类监督之间的中间地带。推理仍为原始SalsaNextLite与475,060参数，无shape_head，输入仅range/intensity。本方向当前只完成先导诊断，B1/B2的正式训练与复评尚未启动，须待GPT给出具体方案后执行；不沿用方向二十一的冻结权重作任何test访问，train/val协议与双SHA门控继承既有工程。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "22.2 操作过程（先导诊断已完成，B1/B2主方案待启动）",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "操作过程（先导诊断已完成，B1/B2主方案待启动）",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段1（三类简单方法止损检验，已完成）",
+    "config": "",
+    "metrics": "1.1",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "阶段1（三类简单方法止损检验，已完成）：按GPT第一张任务单完成K/H/S恒等式拆解、折外logit偏置等召回Pareto、Lovász-all Seed42四臂同台与label20邻域审计，全部输出到outputs/v3_pilot_s42/，只读dense_fog train/val与冻结权重，未碰test。K/H/S逐帧恒等式F=S/(K+H)验证max_abs_err=1.1×10⁻¹⁶；三项结论均用独立于被测函数的复算确认。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段2（折外偏置等召回检验，已完成）",
+    "config": "",
+    "metrics": "403帧；78帧；6个；510像素；1659像素；0.4；0.33；0.28；0.7",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "阶段2（折外偏置等召回检验，已完成）：dense_fog train 403帧按采集序列GroupKFold 5折拟合类19偏置b，冻结后迁移val 78帧，严禁用val调参；6个冻结模型的b*由train OOF唯一决定，独立复算与产物一致。V2b seed42在OOF原始召回的90%工作点b=−0.4，val sign误报808→510像素但召回0.33→0.28；保召回的max_oof_miou工作点b=+0.7使误报808→1659像素。多类trunk+sign联合网格搜索在召回约束下唯一可行解为b16=0/b19=0，即无任何偏置改进。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段3（Lovász-all四臂同台，已完成）",
+    "config": "",
+    "metrics": "725秒；8238个；19个；0.5；0.310022；0.30148；0.30176；0.33238；0.33102；0.00135；0.01784；0.05；0.10；0.12",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "阶段3（Lovász-all四臂同台，已完成）：Seed42以同初始化和冻结协议训练CE+0.5×Lovász-all，best_val_miou=0.310022，训练725秒。val四臂F2为full_v2 0.30148、full_pair_v2 0.30176、full_lovasz_v2b 0.33238、full_lovasz_all 0.33102；Lovász-all相对V2b的ΔF2=−0.00135，但global低0.01784，且truck类IoU=0、TP=0，GT有8238个有效像素在19个正帧中全部漏检。独立用冻结权重前向原始npz确认truck在真值点概率被压到0.05–0.10而V2b为0.12–0.24，排除评估bug。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段4（label20前置审计，已完成）",
+    "config": "",
+    "metrics": "1.23%；78帧；32个；15帧；31帧；0.0；0.0012；0.0111；0.0335；0.0271；0.1169；1.23",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "阶段4（label20前置审计，已完成）：V2b s42冻结权重在val 78帧前向，统计误报点与三类背景对照邻域内原始label==20出现比例。traffic-sign误报点3×3邻域含label20=0.0，同(ring,距离段)匹配背景0.0012，帧内置换label20位置的负对照0.0111；32个无路牌帧中15帧确有label20，但误报点不与其相邻。trunk误报0.0335、匹配背景0.0271、置换对照0.1169。label20覆盖1.23%像素、31帧。",
+    "conclusion": ""
+   },
+   {
+    "section": "操作过程",
+    "stage": "阶段5（B1/B2主方案，待启动）",
+    "config": "",
+    "metrics": "",
+    "verdict": "待启动",
+    "evidence": "",
+    "detail": "阶段5（B1/B2主方案，待启动）：本方向不自行启动任何训练。B1的具体类别集合、缺席监督权重、与CE/Lovász的组合方式、种子数与判据，以及B2是否保留，均须由GPT在下一张任务单明确后执行；执行时新建独立输出目录并复用共享初始化双哈希门控，不覆盖方向十九至二十一的任何权重与产物。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "22.3 最终结果",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "最终结果",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【先导结论：缺口成立】",
+    "config": "",
+    "metrics": "",
+    "verdict": "停止",
+    "evidence": "",
+    "detail": "【先导结论：缺口成立】三项简单方法各缺一项，无法同时满足保增益、保truck与降误报：折外偏置保召回则误报上升、降误报则召回下降；Lovász-all追平F2但truck类完全坍塌且global下降；label20与sign误报无空间关联，B2前置条件偏弱。方向二十一的止损条件不成立，差异清晰可复现，构成新方向的启动依据。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【B1与B2的取舍】",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【B1与B2的取舍】B1类别专属缺席监督直接针对truck坍塌机制，在present-only与all-class之间取中间地带，是本方向首选；B2依赖label20无效回波解释误报，但前置审计显示sign误报与label20无关联、trunk关联弱于随机置换，前置条件不足，降级为备选。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【当前证据等级与边界】",
+    "config": "",
+    "metrics": "",
+    "verdict": "",
+    "evidence": "",
+    "detail": "【当前证据等级与边界】本方向目前只有先导诊断证据，全部来自dense_fog train/val与冻结权重前向，未做任何B1/B2训练、未访问任何天气test、未形成跨种子或终考结论。不得将先导缺口表述为B1已验证有效；方向二十一的四天气test PASS结论不受本方向影响。",
+    "conclusion": ""
+   },
+   {
+    "section": "最终结果",
+    "stage": "【已完成范围与待办】",
+    "config": "",
+    "metrics": "",
+    "verdict": "已完成",
+    "evidence": "",
+    "detail": "【已完成范围与待办】已完成K/H/S拆解、折外偏置Pareto、Lovász-all四臂同台、label20前置审计及51项单测，相关代码与产物已提交推送。待办为GPT明确B1/B2方案后，按新任务单执行训练、复评与判据裁决；在此之前本方向保持先导状态，不进入论文正文的阳性结果章节。",
+    "conclusion": ""
+   }
+  ],
+  "n_rows": 14
+ }
+]

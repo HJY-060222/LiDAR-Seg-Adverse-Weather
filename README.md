@@ -8,6 +8,7 @@
 |---|---|
 | `salsa_shape_v1/` | SALSA-shape 独立新版工程：模型、数据处理、指标、训练与 CLI 入口。详细说明见 `salsa_shape_v1/README.md`。 |
 | `D19_seed2024_exec/` | 方向十九 seed 2024 复核执行脚本与汇总逻辑。 |
+| `experiment_record_builder/` | 由 `实验操作流程.docx` 纯文本重建「一方向一页」实验数据记录 xlsx 的解析与建表脚本。 |
 
 ## 运行入口
 
