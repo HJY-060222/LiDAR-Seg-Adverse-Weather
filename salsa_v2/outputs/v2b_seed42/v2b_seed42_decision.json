@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "decision": "PROMISING_FOR_3SEEDS",
+  "cond1_gain": true,
+  "cond2_sign_fp": true,
+  "cond3_truck": true,
+  "severe_degradation": false,
+  "severe_fp": false,
+  "severe_truck": false,
+  "sign_fp_threshold_from_instruction": [
+    1490,
+    26
+  ],
+  "sign_fp_measured_full_pair_v2": [
+    1490,
+    26
+  ],
+  "truck_iou_threshold_from_instruction": 0.0495,
+  "truck_iou_measured_full_pair_v2": 0.049495061591388306,
+  "delta_F2": 0.030896333158552256,
+  "delta_global": 0.02562124683527789,
+  "note": "按 GPT V2b 指令四锁定规则生成；跑完仅回传，不续跑种子/不碰 test。"
+}

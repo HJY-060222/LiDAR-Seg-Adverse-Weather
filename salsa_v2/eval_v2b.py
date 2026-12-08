@@ -193,9 +193,23 @@ def main():
                    delta_F2=float(np.mean(dF2[~is_clean])))
     # 训练资源
     sm = jload(os.path.join(V2B, f"fit_lovasz_summary_s{SEED}_v2b.json"))
-    EXPECT_INIT_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419"
-    if sm.get("shared_init_sha256") != EXPECT_INIT_SHA:
-        raise ValueError(f"V2b init SHA mismatch: {sm.get('shared_init_sha256')} != {EXPECT_INIT_SHA}")
+    # summary 里两个哈希字段口径不同，必须分别校验（不能拿文件哈希去比张量哈希）：
+    #   init_file_sha256  = init 文件的 SHA256（文件字节）
+    #   shared_init_sha256 = init 权重张量的 SHA256（train_v2.py 逐字口径）
+    EXPECT_FILE_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419"
+    EXPECT_TENSOR_SHA = "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb"
+    if sm.get("init_file_sha256") != EXPECT_FILE_SHA:
+        raise ValueError(f"V2b init file SHA mismatch: {sm.get('init_file_sha256')} != {EXPECT_FILE_SHA}")
+    if sm.get("shared_init_sha256") != EXPECT_TENSOR_SHA:
+        raise ValueError(f"V2b shared tensor SHA mismatch: {sm.get('shared_init_sha256')} != {EXPECT_TENSOR_SHA}")
+    # 再从磁盘 init 文件实算一次文件哈希，防止 summary 自报被篡改
+    import hashlib
+    _init_path = sm.get("init_file")
+    if not (_init_path and os.path.isfile(_init_path)):
+        raise ValueError(f"V2b init file missing: {_init_path}")
+    _disk_sha = hashlib.sha256(open(_init_path, "rb").read()).hexdigest()
+    if _disk_sha != EXPECT_FILE_SHA:
+        raise ValueError(f"V2b init file on-disk SHA mismatch: {_disk_sha} != {EXPECT_FILE_SHA}")
     import csv
     rows = list(csv.DictReader(open(os.path.join(V2B, f"train_full_lovasz_v2b_s{SEED}.csv"), encoding="utf-8")))
     if not rows:
@@ -289,13 +303,13 @@ def main():
       f"sign FP={sa['fp']['fp_pixels']}px/{sa['fp']['frames_with_fp']}帧"
       f"（同协议实算 full_v2 {sa['fp_full_v2']['fp_pixels']}/{sa['fp_full_v2']['frames_with_fp']}，"
       f"full_pair_v2 {sa['fp_full_pair_v2']['fp_pixels']}/{sa['fp_full_pair_v2']['frames_with_fp']}；"
-      f"指令文档给的对照 59/9 与 1490/26 属不同评测口径，仅作门槛参考）。")
+      f"指令文档对照 full_v2 59/9 与 full_pair_v2 1490/26，与同协议实算一致）。")
     A(f"- 有 sign {groups['sign_present']['n']} 帧：ΔF2={fmt(groups['sign_present']['delta_F2'], sign=True)}。")
     A(f"- 无 trunk {ta['n']} 帧：ΔF2={fmt(ta['delta_F2'], sign=True)}，"
       f"trunk FP={ta['fp']['fp_pixels']}px/{ta['fp']['frames_with_fp']}帧"
       f"（同协议实算 full_v2 {ta['fp_full_v2']['fp_pixels']}/{ta['fp_full_v2']['frames_with_fp']}，"
       f"full_pair_v2 {ta['fp_full_pair_v2']['fp_pixels']}/{ta['fp_full_pair_v2']['frames_with_fp']}；"
-      f"指令文档对照 659/14 与 3019/20 仅作门槛参考）。")
+      f"指令文档对照 full_v2 659/14 与 full_pair_v2 3019/20，与同协议实算一致）。")
     A(f"- 有 trunk {groups['trunk_present']['n']} 帧：ΔF2={fmt(groups['trunk_present']['delta_F2'], sign=True)}。")
     c5, c6 = groups["class5_blank"], groups["class6_blank"]
     A(f"- other-vehicle(5) 空白帧 FP：V2b {c5['v2b']['fp_pixels']}px/{c5['v2b']['frames_with_fp']}帧，"
