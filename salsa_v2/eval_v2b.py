@@ -327,15 +327,23 @@ def main(argv=None):
         summary_dir = os.path.join(OUT, "v2b_summary")
         os.makedirs(summary_dir, exist_ok=True)
         jp = os.path.join(summary_dir, "s42_reverify.json")
+        reproduced = bool(abs(res["models"]["full_lovasz_v2b"]["F2"] - 0.33237729327236787) <= 1e-9 and
+                          abs(res["models"]["full_lovasz_v2b"]["global_miou"] - 0.3278655033249595) <= 1e-9)
         with open(jp, "w", encoding="utf-8") as f:
             json.dump(dict(seed=42, mode="zero_retrain_reverify",
                            F2=res["models"]["full_lovasz_v2b"]["F2"],
                            global_miou=res["models"]["full_lovasz_v2b"]["global_miou"],
                            expect_F2=0.33237729327236787, expect_global_miou=0.3278655033249595,
-                           reproduced=bool(abs(res["models"]["full_lovasz_v2b"]["F2"] - 0.33237729327236787) <= 1e-9 and
-                                           abs(res["models"]["full_lovasz_v2b"]["global_miou"] - 0.3278655033249595) <= 1e-9),
+                           reproduced=reproduced,
                            weight_sha256=w_sha, test_access="forbidden", **res["models"]),
                       f, ensure_ascii=False, indent=2, allow_nan=False)
+        # GPT 阶段零门控：复现不一致必须中止，不得静默继续。
+        if not reproduced:
+            print(json.dumps(dict(reverify=jp, reproduced=False,
+                                  F2=res["models"]["full_lovasz_v2b"]["F2"],
+                                  global_miou=res["models"]["full_lovasz_v2b"]["global_miou"]),
+                             ensure_ascii=False, indent=2))
+            raise SystemExit("[ABORT] Seed42 reverify mismatch; stop before stage one")
         print(json.dumps(dict(reverify=jp, reproduced=True, F2=res["models"]["full_lovasz_v2b"]["F2"],
                               global_miou=res["models"]["full_lovasz_v2b"]["global_miou"]),
                          ensure_ascii=False, indent=2))

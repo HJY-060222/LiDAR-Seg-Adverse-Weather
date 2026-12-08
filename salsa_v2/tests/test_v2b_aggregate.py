@@ -146,5 +146,113 @@ def rng_i(n):
     return np.random.default_rng(n).integers(0, 5, size=(78, 20, 20))
 
 
+class TestAggregateV2B(unittest.TestCase):
+    """直接测 aggregate_v2b.py 本身（上面的 TestAggregateFix 测的是 eval_v2.cmd_aggregate）。"""
+
+    def setUp(self):
+        import aggregate_v2b as A
+        self.A = A
+        self.old = (A.OUT, A.ROOT, A.SUM)
+        self.tmp = tempfile.mkdtemp(prefix="aggv2b_")
+        A.OUT = self.tmp
+        A.ROOT = self.tmp
+        A.SUM = os.path.join(self.tmp, "v2b_summary")
+        os.makedirs(A.SUM, exist_ok=True)
+        groups = []
+        for g in range(21):
+            groups += [g] * (4 if g < 18 else 2)
+        self.seq = np.asarray([f"seq_{g:02d}" for g in groups])
+        self.ids = np.asarray([f"{self.seq[i]}_{i:04d}" for i in range(78)])
+        assert len(set(self.seq.tolist())) == 21 and len(self.ids) == 78
+        rng = np.random.default_rng(0)
+        self.base = rng.integers(0, 60, size=(78, 20, 20)).astype(np.int64)
+        self.base[:, :, 0] = 0
+        for c in range(1, 20):
+            self.base[:, c, c] += rng.integers(10, 100, size=78)
+        self.base[:, 1, 19] += 300  # 预留给 v2b 行内搬运，保持 GT 列和不变
+        sd = os.path.join(self.tmp, "02_processed", "splits")
+        os.makedirs(sd, exist_ok=True)
+        json.dump({"train": [f"{self.seq[g]}_x" for g in range(16)]},
+                  open(os.path.join(sd, "dense_fog_split.json"), "w"))
+        self._write_all()
+
+    def tearDown(self):
+        self.A.OUT, self.A.ROOT, self.A.SUM = self.old
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _write_all(self, perturb_gt_seed=None, bad_full_sha_seed=None):
+        for s in (42, 123, 2024):
+            base = self.base.copy()
+            if perturb_gt_seed == s:
+                base[0, 1, 9] += 7  # 改变 GT 列支持数
+            move = {42: 30, 123: 60, 2024: 90}[s]
+            v2b = self.base.copy()
+            v2b[:, 1, 1] += move
+            v2b[:, 19, 1] -= move  # GT 列 1 不变，diag 提升 → 三种子 Δglobal 不同
+            fs = f"sha_f{s}_BAD" if bad_full_sha_seed == s else f"sha_f{s}"
+            _make_npz(os.path.join(self.tmp, f"val_cm_full_v2_s{s}.npz"), self.ids, self.seq, base, fs)
+            _make_npz(os.path.join(self.tmp, f"val_cm_full_pair_v2_s{s}.npz"), self.ids, self.seq, self.base, f"sha_p{s}")
+            json.dump({"weights": {"full_v2": {"sha256": f"sha_f{s}"},
+                                   "full_pair_v2": {"sha256": f"sha_p{s}"}}},
+                      open(os.path.join(self.tmp, f"val_recheck_s{s}_v2.json"), "w"))
+            vd = os.path.join(self.tmp, f"v2b_seed{s}")
+            os.makedirs(vd, exist_ok=True)
+            _make_npz(os.path.join(vd, f"val_cm_full_lovasz_v2b_s{s}.npz"), self.ids, self.seq, v2b, f"sha_v{s}")
+            json.dump({"weight_sha256": f"sha_v{s}"},
+                      open(os.path.join(vd, f"v2b_recheck_s{s}.json"), "w"))
+
+    def test_05_nine_npz_gt_mismatch_raises(self):
+        self._write_all(perturb_gt_seed=123)
+        with self.assertRaises(ValueError):
+            self.A.load_nine()
+
+    def test_06_full_v2_sha_mismatch_raises(self):
+        """GPT 1.3.1：9 份 NPZ 全部校验 SHA，含此前被跳过的 full_v2。"""
+        self._write_all(bad_full_sha_seed=42)
+        with self.assertRaises(ValueError):
+            self.A.load_nine()
+
+    def test_07_loso_seed_internal_then_average(self):
+        self.A.main()
+        res = json.load(open(os.path.join(self.A.SUM, "three_seed_val_v2b.json"), encoding="utf-8"))
+        tbl = res["loso_table_global"]
+        self.assertEqual(len(tbl), 21)
+        data, _, seq = self.A.load_nine()
+        r = tbl[0]
+        keep = seq != r["seq"]
+        manual = np.mean([self.A.global_miou(data[s]["full_lovasz_v2b"]["cm"][keep].sum(0)) -
+                          self.A.global_miou(data[s]["full_v2"]["cm"][keep].sum(0))
+                          for s in (42, 123, 2024)])
+        self.assertAlmostEqual(r["delta_global"], float(manual), places=10)
+        # 三种子逐项不同，证明不是"先混 CM 后算差"
+        vals = []
+        for r2 in tbl:
+            keep2 = seq != r2["seq"]
+            vals.append([self.A.global_miou(data[s]["full_lovasz_v2b"]["cm"][keep2].sum(0)) -
+                         self.A.global_miou(data[s]["full_v2"]["cm"][keep2].sum(0))
+                         for s in (42, 123, 2024)])
+        self.assertGreater(max(abs(np.asarray(vals)[:, 0] - np.asarray(vals)[:, 2]).max(), 0), 1e-9)
+
+    def test_08_global_seq_ci_reuses_f2_draws(self):
+        """GPT 1.3.2：Δglobal 序列块 CI 必须与 ΔF2 用同一套抽样索引。"""
+        data, _, seq = self.A.load_nine()
+        F2 = {s: self.A.f2_frame(data[s]["full_lovasz_v2b"]["cm"]) -
+                 self.A.f2_frame(data[s]["full_v2"]["cm"]) for s in (42, 123, 2024)}
+        mean_df2 = np.mean([F2[s] for s in (42, 123, 2024)], axis=0)
+        _, block_draws = self.A.boot_ci(mean_df2, seq)
+        uniq, inv = np.unique(seq, return_inverse=True)
+        seq_frames = [np.where(inv == i)[0] for i in range(len(uniq))]
+        draws = [np.concatenate([seq_frames[int(i)] for i in d]) for d in block_draws]
+        vals = []
+        for draw in draws:
+            a = np.mean([self.A.global_miou(data[s]["full_v2"]["cm"][draw].sum(0)) for s in (42, 123, 2024)])
+            b = np.mean([self.A.global_miou(data[s]["full_lovasz_v2b"]["cm"][draw].sum(0)) for s in (42, 123, 2024)])
+            vals.append(b - a)
+        expect = [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+        self.A.main()
+        res = json.load(open(os.path.join(self.A.SUM, "three_seed_val_v2b.json"), encoding="utf-8"))
+        self.assertEqual(res["global_pooled_sequence_bootstrap_ci95"], expect)
+
+
 if __name__ == "__main__":
     unittest.main()

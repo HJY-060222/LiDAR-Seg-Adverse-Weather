@@ -116,18 +116,22 @@ def load_nine():
                 raise ValueError(f"frame ids/seq not aligned: {p}")
             if not np.array_equal(gt[:, 1:], ref_gt[:, 1:]):
                 raise ValueError(f"per-frame GT counts differ (col1..19): {p}")
-            # weight_sha256 与对应 recheck.json 一致（文件内容哈希）
+            # weight_sha256 与对应 recheck.json 一致（文件内容哈希）。
+            # GPT 1.3.1 要求 9 份 NPZ 全部比对，不得跳过任何 arm（含 full_v2）。
+            # recheck 字段有两种历史口径：顶层 weight_sha256（v2b）或 weights[arm].sha256（v2）。
             wsha = str(z["weight_sha256"])
-            rw = jload(rp).get("weight_sha256") if os.path.isfile(rp) else None
-            # 旧 Seed42 npz 的 weight_sha256 是历史标记 'v2b_s42'，不是文件哈希；
-            # 以 s42_reverify.json（阶段零零重训复评实算）为准归一，避免与其余 8 份口径不一。
+            rc = jload(rp) if os.path.isfile(rp) else {}
+            rw = rc.get("weight_sha256")
+            if rw is None:
+                rw = (rc.get("weights", {}).get(arm, {}) or {}).get("sha256")
+            # 旧 Seed42 v2b npz 的 weight_sha256 是历史标记 'v2b_s42'，不是文件哈希；
+            # 以 s42_reverify.json（阶段零零重训复评实算）为准归一，两侧同时归一后仍严格比对。
             if arm == "full_lovasz_v2b" and s == 42 and wsha == "v2b_s42":
                 rv = os.path.join(SUM, "s42_reverify.json")
-                if os.path.isfile(rv):
-                    wsha = jload(rv).get("weight_sha256", wsha)
-                else:
-                    wsha = rw or wsha
-            if rw is not None and rw != wsha and arm != "full_v2":
+                rvc = jload(rv) if os.path.isfile(rv) else {}
+                wsha = rvc.get("weight_sha256", wsha)
+                rw = rvc.get("weight_sha256", rw)
+            if rw is not None and rw != wsha:
                 raise ValueError(f"weight_sha256 mismatch: {p} npz={wsha} recheck={rw}")
             data[s][arm] = dict(ids=ids, seq=seq, cm=cm, sha=wsha, path=p)
     return data, ref_ids, ref_seq
@@ -144,16 +148,16 @@ def main():
     mean_df2_frames = np.mean([df2[s] for s in SEEDS], axis=0)   # 78 个物理帧的均值差
 
     # ---- ΔF2 主 CI ----
-    f2_frame_ci, _ = boot_ci(mean_df2_frames, np.arange(78))
-    f2_seq_ci, _ = boot_ci(mean_df2_frames, seq)
+    # boot_ci 同时返回抽样索引；GPT 1.3.2 要求 Δglobal 复用"同一套"索引，
+    # 因此保留 draws（不能直接再开一个 rng 重抽，否则两条 CI 不是同一套抽样）。
+    f2_frame_ci, frame_draws = boot_ci(mean_df2_frames, np.arange(78))
+    f2_seq_ci, block_draws = boot_ci(mean_df2_frames, seq)
     # ---- Δglobal 独立 CI：同一套抽样索引，先种子内累 CM 再平均 ----
-    # 注意：boot_ci 返回的是"块 id"抽样矩阵（frame 模式 0..77 恰等于帧索引；
-    # sequence 模式 0..20 是序列 id，必须展开为帧索引），不能直接拿序列 id 当帧索引用。
-    rng_b = np.random.default_rng(BOOT_SEED)
-    frame_draws = rng_b.integers(78, size=(N_BOOT, 78))                       # 按帧重采样
+    # boot_ci 返回的是"块 id"抽样矩阵：frame 模式 0..77 即帧索引；
+    # sequence 模式 0..20 是序列 id，必须展开为帧索引后方可累加 CM。
     uniq_seq, seq_inv = np.unique(seq, return_inverse=True)
     seq_frames = [np.where(seq_inv == i)[0] for i in range(len(uniq_seq))]
-    seq_draws = rng_b.integers(len(uniq_seq), size=(N_BOOT, len(uniq_seq)))   # 按序列整块重采样
+    seq_draws = [np.concatenate([seq_frames[int(i)] for i in draw]) for draw in block_draws]
 
     def global_delta_for(draws_idx):
         out = []
@@ -163,8 +167,7 @@ def main():
             out.append(b - a)
         return out
     gb_f = global_delta_for(frame_draws)
-    seq_as_frames = [np.concatenate([seq_frames[i] for i in draw]) for draw in seq_draws]
-    gb_s = global_delta_for(seq_as_frames)
+    gb_s = global_delta_for(seq_draws)
     global_frame_ci = [float(np.percentile(gb_f, 2.5)), float(np.percentile(gb_f, 97.5))]
     global_seq_ci = [float(np.percentile(gb_s, 2.5)), float(np.percentile(gb_s, 97.5))]
     # ---- 3 种子重采样 CI（单列，种子敏感性） ----
