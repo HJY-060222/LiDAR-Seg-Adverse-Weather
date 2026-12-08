@@ -1,0 +1,1199 @@
+{
+  "part": "V2b 闭环机制归因（纯离线，零前向零重训）",
+  "note": "只读 24 份 test CM 与已有汇总 JSON；6 份/天气已做全对齐校验",
+  "class_attribution": {
+    "dense_fog": {
+      "table": {
+        "1": {
+          "name": "car",
+          "full_iou": 0.38012709031586006,
+          "v2b_iou": 0.3855495365772205,
+          "delta_iou": 0.0054224462613604585,
+          "full_tp": 171145,
+          "v2b_tp": 177790,
+          "full_fp": 208434,
+          "v2b_fp": 219337,
+          "full_fn": 70652,
+          "v2b_fn": 64007
+        },
+        "2": {
+          "name": "bicycle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 5286,
+          "v2b_fn": 5286
+        },
+        "3": {
+          "name": "motorcycle",
+          "full_iou": null,
+          "v2b_iou": null,
+          "delta_iou": null,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 0,
+          "v2b_fn": 0
+        },
+        "4": {
+          "name": "truck",
+          "full_iou": 0.14857327822319605,
+          "v2b_iou": 0.23068731291733824,
+          "delta_iou": 0.08211403469414219,
+          "full_tp": 11934,
+          "v2b_tp": 16030,
+          "full_fp": 26495,
+          "v2b_fp": 15659,
+          "full_fn": 41895,
+          "v2b_fn": 37799
+        },
+        "5": {
+          "name": "other-vehicle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 94,
+          "v2b_fp": 45,
+          "full_fn": 22194,
+          "v2b_fn": 22194
+        },
+        "6": {
+          "name": "person",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 6,
+          "full_fn": 60504,
+          "v2b_fn": 60504
+        },
+        "7": {
+          "name": "bicyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 351,
+          "v2b_fn": 351
+        },
+        "8": {
+          "name": "motorcyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 510,
+          "v2b_fn": 510
+        },
+        "9": {
+          "name": "road",
+          "full_iou": 0.4762538619414247,
+          "v2b_iou": 0.47358064943643496,
+          "delta_iou": -0.0026732125049897526,
+          "full_tp": 1388581,
+          "v2b_tp": 1354318,
+          "full_fp": 403549,
+          "v2b_fp": 347658,
+          "full_fn": 1123502,
+          "v2b_fn": 1157765
+        },
+        "10": {
+          "name": "parking",
+          "full_iou": 0.06159821409614399,
+          "v2b_iou": 0.06173775058464066,
+          "delta_iou": 0.00013953648849667627,
+          "full_tp": 40617,
+          "v2b_tp": 40735,
+          "full_fp": 502153,
+          "v2b_fp": 502574,
+          "full_fn": 116616,
+          "v2b_fn": 116498
+        },
+        "11": {
+          "name": "sidewalk",
+          "full_iou": 0.3616799320929378,
+          "v2b_iou": 0.37360622302377466,
+          "delta_iou": 0.011926290930836858,
+          "full_tp": 744376,
+          "v2b_tp": 729607,
+          "full_fp": 964784,
+          "v2b_fp": 859554,
+          "full_fn": 348947,
+          "v2b_fn": 363716
+        },
+        "12": {
+          "name": "other-ground",
+          "full_iou": 0.6200918473115733,
+          "v2b_iou": 0.6167922094806589,
+          "delta_iou": -0.0032996378309143592,
+          "full_tp": 1063065,
+          "v2b_tp": 1072181,
+          "full_fp": 286313,
+          "v2b_fp": 310264,
+          "full_fn": 364989,
+          "v2b_fn": 355873
+        },
+        "13": {
+          "name": "building",
+          "full_iou": 0.5461732166980324,
+          "v2b_iou": 0.5609609880247589,
+          "delta_iou": 0.014787771326726484,
+          "full_tp": 1267088,
+          "v2b_tp": 1269784,
+          "full_fp": 584678,
+          "v2b_fp": 528327,
+          "full_fn": 468172,
+          "v2b_fn": 465476
+        },
+        "14": {
+          "name": "fence",
+          "full_iou": 0.47990703026305226,
+          "v2b_iou": 0.4670428962403083,
+          "delta_iou": -0.012864134022743945,
+          "full_tp": 711526,
+          "v2b_tp": 723392,
+          "full_fp": 496311,
+          "v2b_fp": 562555,
+          "full_fn": 274796,
+          "v2b_fn": 262930
+        },
+        "15": {
+          "name": "vegetation",
+          "full_iou": 0.38899239949726755,
+          "v2b_iou": 0.3851419972875143,
+          "delta_iou": -0.0038504022097532453,
+          "full_tp": 555557,
+          "v2b_tp": 547224,
+          "full_fp": 439506,
+          "v2b_fp": 432148,
+          "full_fn": 433132,
+          "v2b_fn": 441465
+        },
+        "16": {
+          "name": "trunk",
+          "full_iou": 0.07675298380221654,
+          "v2b_iou": 0.10828679632839078,
+          "delta_iou": 0.03153381252617424,
+          "full_tp": 8643,
+          "v2b_tp": 15183,
+          "full_fp": 38979,
+          "v2b_fp": 66582,
+          "full_fn": 64986,
+          "v2b_fn": 58446
+        },
+        "17": {
+          "name": "terrain",
+          "full_iou": 0.3414284734517667,
+          "v2b_iou": 0.35494353358707215,
+          "delta_iou": 0.013515060135305457,
+          "full_tp": 756697,
+          "v2b_tp": 795295,
+          "full_fp": 472680,
+          "v2b_fp": 497036,
+          "full_fn": 986891,
+          "v2b_fn": 948293
+        },
+        "18": {
+          "name": "pole",
+          "full_iou": 0.32045451600782576,
+          "v2b_iou": 0.3743047830923248,
+          "delta_iou": 0.053850267084499026,
+          "full_tp": 74199,
+          "v2b_tp": 80087,
+          "full_fp": 77607,
+          "v2b_fp": 60026,
+          "full_fn": 79737,
+          "v2b_fn": 73849
+        },
+        "19": {
+          "name": "traffic-sign",
+          "full_iou": 0.05118039609644087,
+          "v2b_iou": 0.19393911608289016,
+          "delta_iou": 0.1427587199864493,
+          "full_tp": 2853,
+          "v2b_tp": 21151,
+          "full_fp": 7234,
+          "v2b_fp": 60550,
+          "full_fn": 45657,
+          "v2b_fn": 27359
+        }
+      },
+      "mean_delta_iou": 0.018520030714754967,
+      "top5_gain": [
+        {
+          "id": 19,
+          "name": "traffic-sign",
+          "delta": 0.142759
+        },
+        {
+          "id": 4,
+          "name": "truck",
+          "delta": 0.082114
+        },
+        {
+          "id": 18,
+          "name": "pole",
+          "delta": 0.05385
+        },
+        {
+          "id": 16,
+          "name": "trunk",
+          "delta": 0.031534
+        },
+        {
+          "id": 13,
+          "name": "building",
+          "delta": 0.014788
+        }
+      ],
+      "top5_loss": [
+        {
+          "id": 14,
+          "name": "fence",
+          "delta": -0.012864
+        },
+        {
+          "id": 15,
+          "name": "vegetation",
+          "delta": -0.00385
+        },
+        {
+          "id": 12,
+          "name": "other-ground",
+          "delta": -0.0033
+        },
+        {
+          "id": 9,
+          "name": "road",
+          "delta": -0.002673
+        },
+        {
+          "id": 2,
+          "name": "bicycle",
+          "delta": 0.0
+        }
+      ]
+    },
+    "light_fog": {
+      "table": {
+        "1": {
+          "name": "car",
+          "full_iou": 0.4938833699426061,
+          "v2b_iou": 0.527727372735459,
+          "delta_iou": 0.03384400279285288,
+          "full_tp": 871272,
+          "v2b_tp": 930643,
+          "full_fp": 328895,
+          "v2b_fp": 328262,
+          "full_fn": 563958,
+          "v2b_fn": 504587
+        },
+        "2": {
+          "name": "bicycle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 48768,
+          "v2b_fn": 48768
+        },
+        "3": {
+          "name": "motorcycle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 4323,
+          "v2b_fn": 4323
+        },
+        "4": {
+          "name": "truck",
+          "full_iou": 0.06041855445484071,
+          "v2b_iou": 0.07209248454488859,
+          "delta_iou": 0.011673930090047878,
+          "full_tp": 23737,
+          "v2b_tp": 29877,
+          "full_fp": 45605,
+          "v2b_fp": 67155,
+          "full_fn": 323534,
+          "v2b_fn": 317394
+        },
+        "5": {
+          "name": "other-vehicle",
+          "full_iou": 0.00011645633945964259,
+          "v2b_iou": 6.342427669897781e-05,
+          "delta_iou": -5.303206276066478e-05,
+          "full_tp": 11,
+          "v2b_tp": 6,
+          "full_fp": 115,
+          "v2b_fp": 260,
+          "full_fn": 94330,
+          "v2b_fn": 94335
+        },
+        "6": {
+          "name": "person",
+          "full_iou": 0.0,
+          "v2b_iou": 1.2939707433214935e-05,
+          "delta_iou": 1.2939707433214935e-05,
+          "full_tp": 0,
+          "v2b_tp": 4,
+          "full_fp": 0,
+          "v2b_fp": 15,
+          "full_fn": 309111,
+          "v2b_fn": 309107
+        },
+        "7": {
+          "name": "bicyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 14508,
+          "v2b_fn": 14508
+        },
+        "8": {
+          "name": "motorcyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 36,
+          "v2b_fn": 36
+        },
+        "9": {
+          "name": "road",
+          "full_iou": 0.6551026509352755,
+          "v2b_iou": 0.6622726278107398,
+          "delta_iou": 0.007169976875464279,
+          "full_tp": 4067024,
+          "v2b_tp": 4113168,
+          "full_fp": 536304,
+          "v2b_fp": 538767,
+          "full_fn": 1604896,
+          "v2b_fn": 1558752
+        },
+        "10": {
+          "name": "parking",
+          "full_iou": 0.03478806395474539,
+          "v2b_iou": 0.03826316751822425,
+          "delta_iou": 0.003475103563478861,
+          "full_tp": 9815,
+          "v2b_tp": 11091,
+          "full_fp": 163544,
+          "v2b_fp": 171268,
+          "full_fn": 108778,
+          "v2b_fn": 107502
+        },
+        "11": {
+          "name": "sidewalk",
+          "full_iou": 0.36079878119978426,
+          "v2b_iou": 0.3779200212860898,
+          "delta_iou": 0.017121240086305556,
+          "full_tp": 1297786,
+          "v2b_tp": 1323762,
+          "full_fp": 1587337,
+          "v2b_fp": 1493114,
+          "full_fn": 711857,
+          "v2b_fn": 685881
+        },
+        "12": {
+          "name": "other-ground",
+          "full_iou": 0.0300920401851098,
+          "v2b_iou": 0.025590761663755925,
+          "delta_iou": -0.004501278521353874,
+          "full_tp": 6431,
+          "v2b_tp": 5744,
+          "full_fp": 75138,
+          "v2b_fp": 85883,
+          "full_fn": 132142,
+          "v2b_fn": 132829
+        },
+        "13": {
+          "name": "building",
+          "full_iou": 0.6259794580050556,
+          "v2b_iou": 0.6292482269503546,
+          "delta_iou": 0.0032687689452990387,
+          "full_tp": 2795059,
+          "v2b_tp": 2794806,
+          "full_fp": 763604,
+          "v2b_fp": 740007,
+          "full_fn": 906434,
+          "v2b_fn": 906687
+        },
+        "14": {
+          "name": "fence",
+          "full_iou": 0.3114888636388061,
+          "v2b_iou": 0.3220791126095445,
+          "delta_iou": 0.010590248970738403,
+          "full_tp": 637642,
+          "v2b_tp": 652092,
+          "full_fp": 962959,
+          "v2b_fp": 940514,
+          "full_fn": 446477,
+          "v2b_fn": 432027
+        },
+        "15": {
+          "name": "vegetation",
+          "full_iou": 0.24391886407465355,
+          "v2b_iou": 0.25851525224597116,
+          "delta_iou": 0.014596388171317615,
+          "full_tp": 435733,
+          "v2b_tp": 421589,
+          "full_fp": 1057082,
+          "v2b_fp": 901506,
+          "full_fn": 293570,
+          "v2b_fn": 307714
+        },
+        "16": {
+          "name": "trunk",
+          "full_iou": 0.08387860986174672,
+          "v2b_iou": 0.13905990094383702,
+          "delta_iou": 0.0551812910820903,
+          "full_tp": 19190,
+          "v2b_tp": 37202,
+          "full_fp": 66657,
+          "v2b_fp": 105399,
+          "full_fn": 142936,
+          "v2b_fn": 124924
+        },
+        "17": {
+          "name": "terrain",
+          "full_iou": 0.4084683303699368,
+          "v2b_iou": 0.4230658474096764,
+          "delta_iou": 0.014597517039739605,
+          "full_tp": 1238014,
+          "v2b_tp": 1254650,
+          "full_fp": 961097,
+          "v2b_fp": 895842,
+          "full_fn": 831758,
+          "v2b_fn": 815122
+        },
+        "18": {
+          "name": "pole",
+          "full_iou": 0.13902168508815543,
+          "v2b_iou": 0.18190153522748873,
+          "delta_iou": 0.04287985013933329,
+          "full_tp": 39985,
+          "v2b_tp": 48804,
+          "full_fp": 142534,
+          "v2b_fp": 123216,
+          "full_fn": 105098,
+          "v2b_fn": 96279
+        },
+        "19": {
+          "name": "traffic-sign",
+          "full_iou": 0.023253021692147602,
+          "v2b_iou": 0.11382313890669353,
+          "delta_iou": 0.09057011721454593,
+          "full_tp": 1743,
+          "v2b_tp": 19889,
+          "full_fp": 12429,
+          "v2b_fp": 112207,
+          "full_fn": 60786,
+          "v2b_fn": 42640
+        }
+      },
+      "mean_delta_iou": 0.015811950741817488,
+      "top5_gain": [
+        {
+          "id": 19,
+          "name": "traffic-sign",
+          "delta": 0.09057
+        },
+        {
+          "id": 16,
+          "name": "trunk",
+          "delta": 0.055181
+        },
+        {
+          "id": 18,
+          "name": "pole",
+          "delta": 0.04288
+        },
+        {
+          "id": 1,
+          "name": "car",
+          "delta": 0.033844
+        },
+        {
+          "id": 11,
+          "name": "sidewalk",
+          "delta": 0.017121
+        }
+      ],
+      "top5_loss": [
+        {
+          "id": 12,
+          "name": "other-ground",
+          "delta": -0.004501
+        },
+        {
+          "id": 5,
+          "name": "other-vehicle",
+          "delta": -5.3e-05
+        },
+        {
+          "id": 2,
+          "name": "bicycle",
+          "delta": 0.0
+        },
+        {
+          "id": 3,
+          "name": "motorcycle",
+          "delta": 0.0
+        },
+        {
+          "id": 7,
+          "name": "bicyclist",
+          "delta": 0.0
+        }
+      ]
+    },
+    "rain": {
+      "table": {
+        "1": {
+          "name": "car",
+          "full_iou": 0.7029874062890008,
+          "v2b_iou": 0.7076219658369256,
+          "delta_iou": 0.004634559547924799,
+          "full_tp": 161098,
+          "v2b_tp": 162349,
+          "full_fp": 41245,
+          "v2b_fp": 41512,
+          "full_fn": 26819,
+          "v2b_fn": 25568
+        },
+        "2": {
+          "name": "bicycle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 2544,
+          "v2b_fn": 2544
+        },
+        "3": {
+          "name": "motorcycle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 465,
+          "v2b_fn": 465
+        },
+        "4": {
+          "name": "truck",
+          "full_iou": 3.501768393038485e-05,
+          "v2b_iou": 0.00021376003908755,
+          "delta_iou": 0.00017874235515716514,
+          "full_tp": 1,
+          "v2b_tp": 7,
+          "full_fp": 28410,
+          "v2b_fp": 32600,
+          "full_fn": 146,
+          "v2b_fn": 140
+        },
+        "5": {
+          "name": "other-vehicle",
+          "full_iou": 4.434393153296971e-05,
+          "v2b_iou": 0.0011961192575200461,
+          "delta_iou": 0.0011517753259870764,
+          "full_tp": 1,
+          "v2b_tp": 27,
+          "full_fp": 30,
+          "v2b_fp": 52,
+          "full_fn": 22520,
+          "v2b_fn": 22494
+        },
+        "6": {
+          "name": "person",
+          "full_iou": 0.0,
+          "v2b_iou": 4.6798951703481845e-05,
+          "delta_iou": 4.6798951703481845e-05,
+          "full_tp": 0,
+          "v2b_tp": 1,
+          "full_fp": 0,
+          "v2b_fp": 5,
+          "full_fn": 21363,
+          "v2b_fn": 21362
+        },
+        "7": {
+          "name": "bicyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 90,
+          "v2b_fn": 90
+        },
+        "8": {
+          "name": "motorcyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 207,
+          "v2b_fn": 207
+        },
+        "9": {
+          "name": "road",
+          "full_iou": 0.717328041614765,
+          "v2b_iou": 0.7175121208821176,
+          "delta_iou": 0.00018407926735253266,
+          "full_tp": 798158,
+          "v2b_tp": 797227,
+          "full_fp": 174753,
+          "v2b_fp": 173170,
+          "full_fn": 139771,
+          "v2b_fn": 140702
+        },
+        "10": {
+          "name": "parking",
+          "full_iou": 0.047917752574725456,
+          "v2b_iou": 0.06484537561885628,
+          "delta_iou": 0.016927623044130827,
+          "full_tp": 5332,
+          "v2b_tp": 7230,
+          "full_fp": 11722,
+          "v2b_fp": 11944,
+          "full_fn": 94220,
+          "v2b_fn": 92322
+        },
+        "11": {
+          "name": "sidewalk",
+          "full_iou": 0.5056309479252964,
+          "v2b_iou": 0.511964765820335,
+          "delta_iou": 0.006333817895038618,
+          "full_tp": 480942,
+          "v2b_tp": 489382,
+          "full_fp": 235819,
+          "v2b_fp": 240537,
+          "full_fn": 234411,
+          "v2b_fn": 225971
+        },
+        "12": {
+          "name": "other-ground",
+          "full_iou": 0.06375262454666922,
+          "v2b_iou": 0.05760273024950422,
+          "delta_iou": -0.006149894297164997,
+          "full_tp": 1336,
+          "v2b_tp": 1249,
+          "full_fp": 16012,
+          "v2b_fp": 16739,
+          "full_fn": 3608,
+          "v2b_fn": 3695
+        },
+        "13": {
+          "name": "building",
+          "full_iou": 0.6838490597037723,
+          "v2b_iou": 0.6857823278045218,
+          "delta_iou": 0.0019332681007494523,
+          "full_tp": 1065523,
+          "v2b_tp": 1062881,
+          "full_fp": 162379,
+          "v2b_fp": 154134,
+          "full_fn": 330224,
+          "v2b_fn": 332866
+        },
+        "14": {
+          "name": "fence",
+          "full_iou": 0.21644111244365882,
+          "v2b_iou": 0.2153496105211078,
+          "delta_iou": -0.0010915019225510303,
+          "full_tp": 76160,
+          "v2b_tp": 74865,
+          "full_fp": 202219,
+          "v2b_fp": 197989,
+          "full_fn": 73495,
+          "v2b_fn": 74790
+        },
+        "15": {
+          "name": "vegetation",
+          "full_iou": 0.4097155818452712,
+          "v2b_iou": 0.4315212227787547,
+          "delta_iou": 0.021805640933483528,
+          "full_tp": 257943,
+          "v2b_tp": 258889,
+          "full_fp": 191671,
+          "v2b_fp": 162050,
+          "full_fn": 179952,
+          "v2b_fn": 179006
+        },
+        "16": {
+          "name": "trunk",
+          "full_iou": 0.11754039241254254,
+          "v2b_iou": 0.1617606501314604,
+          "delta_iou": 0.04422025771891787,
+          "full_tp": 5769,
+          "v2b_tp": 8798,
+          "full_fp": 11947,
+          "v2b_fp": 17255,
+          "full_fn": 31365,
+          "v2b_fn": 28336
+        },
+        "17": {
+          "name": "terrain",
+          "full_iou": 0.3259679660645067,
+          "v2b_iou": 0.3320576611932613,
+          "delta_iou": 0.006089695128754624,
+          "full_tp": 111424,
+          "v2b_tp": 108979,
+          "full_fp": 163265,
+          "v2b_fp": 149633,
+          "full_fn": 67136,
+          "v2b_fn": 69581
+        },
+        "18": {
+          "name": "pole",
+          "full_iou": 0.13805647840531562,
+          "v2b_iou": 0.16574795352521784,
+          "delta_iou": 0.02769147511990222,
+          "full_tp": 8311,
+          "v2b_tp": 10043,
+          "full_fp": 29087,
+          "v2b_fp": 29479,
+          "full_fn": 22802,
+          "v2b_fn": 21070
+        },
+        "19": {
+          "name": "traffic-sign",
+          "full_iou": 0.057909546918967415,
+          "v2b_iou": 0.17589769820971868,
+          "delta_iou": 0.11798815129075127,
+          "full_tp": 1420,
+          "v2b_tp": 8597,
+          "full_fp": 2840,
+          "v2b_fp": 27194,
+          "full_fn": 20261,
+          "v2b_fn": 13084
+        }
+      },
+      "mean_delta_iou": 0.012733920445270391,
+      "top5_gain": [
+        {
+          "id": 19,
+          "name": "traffic-sign",
+          "delta": 0.117988
+        },
+        {
+          "id": 16,
+          "name": "trunk",
+          "delta": 0.04422
+        },
+        {
+          "id": 18,
+          "name": "pole",
+          "delta": 0.027691
+        },
+        {
+          "id": 15,
+          "name": "vegetation",
+          "delta": 0.021806
+        },
+        {
+          "id": 10,
+          "name": "parking",
+          "delta": 0.016928
+        }
+      ],
+      "top5_loss": [
+        {
+          "id": 12,
+          "name": "other-ground",
+          "delta": -0.00615
+        },
+        {
+          "id": 14,
+          "name": "fence",
+          "delta": -0.001092
+        },
+        {
+          "id": 2,
+          "name": "bicycle",
+          "delta": 0.0
+        },
+        {
+          "id": 3,
+          "name": "motorcycle",
+          "delta": 0.0
+        },
+        {
+          "id": 7,
+          "name": "bicyclist",
+          "delta": 0.0
+        }
+      ]
+    },
+    "snow": {
+      "table": {
+        "1": {
+          "name": "car",
+          "full_iou": 0.41754111399030197,
+          "v2b_iou": 0.43582019090332386,
+          "delta_iou": 0.018279076913021886,
+          "full_tp": 423137,
+          "v2b_tp": 443118,
+          "full_fp": 226187,
+          "v2b_fp": 229530,
+          "full_fn": 364078,
+          "v2b_fn": 344097
+        },
+        "2": {
+          "name": "bicycle",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 18861,
+          "v2b_fn": 18861
+        },
+        "3": {
+          "name": "motorcycle",
+          "full_iou": null,
+          "v2b_iou": null,
+          "delta_iou": null,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 0,
+          "v2b_fn": 0
+        },
+        "4": {
+          "name": "truck",
+          "full_iou": 0.07302000325256139,
+          "v2b_iou": 0.08225831188970877,
+          "delta_iou": 0.009238308637147377,
+          "full_tp": 8531,
+          "v2b_tp": 9654,
+          "full_fp": 50750,
+          "v2b_fp": 51281,
+          "full_fn": 57550,
+          "v2b_fn": 56427
+        },
+        "5": {
+          "name": "other-vehicle",
+          "full_iou": 0.00019182953732191208,
+          "v2b_iou": 4.425203006187909e-05,
+          "delta_iou": -0.000147577507260033,
+          "full_tp": 26,
+          "v2b_tp": 6,
+          "full_fp": 96,
+          "v2b_fp": 146,
+          "full_fn": 135415,
+          "v2b_fn": 135435
+        },
+        "6": {
+          "name": "person",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 9,
+          "full_fn": 186051,
+          "v2b_fn": 186051
+        },
+        "7": {
+          "name": "bicyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 3546,
+          "v2b_fn": 3546
+        },
+        "8": {
+          "name": "motorcyclist",
+          "full_iou": 0.0,
+          "v2b_iou": 0.0,
+          "delta_iou": 0.0,
+          "full_tp": 0,
+          "v2b_tp": 0,
+          "full_fp": 0,
+          "v2b_fp": 0,
+          "full_fn": 63,
+          "v2b_fn": 63
+        },
+        "9": {
+          "name": "road",
+          "full_iou": 0.6356083200007229,
+          "v2b_iou": 0.637688034478334,
+          "delta_iou": 0.0020797144776111276,
+          "full_tp": 3376455,
+          "v2b_tp": 3379466,
+          "full_fp": 507921,
+          "v2b_fp": 495318,
+          "full_fn": 1427787,
+          "v2b_fn": 1424776
+        },
+        "10": {
+          "name": "parking",
+          "full_iou": 0.04355666573185764,
+          "v2b_iou": 0.043581037725236825,
+          "delta_iou": 2.4371993379186663e-05,
+          "full_tp": 26714,
+          "v2b_tp": 27507,
+          "full_fp": 376817,
+          "v2b_fp": 394670,
+          "full_fn": 209785,
+          "v2b_fn": 208992
+        },
+        "11": {
+          "name": "sidewalk",
+          "full_iou": 0.3564638487097104,
+          "v2b_iou": 0.3625441459022068,
+          "delta_iou": 0.00608029719249642,
+          "full_tp": 1144075,
+          "v2b_tp": 1156307,
+          "full_fp": 1377748,
+          "v2b_fp": 1357660,
+          "full_fn": 687689,
+          "v2b_fn": 675457
+        },
+        "12": {
+          "name": "other-ground",
+          "full_iou": 0.06989130736941596,
+          "v2b_iou": 0.07716301034786559,
+          "delta_iou": 0.007271702978449632,
+          "full_tp": 12571,
+          "v2b_tp": 14101,
+          "full_fp": 63198,
+          "v2b_fp": 66076,
+          "full_fn": 104096,
+          "v2b_fn": 102566
+        },
+        "13": {
+          "name": "building",
+          "full_iou": 0.6121667659326022,
+          "v2b_iou": 0.6190398052494928,
+          "delta_iou": 0.006873039316890539,
+          "full_tp": 2917989,
+          "v2b_tp": 2961466,
+          "full_fp": 896993,
+          "v2b_fp": 914303,
+          "full_fn": 951675,
+          "v2b_fn": 908198
+        },
+        "14": {
+          "name": "fence",
+          "full_iou": 0.231842377193668,
+          "v2b_iou": 0.23704021689218552,
+          "delta_iou": 0.005197839698517531,
+          "full_tp": 400488,
+          "v2b_tp": 404196,
+          "full_fp": 995637,
+          "v2b_fp": 973401,
+          "full_fn": 331290,
+          "v2b_fn": 327582
+        },
+        "15": {
+          "name": "vegetation",
+          "full_iou": 0.3099283949433214,
+          "v2b_iou": 0.31579259287355066,
+          "delta_iou": 0.005864197930229242,
+          "full_tp": 691533,
+          "v2b_tp": 666065,
+          "full_fp": 921956,
+          "v2b_fp": 799874,
+          "full_fn": 617778,
+          "v2b_fn": 643246
+        },
+        "16": {
+          "name": "trunk",
+          "full_iou": 0.09357561528095833,
+          "v2b_iou": 0.13791037497605238,
+          "delta_iou": 0.04433475969509405,
+          "full_tp": 22638,
+          "v2b_tp": 39592,
+          "full_fp": 60557,
+          "v2b_fp": 105720,
+          "full_fn": 158727,
+          "v2b_fn": 141773
+        },
+        "17": {
+          "name": "terrain",
+          "full_iou": 0.3100406523722178,
+          "v2b_iou": 0.3090928690051506,
+          "delta_iou": -0.0009477833670671898,
+          "full_tp": 660390,
+          "v2b_tp": 642299,
+          "full_fp": 651803,
+          "v2b_fp": 599805,
+          "full_fn": 817818,
+          "v2b_fn": 835909
+        },
+        "18": {
+          "name": "pole",
+          "full_iou": 0.12884550796195435,
+          "v2b_iou": 0.15546492422705804,
+          "delta_iou": 0.026619416265103696,
+          "full_tp": 37212,
+          "v2b_tp": 42922,
+          "full_fp": 131821,
+          "v2b_fp": 119098,
+          "full_fn": 119778,
+          "v2b_fn": 114068
+        },
+        "19": {
+          "name": "traffic-sign",
+          "full_iou": 0.02050142593716714,
+          "v2b_iou": 0.13139023386816037,
+          "delta_iou": 0.11088880793099323,
+          "full_tp": 1790,
+          "v2b_tp": 20759,
+          "full_fp": 8012,
+          "v2b_fp": 78696,
+          "full_fn": 77509,
+          "v2b_fn": 58540
+        }
+      },
+      "mean_delta_iou": 0.013425342897478149,
+      "top5_gain": [
+        {
+          "id": 19,
+          "name": "traffic-sign",
+          "delta": 0.110889
+        },
+        {
+          "id": 16,
+          "name": "trunk",
+          "delta": 0.044335
+        },
+        {
+          "id": 18,
+          "name": "pole",
+          "delta": 0.026619
+        },
+        {
+          "id": 1,
+          "name": "car",
+          "delta": 0.018279
+        },
+        {
+          "id": 4,
+          "name": "truck",
+          "delta": 0.009238
+        }
+      ],
+      "top5_loss": [
+        {
+          "id": 17,
+          "name": "terrain",
+          "delta": -0.000948
+        },
+        {
+          "id": 5,
+          "name": "other-vehicle",
+          "delta": -0.000148
+        },
+        {
+          "id": 2,
+          "name": "bicycle",
+          "delta": 0.0
+        },
+        {
+          "id": 6,
+          "name": "person",
+          "delta": 0.0
+        },
+        {
+          "id": 7,
+          "name": "bicyclist",
+          "delta": 0.0
+        }
+      ]
+    }
+  },
+  "cost_exchange": {
+    "dense_fog": {
+      "traffic-sign": {
+        "absent_frames": 32,
+        "fp_full_v2": 44.333333333333336,
+        "fp_v2b": 699.6666666666666,
+        "delta_fp_total": 655.3333333333334,
+        "frames_fp_increased": 29,
+        "frames_fp_increased_and_f2_loss": 16,
+        "note": "空白帧误报增加且该帧 F2 下降的帧数；衡量副作用是否真的伤害逐帧指标"
+      },
+      "trunk": {
+        "absent_frames": 49,
+        "fp_full_v2": 3541.666666666667,
+        "fp_v2b": 7091.333333333333,
+        "delta_fp_total": 3549.6666666666665,
+        "frames_fp_increased": 46,
+        "frames_fp_increased_and_f2_loss": 9,
+        "note": "空白帧误报增加且该帧 F2 下降的帧数；衡量副作用是否真的伤害逐帧指标"
+      }
+    },
+    "mean_delta_F2": 0.016600679838751995
+  },
+  "v2_vs_v2b": {
+    "note": "V2=几何支持区排序监督(full_pair_v2)，V2b=逐帧Lovász区域监督；口径均为 dense_fog val，3 种子均值",
+    "v2": {
+      "delta_F2": 0.013869723237084594,
+      "delta_F2_sd": 0.015691731525348585,
+      "delta_global": 0.022226035259800863,
+      "clean_delta_F2": -0.0006248497722771071
+    },
+    "v2b": {
+      "delta_F2": 0.03402343693881052,
+      "delta_F2_sd": 0.00723444905729801,
+      "delta_global": 0.02671837426018392,
+      "clean_delta_F2": 0.01465206554168262
+    },
+    "full_v2_reference": {
+      "F2_mean": 0.29219971063294375,
+      "global_mean": 0.29923983266854987
+    },
+    "truck_iou_full_v2": 0.13729638081329235,
+    "truck_iou_v2b": 0.16580561310459782,
+    "interpretation": "两类监督均提升 F2；V2 的 clean 组曾为负，V2b 需看 test 侧 clean/overlap 拆分（见终考 summary）"
+  }
+}

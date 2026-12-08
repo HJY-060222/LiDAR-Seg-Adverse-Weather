@@ -63,3 +63,36 @@ def lovasz_softmax_present(logits, y, valid):
     if not frame_losses:
         return logits.sum() * 0.0
     return torch.stack(frame_losses).mean()
+
+
+def lovasz_softmax_allclass(logits, y, valid):
+    """消融变体：L_lovasz 监督全部 1..19 类（含本帧真值 absent 的类）。
+
+    与 lovasz_softmax_present 的唯一差别：present = 固定 1..19 全部类，
+    而非 torch.unique(yb)。用于回答"present-only 是否必要"的消融问题。
+    其它口径（20 通道 softmax、逐帧、FP32、有效掩码、降序梯度、等权平均）完全一致。
+    注意：absent 类的 fg 全 0，Lovász 项会惩罚"该类的预测概率质量"，
+    这是全类版与 present-only 的核心机制差别（可能压制空白帧误报，也可能干扰主类）。
+    """
+    probs = F.softmax(logits.float(), dim=1)
+    B = logits.shape[0]
+    frame_losses = []
+    for b in range(B):
+        vb = valid[b]
+        if not bool(vb.any()):
+            continue
+        yb = y[b][vb].long()
+        pb = probs[b][:, vb]
+        c_losses = []
+        for ci in range(1, NC):
+            fg = (yb == ci).to(pb.dtype)
+            errors = (fg - pb[ci]).abs()
+            errors_sorted, perm = torch.sort(errors, dim=0, descending=True)
+            fg_sorted = fg[perm]
+            grad = lovasz_grad(fg_sorted)
+            c_losses.append(torch.dot(errors_sorted, grad))
+        if c_losses:
+            frame_losses.append(torch.stack(c_losses).mean())
+    if not frame_losses:
+        return logits.sum() * 0.0
+    return torch.stack(frame_losses).mean()

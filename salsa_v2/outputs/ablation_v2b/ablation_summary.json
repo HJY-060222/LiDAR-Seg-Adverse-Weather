@@ -1,0 +1,118 @@
+{
+  "part": "V2b 闭环消融汇总（dense_fog val，仅 val）",
+  "note": "基线 full_v2 与 v2b λ=0.5 present 读已归档 val CM；其余变体读 ablation_v2b 输出；缺失标 pending",
+  "table": {
+    "full_v2": {
+      "scope": null,
+      "lam": null,
+      "per_seed": {
+        "s42": {
+          "F2": 0.30148096011381564,
+          "global_miou": 0.3022442564896816,
+          "sign_absent_fp": 59,
+          "trunk_absent_fp": 659
+        },
+        "s123": {
+          "F2": 0.28974480195091673,
+          "global_miou": 0.2976233875024325,
+          "sign_absent_fp": 38,
+          "trunk_absent_fp": 597
+        },
+        "s2024": {
+          "F2": 0.28537336983409894,
+          "global_miou": 0.29785185401353553,
+          "sign_absent_fp": 80,
+          "trunk_absent_fp": 398
+        }
+      },
+      "F2_mean": 0.29219971063294375,
+      "F2_sd_ddof1": 0.008329678783279988,
+      "global_mean": 0.29923983266854987,
+      "sign_absent_fp_mean": 59.0,
+      "trunk_absent_fp_mean": 551.3333333333334,
+      "n_seeds": 3,
+      "delta_F2_vs_full_v2": 0.0,
+      "delta_global_vs_full_v2": 0.0
+    },
+    "present_l0000": {
+      "scope": "present",
+      "lam": 0.0,
+      "per_seed": {
+        "s42": null,
+        "s123": null,
+        "s2024": null
+      },
+      "status": "pending",
+      "delta_F2_vs_full_v2": null,
+      "delta_global_vs_full_v2": null
+    },
+    "present_l0250": {
+      "scope": "present",
+      "lam": 0.25,
+      "per_seed": {
+        "s42": null,
+        "s123": null,
+        "s2024": null
+      },
+      "status": "pending",
+      "delta_F2_vs_full_v2": null,
+      "delta_global_vs_full_v2": null
+    },
+    "present_l0500": {
+      "scope": "present",
+      "lam": 0.5,
+      "per_seed": {
+        "s42": {
+          "F2": 0.33237729327236787,
+          "global_miou": 0.3278655033249595,
+          "sign_absent_fp": 808,
+          "trunk_absent_fp": 1882
+        },
+        "s123": {
+          "F2": 0.31862335060174785,
+          "global_miou": 0.32555894805994434,
+          "sign_absent_fp": 1258,
+          "trunk_absent_fp": 1295
+        },
+        "s2024": {
+          "F2": 0.32766879884114714,
+          "global_miou": 0.32445016940129756,
+          "sign_absent_fp": 1245,
+          "trunk_absent_fp": 1338
+        }
+      },
+      "F2_mean": 0.3262231475717543,
+      "F2_sd_ddof1": 0.006990004681056976,
+      "global_mean": 0.32595820692873384,
+      "sign_absent_fp_mean": 1103.6666666666667,
+      "trunk_absent_fp_mean": 1505.0,
+      "n_seeds": 3,
+      "delta_F2_vs_full_v2": 0.03402343693881055,
+      "delta_global_vs_full_v2": 0.026718374260183975
+    },
+    "present_l1000": {
+      "scope": "present",
+      "lam": 1.0,
+      "per_seed": {
+        "s42": null,
+        "s123": null,
+        "s2024": null
+      },
+      "status": "pending",
+      "delta_F2_vs_full_v2": null,
+      "delta_global_vs_full_v2": null
+    },
+    "all_l0500": {
+      "scope": "all",
+      "lam": 0.5,
+      "per_seed": {
+        "s42": null,
+        "s123": null,
+        "s2024": null
+      },
+      "status": "pending",
+      "delta_F2_vs_full_v2": null,
+      "delta_global_vs_full_v2": null
+    }
+  }
+}
