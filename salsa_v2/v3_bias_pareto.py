@@ -93,20 +93,22 @@ def cm_metrics(logits, y, mask, b_vec=None):
     # global
     csum = cms.sum(0); gtp = np.diag(csum); gun = csum.sum(0) + csum.sum(1) - gtp
     ok = gun > 0; ok[0] = False
-    gm = float(np.mean(gtp[ok] / gun[ok])) if ok.any() else float("nan")
-    # sign 正帧召回/FP
+    gm = float(np.mean(gtp[ok] / gun[ok])) if ok.any() else 0.0
+    # sign 正帧召回/FP：无正帧时记 0.0（保证 allow_nan=False 的 OOF JSON 可写）；
+    # 本次 dense_fog train/val 每折均含 sign 正帧，不触发该兜底。
     gt19 = cms.sum(1)[:, 19]   # (N,) 每帧 GT19 support
     pos = gt19 > 0
-    rec19 = float(cms[pos, 19, 19].sum() / gt19[pos].sum()) if pos.any() else float("nan")
+    rec19 = float(cms[pos, 19, 19].sum() / gt19[pos].sum()) if pos.any() and gt19[pos].sum() > 0 else 0.0
     absent = ~pos
     fp19 = float((cms[absent, 19].sum(1) - cms[absent, 19, 19]).sum())
     fp19_frames = int(((cms[absent, 19].sum(1) - cms[absent, 19, 19]) > 0).sum())
     # excl_sign（排除19的 IoU 均值）
     ex = [c for c in range(1, NC) if c != 19 and gun[c] > 0]
-    excl = float(np.mean([gtp[c] / gun[c] for c in ex])) if ex else float("nan")
+    excl = float(np.mean([gtp[c] / gun[c] for c in ex])) if ex else 0.0
     # pred==0 漏检（有效点）
     p0 = int((pred == 0).sum())
-    return dict(F_frame=float(np.nanmean(F)), global_miou=gm, excl_sign=excl,
+    F_mean = float(np.nanmean(F)) if np.isfinite(F).any() else 0.0
+    return dict(F_frame=F_mean, global_miou=gm, excl_sign=excl,
                 sign_recall_pos=rec19, sign_fp_px=fp19, sign_fp_frames=fp19_frames,
                 pred0=p0, cms=cms, F_arr=F)
 
@@ -160,7 +162,7 @@ def scan_b19_oof(ids, model, dev):
                 cms = r["cms"].sum(0)
                 gt16 = r["cms"].sum(1)[:, 16]
                 pos16 = gt16 > 0
-                r["trunk_recall_pos"] = float(r["cms"][pos16, 16, 16].sum() / gt16[pos16].sum()) if pos16.any() else float("nan")
+                r["trunk_recall_pos"] = float(r["cms"][pos16, 16, 16].sum() / gt16[pos16].sum()) if pos16.any() and gt16[pos16].sum() > 0 else 0.0
                 acc_multi[(b16, b19)].append(r)
     out = {float(b): _avg_oof(acc[b]) for b in B19_GRID}
     # 多类：OOF mIoU 最大，且 sign/trunk 正帧召回相对 b=0 不降超过 0.02

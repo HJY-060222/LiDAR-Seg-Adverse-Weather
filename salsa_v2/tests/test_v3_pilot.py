@@ -94,6 +94,20 @@ class TestV3Pilot(unittest.TestCase):
         self.assertIn(sr[1], (20,))  # fp1 row20 bin15 -> bg row20 bin15 = 30.5/2=15
         self.assertTrue(np.all(sr == fp_rr))  # 同 ring
 
+    def test_09_cm_metrics_no_sign_pos_frames_no_nan(self):
+        """无 sign 正帧时 cm_metrics 不产生 NaN（保证 OOF JSON 可写）。"""
+        import json, tempfile, os
+        lg = np.random.default_rng(0).standard_normal((2, 20, 4, 4)).astype(np.float32)
+        y = np.zeros((2, 4, 4), dtype=np.int64) + 9   # 全为类9，无 sign(19)
+        m = np.ones((2, 4, 4), dtype=bool)
+        r = P.cm_metrics(lg, y, m)
+        for k in ("F_frame", "global_miou", "excl_sign", "sign_recall_pos"):
+            self.assertTrue(np.isfinite(r[k]), f"{k} not finite: {r[k]}")
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"sign_recall_pos": r["sign_recall_pos"]}, f, allow_nan=False)
+            path = f.name
+        os.unlink(path)
+
     def test_08_class_stats_zero_pred_precision_is_none(self):
         """类在正帧零预测时 precision=None（非 NaN），保证 allow_nan=False 的 JSON 可写。"""
         import json, tempfile, os
