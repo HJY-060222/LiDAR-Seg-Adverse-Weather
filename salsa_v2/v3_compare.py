@@ -36,7 +36,15 @@ def load(arm):
         raise FileNotFoundError(p)
     with np.load(p) as z:
         cm = z["cm"].astype(np.float64).copy(); cm[..., 0] = 0.0
-        return dict(ids=z["ids"], seq=z["seq"], cm=cm)
+        d = dict(ids=z["ids"], seq=z["seq"], cm=cm)
+        # pred==0 漏检监控：仅 lovasz_all 新 NPZ 含逐像素统计；历史三臂 CM 无此字段。
+        if "pred0_valid" in z.files and "valid_total" in z.files:
+            vt = int(z["valid_total"])
+            d["pred0_frac"] = (int(z["pred0_valid"]) / vt) if vt > 0 else None
+            d["pred0_valid"] = int(z["pred0_valid"]); d["valid_total"] = vt
+        else:
+            d["pred0_frac"] = None
+        return d
 
 
 def boot_ci(delta, groups, seed):
@@ -124,7 +132,7 @@ def main():
             sign_absent=blank_fp(cm, 19), trunk_absent=blank_fp(cm, 16),
             khs=khs_mean,
             clean_F2=float(np.nanmean(F[a][clean_mask])), overlap_F2=float(np.nanmean(F[a][is_ov])),
-            pred0_frac=float("nan"))  # pred0 需原始 pred，见下注
+            pred0_frac=data[a]["pred0_frac"])  # 仅 lovasz_all 新 NPZ 含真值，历史三臂为 None
 
     # Δ vs full_v2 / vs V2b + CI（帧/序列）+ clean
     delta = {}
@@ -139,9 +147,9 @@ def main():
 
     res = dict(
         part="V3 任务3：Seed42 四臂同台独立复评（dense_fog val 78 帧）",
-        note="仅 val；FP32/batch1；frame-wise mIoU=s08 y>0 口径；pred0_frac 需原始 logits 故本离线 CM 无法给出（记为 null）",
+        note="仅 val；FP32/batch1；frame-wise mIoU=s08 y>0 口径；pred0_frac 对 lovasz_all 由前向逐像素统计给出，历史三臂 CM 不含该字段记为 null",
         per_arm=per_arm, delta=delta,
-        pred0_note="pred==0 漏检监控需原始 logits；v3_eval_lovasz_all 前向时可另存，当前 CM 不含该信息")
+        pred0_note="pred==0 漏检监控：v3_eval_lovasz_all 已落盘 pred0_valid/valid_total；历史三臂 val CM 无逐像素信息故为 null")
     jp = os.path.join(V3, "v3_pilot_s42_compare.json")
     with open(jp, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2, allow_nan=False)
@@ -160,7 +168,7 @@ def main():
         A(f"- **{a}**: ΔF2={d['delta_F2']:+.5f}, frame CI=[{d['frame_ci'][0]:+.5f},{d['frame_ci'][1]:+.5f}], "
           f"seq CI=[{d['seq_ci'][0]:+.5f},{d['seq_ci'][1]:+.5f}], clean ΔF2={d['clean_delta_F2']:+.5f}, "
           f"vs V2b={d['delta_vs_v2b']:+.5f}")
-    A("\n> pred==0 漏检监控需原始 logits，本离线 CM 无法给出；如 GPT 坚持要求，需在 v3_eval_lovasz_all 前向时另存 pred0 统计。")
+    A("\n> pred==0 漏检监控：lovasz_all 由 eval 前向逐像素统计直接给出；历史三臂 val CM 不含逐像素信息，记为 null（非 0、非缺失）。")
     mp = os.path.join(V3, "v3_pilot_s42_compare_report.md")
     with open(mp, "w", encoding="utf-8") as f:
         f.write("\n".join(L))

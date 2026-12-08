@@ -49,6 +49,44 @@ def neighborhood_has20(label20, rows, cols, mode):
     return flags
 
 
+def matched_bg_sample(fp_rr, fp_cc, fp_range, bg_rr, bg_cc, bg_range, rng_state, bin_width=2.0):
+    """按 (ring=行, 距离段=range分桶) 为背景对照点匹配抽样：每个误报点抽1个同条件背景点。
+    同序列前缀条件在同帧内天然满足。若无同 (row,bin) 背景则放宽到同 row；仍无则跳过。"""
+    fp_rr = np.asarray(fp_rr); fp_cc = np.asarray(fp_cc); fpr = np.asarray(fp_range)
+    bg_rr = np.asarray(bg_rr); bg_cc = np.asarray(bg_cc); bgr = np.asarray(bg_range)
+    if len(fp_rr) == 0 or len(bg_rr) == 0:
+        return np.array([], dtype=int), np.array([], dtype=int)
+    fb = np.floor(fpr / bin_width).astype(int); bb = np.floor(bgr / bin_width).astype(int)
+    from collections import defaultdict
+    by_key = defaultdict(list); by_row = defaultdict(list)
+    for i in range(len(bg_rr)):
+        by_key[(int(bg_rr[i]), int(bb[i]))].append(i)
+        by_row[int(bg_rr[i])].append(i)
+    sel_r, sel_c = [], []
+    for j in range(len(fp_rr)):
+        cand = by_key.get((int(fp_rr[j]), int(fb[j]))) or by_row.get(int(fp_rr[j])) or []
+        if cand:
+            k = int(rng_state.choice(cand))
+            sel_r.append(bg_rr[k]); sel_c.append(bg_cc[k])
+    return np.asarray(sel_r, dtype=int), np.asarray(sel_c, dtype=int)
+
+
+def permute_label20(label20, valid, seed):
+    """帧内置换负对照：把 label==20 点在同一 ring(行) 内随机重排到有效点上，
+    保持每行 label20 数量不变；置换后原 invalid 位置清除。"""
+    perm = np.zeros_like(label20)
+    rng = np.random.default_rng(int(seed))
+    for r in range(H):
+        orig = np.where(label20[r])[0]
+        if len(orig) == 0:
+            continue
+        cand = np.where(valid[r])[0]      # 有效点（label20 已被映射为0，不在其中）
+        if len(cand) >= len(orig):
+            chosen = rng.choice(cand, size=len(orig), replace=False)
+            perm[r, chosen] = True
+    return perm
+
+
 def main():
     os.makedirs(V3, exist_ok=True)
     with open(os.path.join(ROOT, "02_processed", "splits", "dense_fog_split.json"), encoding="utf-8") as f:
@@ -73,10 +111,14 @@ def main():
     rig_precision()
 
     stats = {c: dict(fp_points=0, fp_with20_3x3=0, fp_with20_ring=0,
-                     bg_points=0, bg_with20_3x3=0, bg_with20_ring=0) for c in (19, 16)}
+                     bg_points=0, bg_with20_3x3=0, bg_with20_ring=0,
+                     matched_bg_points=0, matched_bg_with20_3x3=0, matched_bg_with20_ring=0,
+                     perm_fp_points=0, perm_fp_with20_3x3=0, perm_fp_with20_ring=0)
+             for c in (19, 16)}
     label20_total = 0; label20_frames = 0; val_pixels = 0
+    rng_match = np.random.default_rng(20261208)
     with torch.no_grad():
-        for fid in val_ids:
+        for fi, fid in enumerate(val_ids):
             y, mask, rng, it = raw_frame(fid)
             label20 = (y == 20)
             label20_total += int(label20.sum())
@@ -87,42 +129,60 @@ def main():
             lg, _ = m(torch.from_numpy(x).to(dev))
             pred = lg.argmax(1).cpu().numpy()[0]
             valid = mask & (ym > 0) & (ym < 20)
+            # 帧内置换负对照：同 ring 随机重排 label20 位置（每帧每类共用同一置换）
+            label20_perm = permute_label20(label20, valid, 20261208 + fi) if label20.any() else label20
             for c in (19, 16):
                 gt_c = valid & (ym == c)
                 if gt_c.any():
                     continue  # 只看该帧 GT 无类 c（空白帧）
-                # 误报点：valid & pred==c
                 fp = valid & (pred == c)
-                # 正确预测背景点：valid & pred!=c & pred!=0 & ym!=c（同帧匹配对照）
                 bg = valid & (pred != c) & (pred != 0)
                 rr, cc = np.where(fp)
                 if len(rr):
                     stats[c]["fp_points"] += len(rr)
                     stats[c]["fp_with20_3x3"] += int(neighborhood_has20(label20, rr, cc, "3x3").sum())
                     stats[c]["fp_with20_ring"] += int(neighborhood_has20(label20, rr, cc, "ring").sum())
+                    # 置换对照：误报点邻域内"被重排的 label20"出现比例
+                    stats[c]["perm_fp_points"] += len(rr)
+                    stats[c]["perm_fp_with20_3x3"] += int(neighborhood_has20(label20_perm, rr, cc, "3x3").sum())
+                    stats[c]["perm_fp_with20_ring"] += int(neighborhood_has20(label20_perm, rr, cc, "ring").sum())
                 rr2, cc2 = np.where(bg)
                 if len(rr2):
-                    # 同 ring、同距离段匹配抽样（这里用全帧背景对照；距离段用 range 分桶近似）
-                    sel = rr2  # 已限定同帧；ring=行
                     stats[c]["bg_points"] += len(rr2)
                     stats[c]["bg_with20_3x3"] += int(neighborhood_has20(label20, rr2, cc2, "3x3").sum())
                     stats[c]["bg_with20_ring"] += int(neighborhood_has20(label20, rr2, cc2, "ring").sum())
+                    # 同 (ring, 距离段) 匹配抽样背景对照
+                    if len(rr):
+                        mrr, mcc = matched_bg_sample(rr, cc, rng[rr, cc], rr2, cc2, rng[rr2, cc2], rng_match)
+                        if len(mrr):
+                            stats[c]["matched_bg_points"] += len(mrr)
+                            stats[c]["matched_bg_with20_3x3"] += int(neighborhood_has20(label20, mrr, mcc, "3x3").sum())
+                            stats[c]["matched_bg_with20_ring"] += int(neighborhood_has20(label20, mrr, mcc, "ring").sum())
+
+    def frac(num, den):
+        return (num / den) if den else None
 
     out = {}
     for c in (19, 16):
         s = stats[c]
         out[f"class_{c}"] = dict(
             fp_points=s["fp_points"],
-            fp_3x3_with20_frac=(s["fp_with20_3x3"] / s["fp_points"]) if s["fp_points"] else None,
-            fp_ring_with20_frac=(s["fp_with20_ring"] / s["fp_points"]) if s["fp_points"] else None,
+            fp_3x3_with20_frac=frac(s["fp_with20_3x3"], s["fp_points"]),
+            fp_ring_with20_frac=frac(s["fp_with20_ring"], s["fp_points"]),
             bg_points=s["bg_points"],
-            bg_3x3_with20_frac=(s["bg_with20_3x3"] / s["bg_points"]) if s["bg_points"] else None,
-            bg_ring_with20_frac=(s["bg_with20_ring"] / s["bg_points"]) if s["bg_points"] else None)
+            bg_3x3_with20_frac=frac(s["bg_with20_3x3"], s["bg_points"]),
+            bg_ring_with20_frac=frac(s["bg_with20_ring"], s["bg_points"]),
+            matched_bg_points=s["matched_bg_points"],
+            matched_bg_3x3_with20_frac=frac(s["matched_bg_with20_3x3"], s["matched_bg_points"]),
+            matched_bg_ring_with20_frac=frac(s["matched_bg_with20_ring"], s["matched_bg_points"]),
+            perm_fp_points=s["perm_fp_points"],
+            perm_fp_3x3_with20_frac=frac(s["perm_fp_with20_3x3"], s["perm_fp_points"]),
+            perm_fp_ring_with20_frac=frac(s["perm_fp_with20_ring"], s["perm_fp_points"]))
     res = dict(
         part="V3 任务4：label20 与空白帧 FP 覆盖度（dense_fog val，只读）",
-        note="V2b s42 冻结权重前向；误报点与同帧正确预测背景点邻域内 label==20 出现比例",
+        note="V2b s42 冻结权重前向；误报点、同帧全背景、同(ring,距离段)匹配背景、帧内置换label20四种口径邻域包含 label==20 的比例序列前缀同帧天然满足",
         label20=dict(total_points=label20_total, n_frames=label20_frames,
-                     frac_of_val_pixels=float(label20_total / val_pixels) if val_pixels else None),
+                     frac_of_val_pixels=frac(label20_total, val_pixels)),
         classes=out)
     jp = os.path.join(V3, "b2_label20_prereq.json")
     with open(jp, "w", encoding="utf-8") as f:

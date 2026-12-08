@@ -13,6 +13,7 @@ if HERE not in sys.path:
 import lovasz as L
 import v3_khs_decomposition as K
 import v3_bias_pareto as P
+import v3_b2_label20 as B2
 
 
 class TestV3Pilot(unittest.TestCase):
@@ -79,6 +80,30 @@ class TestV3Pilot(unittest.TestCase):
         seq = lambda x: x.rsplit("_", 1)[0]
         for tr, te in folds:
             self.assertTrue(set(seq(ids[i]) for i in tr).isdisjoint(set(seq(ids[i]) for i in te)))
+
+    def test_06_matched_bg_same_ring_bin(self):
+        """匹配抽样背景点与误报点同 ring(行)、同距离段(range分桶)。"""
+        rng = np.random.default_rng(0)
+        fp_rr = np.array([10, 20]); fp_cc = np.array([5, 6]); fp_rng = np.array([10.0, 30.0])
+        bg_rr = np.array([10, 10, 20, 20, 30]); bg_cc = np.array([1, 2, 3, 4, 5])
+        bg_rng = np.array([10.5, 22.0, 30.5, 31.0, 10.0])
+        sr, sc = B2.matched_bg_sample(fp_rr, fp_cc, fp_rng, bg_rr, bg_cc, bg_rng, rng, bin_width=2.0)
+        self.assertEqual(len(sr), 2)
+        self.assertEqual(sr[0], 10)  # fp0 row10 bin5 -> bg row10 bin5 = idx0
+        self.assertIn(sr[1], (20,))  # fp1 row20 bin15 -> bg row20 bin15 = 30.5/2=15
+        self.assertTrue(np.all(sr == fp_rr))  # 同 ring
+
+    def test_07_permute_label20_preserves_count_per_ring(self):
+        """帧内置换：每行 label20 数量不变，原位置清除，置换点落在有效点。"""
+        lab = np.zeros((64, 2048), bool); lab[10, 100] = True; lab[10, 101] = True; lab[20, 50] = True
+        valid = np.zeros((64, 2048), bool); valid[10, 200:210] = True; valid[20, 300:310] = True
+        perm = B2.permute_label20(lab, valid, 42)
+        self.assertEqual(int(perm[10].sum()), 2)
+        self.assertEqual(int(perm[20].sum()), 1)
+        self.assertFalse(perm[10, 100]); self.assertFalse(perm[10, 101]); self.assertFalse(perm[20, 50])
+        self.assertTrue(np.all(np.where(perm[10])[0] >= 200))  # 置换点都在候选有效点内
+        self.assertTrue(np.all(np.where(perm[20])[0] >= 300))
+        self.assertFalse(np.any(perm[~valid]))  # 置换点都在有效点上
 
 
 if __name__ == "__main__":
