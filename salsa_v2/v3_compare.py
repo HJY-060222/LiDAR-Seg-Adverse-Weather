@@ -86,8 +86,8 @@ def class_stats(cms, c):
     un = pred + gt - tp
     gt_frame = cms.sum(1)[:, c]
     pos = gt_frame > 0
-    recall = float(cms[pos, c, c].sum() / gt_frame[pos].sum()) if pos.any() else float("nan")
-    precision = float(cms[pos, c, c].sum() / cms[pos, c, :].sum()) if pos.any() and cms[pos, c, :].sum() > 0 else float("nan")
+    recall = float(cms[pos, c, c].sum() / gt_frame[pos].sum()) if pos.any() and gt_frame[pos].sum() > 0 else None
+    precision = float(cms[pos, c, c].sum() / cms[pos, c, :].sum()) if pos.any() and cms[pos, c, :].sum() > 0 else None
     return dict(iou=float(tp / un) if un > 0 else None, tp=int(tp),
                 recall_pos=recall, precision_pos=precision)
 
@@ -160,8 +160,9 @@ def main():
     A("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for a in ARMS:
         r = per_arm[a]
+        srec = r['sign']['recall_pos'] if r['sign']['recall_pos'] is not None else float('nan')
         A(f"| {a} | {r['F2_mean']:.5f} | {r['global_miou']:.5f} | {r['excl_sign']:.5f} | "
-          f"{(r['truck']['iou'] or 0):.5f} | {(r['sign']['iou'] or 0):.5f} | {r['sign']['recall_pos']:.4f} | "
+          f"{(r['truck']['iou'] or 0):.5f} | {(r['sign']['iou'] or 0):.5f} | {srec:.4f} | "
           f"{r['sign_absent']['fp_pixels']:.0f} | {r['trunk_absent']['fp_pixels']:.0f} | {r['clean_F2']:.5f} |")
     A("\n## Δ vs full_v2（帧/序列 CI）\n")
     for a, d in delta.items():

@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "weather": "dense_fog",
+  "variant": "full_lovasz_all_s42",
+  "loss": "CE + 0.5*Lovasz-all (classes 1..19, denom fixed 19, FP32)",
+  "best_val_miou": 0.31002233158192904,
+  "init_file": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\seed42_v2\\init_full_s42_v2.pth",
+  "init_file_sha256": "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419",
+  "shared_init_sha256": "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb",
+  "params": 475060,
+  "protocol": {
+    "model": "SalsaNextLite 475060 params, no shape_head",
+    "input": "[range,intensity] 2ch",
+    "optim": "AdamW lr=1e-3 wd=1e-4",
+    "sched": "CosineAnnealingLR T_max=50",
+    "epochs": 50,
+    "patience": 10,
+    "batch": 8,
+    "amp": "GradScaler",
+    "shuffle": "per-epoch randperm seed*1000+ep",
+    "drop_last": true,
+    "selection": "val_global_miou",
+    "test_access": "forbidden",
+    "only_variable_vs_v2b": "loss function: Lovasz-all instead of Lovasz-present"
+  },
+  "seconds": 725.0200443267822,
+  "log": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v3_pilot_s42\\lovasz_all\\train_full_lovasz_all_s42.csv",
+  "output": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v3_pilot_s42\\lovasz_all"
+}

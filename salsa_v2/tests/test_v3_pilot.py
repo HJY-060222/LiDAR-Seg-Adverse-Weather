@@ -14,6 +14,7 @@ import lovasz as L
 import v3_khs_decomposition as K
 import v3_bias_pareto as P
 import v3_b2_label20 as B2
+import v3_compare as VC
 
 
 class TestV3Pilot(unittest.TestCase):
@@ -92,6 +93,19 @@ class TestV3Pilot(unittest.TestCase):
         self.assertEqual(sr[0], 10)  # fp0 row10 bin5 -> bg row10 bin5 = idx0
         self.assertIn(sr[1], (20,))  # fp1 row20 bin15 -> bg row20 bin15 = 30.5/2=15
         self.assertTrue(np.all(sr == fp_rr))  # 同 ring
+
+    def test_08_class_stats_zero_pred_precision_is_none(self):
+        """类在正帧零预测时 precision=None（非 NaN），保证 allow_nan=False 的 JSON 可写。"""
+        import json, tempfile, os
+        cm = np.zeros((1, 20, 20))   # 单帧：类4 有 GT 但完全没预测
+        cm[0, 9, 9] = 100; cm[0, 9, 4] = 50   # true=4 的50点被预测为9
+        r = VC.class_stats(cm, 4)
+        self.assertIsNone(r["precision_pos"])
+        self.assertEqual(r["recall_pos"], 0.0)
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"truck": r}, f, allow_nan=False)
+            path = f.name
+        os.unlink(path)
 
     def test_07_permute_label20_preserves_count_per_ring(self):
         """帧内置换：每行 label20 数量不变，原位置清除，置换点落在有效点。"""

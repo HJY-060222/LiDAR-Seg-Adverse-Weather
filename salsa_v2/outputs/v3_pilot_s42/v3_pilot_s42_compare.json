@@ -1,0 +1,188 @@
+{
+  "part": "V3 任务3：Seed42 四臂同台独立复评（dense_fog val 78 帧）",
+  "note": "仅 val；FP32/batch1；frame-wise mIoU=s08 y>0 口径；pred0_frac 对 lovasz_all 由前向逐像素统计给出，历史三臂 CM 不含该字段记为 null",
+  "per_arm": {
+    "full_v2": {
+      "F2_mean": 0.30148096011381564,
+      "global_miou": 0.3022442564896816,
+      "excl_sign": 0.31751625463265676,
+      "truck": {
+        "iou": 0.12258129875392564,
+        "tp": 1210,
+        "recall_pos": 0.14688031075503763,
+        "precision_pos": 0.6767337807606264
+      },
+      "sign": {
+        "iou": 0.05789228620207978,
+        "tp": 746,
+        "recall_pos": 0.060512654120700844,
+        "precision_pos": 0.5991967871485944
+      },
+      "sign_absent": {
+        "n_absent": 32,
+        "fp_pixels": 59,
+        "frames_with_fp": 9
+      },
+      "trunk_absent": {
+        "n_absent": 26,
+        "fp_pixels": 659,
+        "frames_with_fp": 14
+      },
+      "khs": {
+        "mean_K": 8.08974358974359,
+        "mean_H": 2.923076923076923,
+        "mean_S": 3.207010943935699
+      },
+      "clean_F2": 0.20132804461143075,
+      "overlap_F2": 0.31792397609181905,
+      "pred0_frac": null
+    },
+    "full_pair_v2": {
+      "F2_mean": 0.30175995750421447,
+      "global_miou": 0.3267620326549851,
+      "excl_sign": 0.32583081834676486,
+      "truck": {
+        "iou": 0.049495061591388306,
+        "tp": 446,
+        "recall_pos": 0.05413935421218742,
+        "precision_pos": 0.687211093990755
+      },
+      "sign": {
+        "iou": 0.34166146158650845,
+        "tp": 6564,
+        "recall_pos": 0.5324464633354964,
+        "precision_pos": 0.5489212242849975
+      },
+      "sign_absent": {
+        "n_absent": 32,
+        "fp_pixels": 1490,
+        "frames_with_fp": 26
+      },
+      "trunk_absent": {
+        "n_absent": 26,
+        "fp_pixels": 3019,
+        "frames_with_fp": 20
+      },
+      "khs": {
+        "mean_K": 8.08974358974359,
+        "mean_H": 3.5128205128205128,
+        "mean_S": 3.4471885924347325
+      },
+      "clean_F2": 0.19328965665666392,
+      "overlap_F2": 0.31956851435978245,
+      "pred0_frac": null
+    },
+    "full_lovasz_v2b": {
+      "F2_mean": 0.33237729327236787,
+      "global_miou": 0.3278655033249595,
+      "excl_sign": 0.33322688894943614,
+      "truck": {
+        "iou": 0.1378413524057217,
+        "tp": 1378,
+        "recall_pos": 0.16727361009953873,
+        "precision_pos": 0.7928653624856157
+      },
+      "sign": {
+        "iou": 0.24208333333333334,
+        "tp": 4067,
+        "recall_pos": 0.32989941596365996,
+        "precision_pos": 0.5260638985900918
+      },
+      "sign_absent": {
+        "n_absent": 32,
+        "fp_pixels": 808,
+        "frames_with_fp": 23
+      },
+      "trunk_absent": {
+        "n_absent": 26,
+        "fp_pixels": 1882,
+        "frames_with_fp": 18
+      },
+      "khs": {
+        "mean_K": 8.08974358974359,
+        "mean_H": 3.3076923076923075,
+        "mean_S": 3.641873789068353
+      },
+      "clean_F2": 0.2127727709932923,
+      "overlap_F2": 0.35201385663161905,
+      "pred0_frac": null
+    },
+    "full_lovasz_all_s42": {
+      "F2_mean": 0.33102267223866466,
+      "global_miou": 0.31002701978951797,
+      "excl_sign": 0.31704989845144055,
+      "truck": {
+        "iou": 0.0,
+        "tp": 0,
+        "recall_pos": 0.0,
+        "precision_pos": null
+      },
+      "sign": {
+        "iou": 0.1976609611987574,
+        "tp": 3245,
+        "recall_pos": 0.26322193380921477,
+        "precision_pos": 0.4884841186211049
+      },
+      "sign_absent": {
+        "n_absent": 32,
+        "fp_pixels": 691,
+        "frames_with_fp": 19
+      },
+      "trunk_absent": {
+        "n_absent": 26,
+        "fp_pixels": 392,
+        "frames_with_fp": 15
+      },
+      "khs": {
+        "mean_K": 8.08974358974359,
+        "mean_H": 2.551282051282051,
+        "mean_S": 3.397630982909021
+      },
+      "clean_F2": 0.2041454642778562,
+      "overlap_F2": 0.3518532586202898,
+      "pred0_frac": 0.0
+    }
+  },
+  "delta": {
+    "full_pair_v2": {
+      "delta_F2": 0.00027899739039882954,
+      "frame_ci": [
+        -0.014367897787953962,
+        0.014717875554216843
+      ],
+      "seq_ci": [
+        -0.01602902986172136,
+        0.013954190459971016
+      ],
+      "clean_delta_F2": -0.008038387954766864,
+      "delta_vs_v2b": -0.030617335768153425
+    },
+    "full_lovasz_v2b": {
+      "delta_F2": 0.030896333158552256,
+      "frame_ci": [
+        0.014138299089340072,
+        0.048284965112906725
+      ],
+      "seq_ci": [
+        0.013587913720908304,
+        0.04910900260315074
+      ],
+      "clean_delta_F2": 0.01144472638186156,
+      "delta_vs_v2b": 0.0
+    },
+    "full_lovasz_all_s42": {
+      "delta_F2": 0.029541712124848997,
+      "frame_ci": [
+        0.01489541225039821,
+        0.044718119142626
+      ],
+      "seq_ci": [
+        0.015000656633221527,
+        0.04388692454719957
+      ],
+      "clean_delta_F2": 0.0028174196664254377,
+      "delta_vs_v2b": -0.0013546210337032612
+    }
+  },
+  "pred0_note": "pred==0 漏检监控：v3_eval_lovasz_all 已落盘 pred0_valid/valid_total；历史三臂 val CM 无逐像素信息故为 null"
+}
