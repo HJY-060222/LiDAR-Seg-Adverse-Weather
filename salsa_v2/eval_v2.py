@@ -151,32 +151,65 @@ def cmd_aggregate(a):
     idx = rng.integers(0, len(SEEDS), size=(N_BOOT, len(SEEDS)))
     boot_g = np.asarray(dg)[idx].mean(1); boot_f = np.asarray(df)[idx].mean(1)
     # 逐帧 pooled 统计（读已保存的 val_cm_*.npz 逐帧 CM，不再做模型前向）
-    # 三种子逐帧 CM 先按种子平均，再做逐帧 / 逐序列块 bootstrap。
-    frame_deltas, seq_ids = None, None
-    cm_a_sum, cm_b_sum = None, None
+    # ---- GPT 指令 2.2.1：六份 NPZ 全对齐校验 ----
+    # 读全部六份（full_v2 / full_pair_v2 × 3 种子），按唯一 frame_id 排序后逐项校验：
+    # 78 帧 / 21 序列 / 每帧各类 GT 计数 cm.sum(1) 一致 / weight_sha256 与 recheck JSON 一致。
+    per_seed_cm = {}
+    ref_ids = ref_seq = ref_gt = None
     for s in SEEDS:
-        dc = np.load(os.path.join(OUT, f"val_cm_full_v2_s{s}.npz"))
-        a_cm = dc["cm"].astype(np.float64)
-        b_cm = np.load(os.path.join(OUT, f"val_cm_full_pair_v2_s{s}.npz"))["cm"].astype(np.float64)
+        rc = json.load(open(os.path.join(OUT, f"val_recheck_s{s}_v2.json"), encoding="utf-8"))
+        rec = {}
+        for name, key in (("full_v2", "full"), ("full_pair_v2", "pair")):
+            p = os.path.join(OUT, f"val_cm_{name}_s{s}.npz")
+            z = np.load(p)
+            order = np.argsort(z["ids"])
+            ids = np.asarray(z["ids"])[order]
+            seq = np.asarray(z["seq"])[order]
+            cm = z["cm"].astype(np.float64)[order]
+            sha = str(z["weight_sha256"])
+            if ids.shape != (78,) or cm.shape != (78, NC, NC):
+                raise ValueError(f"seed{s} {name}: bad shape ids={ids.shape} cm={cm.shape}")
+            if len(set(ids.tolist())) != 78 or len(set(seq.tolist())) != 21:
+                raise ValueError(f"seed{s} {name}: expected 78 unique ids / 21 seq")
+            if sha != rc["weights"][name]["sha256"]:
+                raise ValueError(f"seed{s} {name}: weight_sha256 mismatch npz={sha} json={rc['weights'][name]['sha256']}")
+            gt = cm.sum(1)  # [frame, truth] 每帧各类真值计数
+            if ref_ids is None:
+                ref_ids, ref_seq, ref_gt = ids, seq, gt
+            else:
+                if not (np.array_equal(ref_ids, ids) and np.array_equal(ref_seq, seq)):
+                    raise ValueError(f"seed{s} {name}: frame ids/seq not aligned to reference")
+                if not np.array_equal(ref_gt, gt):
+                    raise ValueError(f"seed{s} {name}: per-frame GT counts differ")
+            rec[key] = cm
+        per_seed_cm[s] = rec
+    seq_ids = np.asarray(ref_seq)
+
+    # 三种子逐帧 CM 先按种子平均，再做逐帧 / 逐序列块 bootstrap。
+    frame_deltas = np.zeros((78,), dtype=np.float64)
+    for s in SEEDS:
+        a_cm = per_seed_cm[s]["full"].copy()
+        b_cm = per_seed_cm[s]["pair"].copy()
         a_cm[:, :, 0] = 0.0; b_cm[:, :, 0] = 0.0
-        assert len(dc["ids"]) == 78 and a_cm.shape == (78, NC, NC), f"bad CM npz seed{s}"
-        d = f2_frame(b_cm) - f2_frame(a_cm)
-        if frame_deltas is None:
-            frame_deltas = np.zeros_like(d); seq_ids = np.asarray(dc["seq"])
-            cm_a_sum = np.zeros_like(a_cm); cm_b_sum = np.zeros_like(b_cm)
-        assert np.array_equal(seq_ids, np.asarray(dc["seq"])), f"seq order mismatch seed{s}"
-        frame_deltas += d / len(SEEDS)
-        cm_a_sum += a_cm / len(SEEDS); cm_b_sum += b_cm / len(SEEDS)
+        frame_deltas += (f2_frame(b_cm) - f2_frame(a_cm)) / len(SEEDS)
     pooled_frame_ci = boot_ci(frame_deltas, np.arange(len(frame_deltas)))
     pooled_seq_ci = boot_ci(frame_deltas, seq_ids)
-    # LOSO 分两套口径分别标注：
-    #   global：剔除整条序列后，用累计 CM 重算 global mIoU 差（对齐 v1 loo_delta_global）
-    #   F2    ：剔除整条序列后，对剩余帧的逐帧 F2 差取均值（不是 global，字段名必须区分）
+    # ---- GPT 指令 2.2.2：修正全局 LOSO 顺序 ----
+    # global：对每个 sq，先在【每颗种子内部】累加剩余帧 CM 算 global_miou(pair)-global_miou(full)，
+    #         再对 3 颗种子的 Δglobal 求平均；不再把 3 种子 CM 先混在一起算一次 IoU。
+    # F2：继续保持先按同物理帧平均种子差，再共享抽样索引做帧/序列 bootstrap（frame_deltas 已是种子平均）。
     loo_global, loo_f2 = [], []
-    for sq in sorted(set(seq_ids)):
+    for sq in sorted(set(seq_ids.tolist())):
         keep = seq_ids != sq
-        ga = global_miou(cm_a_sum[keep].sum(0)); gb = global_miou(cm_b_sum[keep].sum(0))
-        loo_global.append(dict(seq=sq, delta_global=float(gb - ga)))
+        per_seed_dg = []
+        for s in SEEDS:
+            a_cm = per_seed_cm[s]["full"].copy(); b_cm = per_seed_cm[s]["pair"].copy()
+            a_cm[:, :, 0] = 0.0; b_cm[:, :, 0] = 0.0
+            ga = global_miou(a_cm[keep].sum(0))
+            gb = global_miou(b_cm[keep].sum(0))
+            per_seed_dg.append(gb - ga)
+        loo_global.append(dict(seq=sq, delta_global=float(np.mean(per_seed_dg)),
+                               per_seed_delta_global=[float(x) for x in per_seed_dg]))
         loo_f2.append(dict(seq=sq, delta_F2=float(np.mean(frame_deltas[keep]))))
     loo_min_global = min(r["delta_global"] for r in loo_global)
     loo_min_f2 = min(r["delta_F2"] for r in loo_f2)
@@ -211,8 +244,9 @@ def cmd_aggregate(a):
                        full_F2=ff[i], pair_F2=pf[i], delta_F2=df[i]) for i, s in enumerate(SEEDS)],
         note="seed_mean_sd_ddof1 = np.std(per_seed_means, ddof=1)，对齐历史 final_results.csv 的 ±SD 口径；"
              "global/F2 bootstrap 为 3 种子级重采样；pooled_frame/sequence bootstrap 为三种子逐帧均值差"
-             "按帧/序列块重采样；loso_global 为剔除序列后重算累计 CM 的 global mIoU 差，"
-             "loso_F2 为剔除序列后剩余帧的逐帧 F2 均值差，二者口径不同不可混用。",
+             "按帧/序列块重采样；loso_global 为每颗种子内部剔除序列后重算 CM 的 global Δ 再对 3 种子平均"
+             "（GPT 2.2.2：先种子内算差再平均，非先混 CM）；loso_F2 为剔除序列后剩余帧的逐帧 F2 均值差；"
+             "六份 NPZ 已按 frame_id 排序全对齐校验（78帧/21序列/GT逐帧一致/weight_sha256 与 recheck JSON 一致）。",
         test_access="forbidden")
     sp = os.path.join(OUT, "three_seed_val_v2.json")
     with open(sp, "w", encoding="utf-8") as fh:
