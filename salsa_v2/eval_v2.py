@@ -146,30 +146,40 @@ def cmd_aggregate(a):
     pf = [r["models"]["full_pair_v2"]["F2"] for r in rows]
     dg = [b - a for a, b in zip(fg, pg)]
     df = [b - a for a, b in zip(ff, pf)]
-    # 逐帧 bootstrap 需要重算：这里只从 JSON 聚合种子均值差（逐帧 CM 太大未持久化），
-    # pooled CI 用种子级 bootstrap（3个种子有放回），并在 note 注明口径。
+    # 种子级 bootstrap（3 个种子有放回重采样，用于 global/F2 的种子均值差）
     rng = np.random.default_rng(BOOT_SEED)
     idx = rng.integers(0, len(SEEDS), size=(N_BOOT, len(SEEDS)))
     boot_g = np.asarray(dg)[idx].mean(1); boot_f = np.asarray(df)[idx].mean(1)
-    # 逐帧 pooled 统计（读 val_cm_*.npz，严格 78 帧 / 21 序列）
+    # 逐帧 pooled 统计（读已保存的 val_cm_*.npz 逐帧 CM，不再做模型前向）
+    # 三种子逐帧 CM 先按种子平均，再做逐帧 / 逐序列块 bootstrap。
     frame_deltas, seq_ids = None, None
+    cm_a_sum, cm_b_sum = None, None
     for s in SEEDS:
-        a_cm = np.load(os.path.join(OUT, f"val_cm_full_v2_s{s}.npz"))["cm"].astype(np.float64)
+        dc = np.load(os.path.join(OUT, f"val_cm_full_v2_s{s}.npz"))
+        a_cm = dc["cm"].astype(np.float64)
         b_cm = np.load(os.path.join(OUT, f"val_cm_full_pair_v2_s{s}.npz"))["cm"].astype(np.float64)
         a_cm[:, :, 0] = 0.0; b_cm[:, :, 0] = 0.0
+        assert len(dc["ids"]) == 78 and a_cm.shape == (78, NC, NC), f"bad CM npz seed{s}"
         d = f2_frame(b_cm) - f2_frame(a_cm)
         if frame_deltas is None:
-            frame_deltas = np.zeros_like(d); seq_ids = np.load(
-                os.path.join(OUT, f"val_cm_full_v2_s{s}.npz"))["seq"]
+            frame_deltas = np.zeros_like(d); seq_ids = np.asarray(dc["seq"])
+            cm_a_sum = np.zeros_like(a_cm); cm_b_sum = np.zeros_like(b_cm)
+        assert np.array_equal(seq_ids, np.asarray(dc["seq"])), f"seq order mismatch seed{s}"
         frame_deltas += d / len(SEEDS)
+        cm_a_sum += a_cm / len(SEEDS); cm_b_sum += b_cm / len(SEEDS)
     pooled_frame_ci = boot_ci(frame_deltas, np.arange(len(frame_deltas)))
     pooled_seq_ci = boot_ci(frame_deltas, seq_ids)
-    # LOSO
-    loo = []
+    # LOSO 分两套口径分别标注：
+    #   global：剔除整条序列后，用累计 CM 重算 global mIoU 差（对齐 v1 loo_delta_global）
+    #   F2    ：剔除整条序列后，对剩余帧的逐帧 F2 差取均值（不是 global，字段名必须区分）
+    loo_global, loo_f2 = [], []
     for sq in sorted(set(seq_ids)):
-        keep = np.asarray([x != sq for x in seq_ids])
-        loo.append(dict(seq=sq, delta_global=float(np.mean(frame_deltas[keep]))))
-    loo_min = min(r["delta_global"] for r in loo)
+        keep = seq_ids != sq
+        ga = global_miou(cm_a_sum[keep].sum(0)); gb = global_miou(cm_b_sum[keep].sum(0))
+        loo_global.append(dict(seq=sq, delta_global=float(gb - ga)))
+        loo_f2.append(dict(seq=sq, delta_F2=float(np.mean(frame_deltas[keep]))))
+    loo_min_global = min(r["delta_global"] for r in loo_global)
+    loo_min_f2 = min(r["delta_F2"] for r in loo_f2)
     # clean vs overlap（与 train 序列前缀重叠）
     tr_seq = set(x.rsplit("_", 1)[0] for x in json.load(
         open(os.path.join(ROOT, "02_processed", "splits", "dense_fog_split.json"), encoding="utf-8"))["train"])
@@ -189,7 +199,10 @@ def cmd_aggregate(a):
         pooled_frame_bootstrap_ci95=pooled_frame_ci,
         pooled_sequence_bootstrap_ci95=pooled_seq_ci,
         n_frames=len(frame_deltas), n_sequences=len(set(seq_ids)),
-        loso_min_delta=loo_min, loso_all_positive=bool(loo_min > 0), loso_table=loo,
+        loso_min_delta_global=loo_min_global, loso_all_positive_global=bool(loo_min_global > 0),
+        loso_table_global=loo_global,
+        loso_min_delta_F2=loo_min_f2, loso_all_positive_F2=bool(loo_min_f2 > 0),
+        loso_table_F2=loo_f2,
         clean_sequences=dict(n_sequences=int(len(set(np.asarray(seq_ids)[is_clean]))),
                              n_frames=int(is_clean.sum()), delta_F2=clean_delta),
         overlap_sequences=dict(n_sequences=int(len(set(np.asarray(seq_ids)[~is_clean]))),
@@ -197,7 +210,9 @@ def cmd_aggregate(a):
         per_seed=[dict(seed=s, full_global=fg[i], pair_global=pg[i], delta_global=dg[i],
                        full_F2=ff[i], pair_F2=pf[i], delta_F2=df[i]) for i, s in enumerate(SEEDS)],
         note="seed_mean_sd_ddof1 = np.std(per_seed_means, ddof=1)，对齐历史 final_results.csv 的 ±SD 口径；"
-             "global/F2 bootstrap 为 3 种子级重采样；pooled_frame/sequence bootstrap 为逐帧 CM 按帧/序列块重采样。",
+             "global/F2 bootstrap 为 3 种子级重采样；pooled_frame/sequence bootstrap 为三种子逐帧均值差"
+             "按帧/序列块重采样；loso_global 为剔除序列后重算累计 CM 的 global mIoU 差，"
+             "loso_F2 为剔除序列后剩余帧的逐帧 F2 均值差，二者口径不同不可混用。",
         test_access="forbidden")
     sp = os.path.join(OUT, "three_seed_val_v2.json")
     with open(sp, "w", encoding="utf-8") as fh:
