@@ -1,0 +1,12 @@
+{
+  "arm": "B1_full",
+  "seed": 42,
+  "n_frames": 78,
+  "weight_sha256": "1039c01465414c73d64c073c67f1945f5ac98d9edab5efce3d8f96f5c5faa421",
+  "npz": "outputs\\v3_b1_s42\\val_cm_B1_full_s42.npz",
+  "pred0_valid": 0,
+  "valid_total": 2576751,
+  "pred0_frac": 0.0,
+  "tie_pixels": 0,
+  "tie_rate": 0.0
+}

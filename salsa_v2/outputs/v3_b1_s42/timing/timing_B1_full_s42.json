@@ -1,0 +1,28 @@
+{
+  "arm": "B1_full",
+  "seed": 42,
+  "epoch": 0,
+  "seconds": 17.884,
+  "batches": 50,
+  "overflow_batches": 0,
+  "peak_alloc_MiB": 2108.91357421875,
+  "peak_reserved_MiB": 2764.0,
+  "mean_loss": 3.0403204202651977,
+  "first_batch": {
+    "epoch": 0,
+    "batch": 0,
+    "logit_grad_norms": {
+      "v2b": 0.001968211028724909,
+      "D": 0.0005995068931952119,
+      "V": 0.0024412779603153467,
+      "maxp": 0.1781952828168869
+    },
+    "ce": 3.138866662979126,
+    "lov": 0.9463770389556885,
+    "D": 0.0074881091713905334,
+    "V": 0.35195761919021606,
+    "maxp": 1.8113420009613037,
+    "param_grad_norm": 2.513093924772483
+  },
+  "config": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v2\\outputs\\v3_b1_s42\\step0_calibration.json"
+}
