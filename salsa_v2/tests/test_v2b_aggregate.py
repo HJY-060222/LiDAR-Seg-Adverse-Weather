@@ -35,6 +35,8 @@ class TestAggregateFix(unittest.TestCase):
         for c in range(1, 20):
             # 每帧每类都给正 TP，保证 present-only 不空、F2 无 NaN
             self.base[:, c, c] += rng.integers(10, 100, size=78)
+        # 为 test_03 预留：sign 列 pred=1 行有足够值可挪到 pred=19
+        self.base[:, 1, 19] += 300
         for s in (42, 123, 2024):
             json.dump(dict(
                 weights={"full_v2": dict(sha256="sha_f%d" % s),
@@ -83,29 +85,51 @@ class TestAggregateFix(unittest.TestCase):
             ev.OUT = old
 
     def test_03_loso_seed_internal_then_average(self):
-        """验证 loso_global 字段结构：含三颗种子逐项 Δ，且 delta_global == 三项均值。"""
+        """验证 LOSO global：三种子逐项 Δ 不同，delta_global == 三项均值（非先混 CM 算一次）。"""
         import eval_v2 as ev
         old = ev.OUT; old_root = ev.ROOT
         ev.OUT = self.tmp
-        # 造 split json，让前 16 个序列与 train 重叠、后 5 个 clean（贴合真实 16/5 结构）
         split_dir = os.path.join(self.tmp, "02_processed", "splits")
         os.makedirs(split_dir, exist_ok=True)
         json.dump({"train": [f"{self.seq[g]}_x" for g in range(16)]},
                   open(os.path.join(split_dir, "dense_fog_split.json"), "w"))
         ev.ROOT = self.tmp
         try:
-            for s in (42, 123, 2024):
-                self._write(s)  # a=b，Δglobal 全 0
+            # 每颗种子的 pair：把 sign 列 GT 从 pred=1 行挪到 pred=19 行，挪动量随种子不同。
+            # GT 列和(cm.sum(1))不变，diag 变化 → 三颗种子 Δglobal 不同。
+            per_seed_delta = {}
+            for idx, s in enumerate((42, 123, 2024)):
+                a = self.base.copy()
+                b = self.base.copy()
+                move = (idx + 1) * 50
+                for fr in range(78):
+                    b[fr, 1, 19] = max(0, b[fr, 1, 19] - move)  # base 该处已预留足够值
+                    b[fr, 19, 19] += move
+                _make_npz(os.path.join(self.tmp, f"val_cm_full_v2_s{s}.npz"), self.ids, self.seq, a, "sha_f%d" % s)
+                _make_npz(os.path.join(self.tmp, f"val_cm_full_pair_v2_s{s}.npz"), self.ids, self.seq, b, "sha_p%d" % s)
             ev.cmd_aggregate(type("A", (), {})())
             rows = json.load(open(os.path.join(self.tmp, "three_seed_val_v2.json"), encoding="utf-8"))
             tbl = rows["loso_table_global"]
             self.assertEqual(len(tbl), 21)
+            nonzero = 0
             for r in tbl:
                 self.assertIn("per_seed_delta_global", r)
-                self.assertEqual(len(r["per_seed_delta_global"]), 3)
-                self.assertAlmostEqual(r["delta_global"], float(np.mean(r["per_seed_delta_global"])), places=10)
+                ds = r["per_seed_delta_global"]
+                self.assertEqual(len(ds), 3)
+                self.assertAlmostEqual(r["delta_global"], float(np.mean(ds)), places=10)
+                if any(abs(float(x)) > 1e-9 for x in ds): nonzero += 1
+            self.assertGreater(nonzero, 0, "LOSO Δ 应随种子不同而非全 0，否则无法区分两种顺序")
         finally:
             ev.OUT = old; ev.ROOT = old_root
+
+    def test_04_init_sha_gate(self):
+        """防止 init SHA 常量长度/口径错误复发：常量必须 64 位且与磁盘实测一致。"""
+        import train_v2b as t
+        self.assertEqual(len(t.EXPECT_INIT_SHA), 64)
+        self.assertEqual(t.sha256(t.INIT_FILE), t.EXPECT_INIT_SHA)
+        import torch
+        sd = torch.load(t.INIT_FILE, map_location="cpu", weights_only=True)
+        self.assertEqual(t.tensor_sha(sd), t.EXPECT_SHARED_SHA)
 
 
 def rng_i(n):

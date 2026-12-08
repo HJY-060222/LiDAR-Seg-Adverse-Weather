@@ -32,7 +32,9 @@ from train import epoch_batches, iter_batches, build_dataset, build_loader, conf
 from lovasz import lovasz_softmax_present
 
 INIT_FILE = os.path.join(OUT, "seed42_v2", "init_full_s42_v2.pth")
-EXPECT_INIT_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa4419"
+# 注意：GPT 指令文档 §1.1 抄录的 init SHA 只有 63 位（漏一个 '6'），磁盘实测为 64 位；
+# 以磁盘与 fit_pair_summary_s42_v2.json 一致的 64 位值为准。
+EXPECT_INIT_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419"
 EXPECT_SHARED_SHA = "7037cdfa8bf3c6c55fe5a7adfad71f6557d605c28390854294feafc401a00cbb"
 
 CSV_HEADER = ["epoch", "ce", "l_lovasz", "lam_lovasz", "train_loss", "val_global_miou",
@@ -48,13 +50,12 @@ def sha256(path):
 
 
 def tensor_sha(sd):
-    """与 train_v2.py 一致的逐张量哈希口径。"""
-    h = hashlib.sha256()
-    for k in sorted(sd.keys()):
-        h.update(k.encode("utf-8"))
-        arr = sd[k].detach().cpu().contiguous().numpy()
-        h.update(np.ascontiguousarray(arr).tobytes())
-    return h.hexdigest()
+    """与 train_v2.py:71-73 逐字一致的逐张量哈希口径（b'|' 分隔、key 后 b':'）。"""
+    blob = b"|".join(
+        k.encode() + b":" + v.detach().cpu().numpy().tobytes()
+        for k, v in sorted(sd.items()) if hasattr(v, "detach")
+    )
+    return hashlib.sha256(blob).hexdigest()
 
 
 def train_one_lovasz_arm(seed, weather, batch, epochs, patience, lr, wd, out_dir, device, lam_lovasz, log_every=1):

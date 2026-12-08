@@ -44,9 +44,11 @@ def f2_frame(cm):
     union = cm.sum(-1) + cm.sum(-2) - tp
     hit, denom = tp[..., 1:], union[..., 1:]
     present = denom > 0
+    if np.any(present.sum(-1) == 0):
+        raise ValueError("frame without eligible classes (1..19) - cannot compute F2")
     out = np.divide(hit, denom, out=np.zeros_like(hit, dtype=np.float64), where=present)
     per = out.sum(-1) / np.maximum(present.sum(-1), 1)
-    return np.where(present.sum(-1) > 0, per, np.nan)
+    return per
 
 
 def boot_ci(delta, groups):
@@ -158,12 +160,17 @@ def main():
     trunk_present = gt_a[:, 16] > 0
     groups = dict(
         sign_absent=dict(n=int((~sign_present).sum()), delta_F2=float(np.mean(dF2[~sign_present])),
-                         fp=blank_fp(cm_l, 19)),
+                         fp=blank_fp(cm_l, 19),
+                         fp_full_v2=blank_fp(a["cm"], 19), fp_full_pair_v2=blank_fp(b["cm"], 19)),
         sign_present=dict(n=int(sign_present.sum()), delta_F2=float(np.mean(dF2[sign_present]))),
         trunk_absent=dict(n=int((~trunk_present).sum()), delta_F2=float(np.mean(dF2[~trunk_present])),
-                          fp=blank_fp(cm_l, 16)),
+                          fp=blank_fp(cm_l, 16),
+                          fp_full_v2=blank_fp(a["cm"], 16), fp_full_pair_v2=blank_fp(b["cm"], 16)),
         trunk_present=dict(n=int(trunk_present.sum()), delta_F2=float(np.mean(dF2[trunk_present]))),
-        class5_blank=blank_fp(cm_l, 5), class6_blank=blank_fp(cm_l, 6))
+        class5_blank=dict(v2b=blank_fp(cm_l, 5), full_v2=blank_fp(a["cm"], 5),
+                          full_pair_v2=blank_fp(b["cm"], 5)),
+        class6_blank=dict(v2b=blank_fp(cm_l, 6), full_v2=blank_fp(a["cm"], 6),
+                          full_pair_v2=blank_fp(b["cm"], 6)))
     # 19 类表
     pc = {k: per_class_table(v.sum(0)) for k, v in models.items()}
     per_class = {}
@@ -186,17 +193,39 @@ def main():
                    delta_F2=float(np.mean(dF2[~is_clean])))
     # 训练资源
     sm = jload(os.path.join(V2B, f"fit_lovasz_summary_s{SEED}_v2b.json"))
+    EXPECT_INIT_SHA = "0984255e7fd71cd86118806fa46dfd92694d2f3716d686a84702a4076fa64419"
+    if sm.get("shared_init_sha256") != EXPECT_INIT_SHA:
+        raise ValueError(f"V2b init SHA mismatch: {sm.get('shared_init_sha256')} != {EXPECT_INIT_SHA}")
     import csv
     rows = list(csv.DictReader(open(os.path.join(V2B, f"train_full_lovasz_v2b_s{SEED}.csv"), encoding="utf-8")))
+    if not rows:
+        raise ValueError("empty training CSV")
     best_row = max(rows, key=lambda r: float(r["val_global_miou"]))
+    peak_alloc = max(float(r["peak_alloc_MiB"]) for r in rows)
+    peak_reserved = max(float(r["peak_reserved_MiB"]) for r in rows)
+    ce_series = [float(r["ce"]) for r in rows]
+    lov_series = [float(r["l_lovasz"]) for r in rows]
+    curve = dict(last_ce=ce_series[-1], last_l_lovasz=lov_series[-1],
+                 min_ce=min(ce_series), max_ce=max(ce_series),
+                 min_l_lovasz=min(lov_series), max_l_lovasz=max(lov_series))
 
     # 判定（指令四锁定规则）
-    sign_fp = groups["sign_absent"]["fp"]
+    sa = groups["sign_absent"]
+    ta = groups["trunk_absent"]
+    sign_fp = sa["fp"]
     truck_iou = per_class[4]["IoU_full_lovasz_v2b"]
     c1 = (dF2_mean >= 0.010 and dGM >= 0.010)
     c2 = (sign_fp["fp_pixels"] < 1490 and sign_fp["frames_with_fp"] < 26)
     c3 = (truck_iou is not None and truck_iou > 0.0495)
-    if c1 and c2 and c3:
+    # 指令四-3：NO_GO = ΔF2<=0 或「收益仍伴随空白帧严重退化」。
+    # 严重退化定义为：无路牌帧 sign FP 达到/超过 full_pair_v2 的 1490px/26帧（幻觉换微升），
+    # 或 truck IoU <= full_pair_v2 的 0.0495（目标类掉点未改善）。
+    severe_fp = (sign_fp["fp_pixels"] >= 1490 or sign_fp["frames_with_fp"] >= 26)
+    severe_truck = (truck_iou is not None and truck_iou <= 0.0495)
+    severe_degradation = bool(severe_fp or severe_truck)
+    if dF2_mean <= 0 or severe_degradation:
+        decision = "NO_GO_V2B"
+    elif c1 and c2 and c3:
         decision = "PROMISING_FOR_3SEEDS"
     elif dF2_mean > 0 and dGM > 0:
         decision = "PARTIAL_STOP_FOR_REVIEW"
@@ -205,19 +234,27 @@ def main():
 
     res = dict(seed=SEED, split="dense_fog val 78 frames", test_access="forbidden",
                models={k: dict(F2=float(np.nanmean(F2[k])), global_miou=GM[k]) for k in models},
+               mean_delta_IoU_excl_sign_16classes=excl16,
                delta_global_vs_full_v2=dGM, delta_F2_vs_full_v2=float(np.nanmean(dF2)),
                delta_F2_frame_ci95=frame_ci, delta_F2_sequence_ci95=seq_ci,
                wins=wins, ties=ties, losses=losses,
                loso_min_delta_global=loo_min_g, loso_min_delta_F2=loo_min_f, loso_table=loo,
-               groups=groups, per_class=per_class, mean_delta_IoU_excl_sign_18classes=excl16,
+               groups=groups, per_class=per_class,
                clean_no_overlap=clean, overlap=overlap,
                training=dict(best_epoch=int(best_row["epoch"]),
                              best_val_global_miou=float(best_row["val_global_miou"]),
-                             seconds=sm.get("seconds"), init_sha=sm.get("shared_init_sha256")),
+                             seconds=sm.get("seconds"), init_sha=sm.get("shared_init_sha256"),
+                             peak_alloc_MiB=peak_alloc, peak_reserved_MiB=peak_reserved,
+                             ce_lovasz_curve=curve),
                decision=decision,
                decision_detail=dict(cond1_gain=c1, cond2_sign_fp=c2, cond3_truck=c3,
-                                    sign_fp_vs_full_pair=[1490, 26], sign_fp_vs_full_v2=[59, 9],
-                                    truck_iou_vs_full_v2=0.1226, truck_iou_vs_full_pair=0.0495))
+                                    severe_degradation=severe_degradation, severe_fp=bool(severe_fp),
+                                    severe_truck=bool(severe_truck),
+                                    sign_fp_threshold_from_instruction=[1490, 26],
+                                    sign_fp_measured_full_pair_v2=[sa["fp_full_pair_v2"]["fp_pixels"],
+                                                                   sa["fp_full_pair_v2"]["frames_with_fp"]],
+                                    truck_iou_threshold_from_instruction=0.0495,
+                                    truck_iou_measured_full_pair_v2=per_class[4]["IoU_full_pair_v2"]))
     jp = os.path.join(V2B, "v2b_recheck_s42.json")
     with open(jp, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=2, allow_nan=False)
@@ -248,14 +285,24 @@ def main():
     A("")
     A("## 2. 分组诊断（sign / trunk）")
     A("")
-    A(f"- 无 sign {groups['sign_absent']['n']} 帧：ΔF2={fmt(groups['sign_absent']['delta_F2'], sign=True)}，"
-      f"sign FP={groups['sign_absent']['fp']['fp_pixels']}px/{groups['sign_absent']['fp']['frames_with_fp']}帧"
-      f"（full_v2 59/9，full_pair_v2 1490/26）。")
+    A(f"- 无 sign {sa['n']} 帧：ΔF2={fmt(sa['delta_F2'], sign=True)}，"
+      f"sign FP={sa['fp']['fp_pixels']}px/{sa['fp']['frames_with_fp']}帧"
+      f"（同协议实算 full_v2 {sa['fp_full_v2']['fp_pixels']}/{sa['fp_full_v2']['frames_with_fp']}，"
+      f"full_pair_v2 {sa['fp_full_pair_v2']['fp_pixels']}/{sa['fp_full_pair_v2']['frames_with_fp']}；"
+      f"指令文档给的对照 59/9 与 1490/26 属不同评测口径，仅作门槛参考）。")
     A(f"- 有 sign {groups['sign_present']['n']} 帧：ΔF2={fmt(groups['sign_present']['delta_F2'], sign=True)}。")
-    A(f"- 无 trunk {groups['trunk_absent']['n']} 帧：ΔF2={fmt(groups['trunk_absent']['delta_F2'], sign=True)}，"
-      f"trunk FP={groups['trunk_absent']['fp']['fp_pixels']}px/{groups['trunk_absent']['fp']['frames_with_fp']}帧"
-      f"（full_v2 659/14，full_pair_v2 3019/20）。")
+    A(f"- 无 trunk {ta['n']} 帧：ΔF2={fmt(ta['delta_F2'], sign=True)}，"
+      f"trunk FP={ta['fp']['fp_pixels']}px/{ta['fp']['frames_with_fp']}帧"
+      f"（同协议实算 full_v2 {ta['fp_full_v2']['fp_pixels']}/{ta['fp_full_v2']['frames_with_fp']}，"
+      f"full_pair_v2 {ta['fp_full_pair_v2']['fp_pixels']}/{ta['fp_full_pair_v2']['frames_with_fp']}；"
+      f"指令文档对照 659/14 与 3019/20 仅作门槛参考）。")
     A(f"- 有 trunk {groups['trunk_present']['n']} 帧：ΔF2={fmt(groups['trunk_present']['delta_F2'], sign=True)}。")
+    c5, c6 = groups["class5_blank"], groups["class6_blank"]
+    A(f"- other-vehicle(5) 空白帧 FP：V2b {c5['v2b']['fp_pixels']}px/{c5['v2b']['frames_with_fp']}帧，"
+      f"full_v2 {c5['full_v2']['fp_pixels']}/{c5['full_v2']['frames_with_fp']}，"
+      f"full_pair_v2 {c5['full_pair_v2']['fp_pixels']}/{c5['full_pair_v2']['frames_with_fp']}；"
+      f"person(6) 空白帧 FP：V2b {c6['v2b']['fp_pixels']}px，full_v2 {c6['full_v2']['fp_pixels']}px，"
+      f"full_pair_v2 {c6['full_pair_v2']['fp_pixels']}px。")
     A("")
     A("## 3. 19 类逐类（V2b vs full_v2）")
     A("")
@@ -267,7 +314,7 @@ def main():
         A(f"| {c} {NAME.get(c,'')} | {fmt(x['IoU_full_v2'])} | {fmt(x['IoU_full_pair_v2'])} | "
           f"{fmt(x['IoU_full_lovasz_v2b'])} | {fmt(x['delta_IoU'], sign=True)} | {x['tp']} | {x['fp']} | {x['fn']} |")
     A("")
-    A(f"排除 sign 后（类1–18）平均 ΔIoU = {fmt(excl16, sign=True)}。")
+    A(f"排除 sign 后 16 类口径（类1–18中 IoU 有定义者，实测 {len(have18)} 类）平均 ΔIoU = {fmt(excl16, sign=True)}。")
     A("")
     A(f"clean 不重叠 {clean['n_seq']}序列/{clean['n_frames']}帧 ΔF2={fmt(clean['delta_F2'], sign=True)}；"
       f"overlap {overlap['n_seq']}序列/{overlap['n_frames']}帧 ΔF2={fmt(overlap['delta_F2'], sign=True)}。")
@@ -275,8 +322,10 @@ def main():
     A("## 4. 训练资源与判定")
     A("")
     A(f"best epoch={best_row['epoch']}，best val global={best_row['val_global_miou']}，"
-      f"耗时 {fmt(sm.get('seconds'), 1)}s，峰值显存 "
-      f"{best_row['peak_alloc_MiB']}/{best_row['peak_reserved_MiB']} MiB（allocated/reserved）。")
+      f"耗时 {fmt(sm.get('seconds'), 1)}s，全程峰值显存 "
+      f"{fmt(peak_alloc, 1)}/{fmt(peak_reserved, 1)} MiB（allocated/reserved）。")
+    A(f"损失曲线摘要：CE 末轮 {fmt(curve['last_ce'])}（范围 {fmt(curve['min_ce'])}~{fmt(curve['max_ce'])}），"
+      f"L_lovasz 末轮 {fmt(curve['last_l_lovasz'])}（范围 {fmt(curve['min_l_lovasz'])}~{fmt(curve['max_l_lovasz'])}）。")
     A(f"**判定：{decision}** — cond1(增益)={c1}，cond2(sign FP)={c2}，cond3(truck)={c3}。")
     A("")
     A("> 跑完先停机回传，不续跑 Seed123/2024，不触碰 test。")
