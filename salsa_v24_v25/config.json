@@ -1,0 +1,37 @@
+{
+  "version": "d24d25_v1",
+  "date": "2026-12-10",
+  "part": "方向二十四候选级误报验证器 + 方向二十五帧级类别存在性门控",
+  "seed": 42,
+  "allowed_splits": ["train", "val"],
+  "test_access": "forbidden",
+  "sign_class": 19,
+  "gates": {
+    "recall_floor_ratio": 0.95,
+    "blank_fp_pixels_max": 150,
+    "miou_drop_tolerance": 0.005,
+    "bootstrap_n": 10000,
+    "bootstrap_seed": 20261209
+  },
+  "d24": {
+    "features": ["margin_mean", "margin_max", "log_area", "dist_median", "n_rings", "row_span", "col_span"],
+    "C": 1.0,
+    "oof_splits": 4
+  },
+  "d25": {
+    "C": 1.0,
+    "oof_splits": 4,
+    "min_support_frames": 30,
+    "auprc_margin": 0.1,
+    "bias_grid": [-2.0, -1.0, -0.5, -0.25, -0.1],
+    "prob_grid": [0.7, 0.8, 0.9, 0.95],
+    "distance_quantiles": [0.25, 0.5, 0.75],
+    "intensity_quantiles": [0.25, 0.5, 0.75]
+  },
+  "frontier": {
+    "source": "salsa_v2/outputs/v3_b1_s42/equal_recall_val.json",
+    "arm": "full_lovasz_v2b",
+    "unit": "frontier sign_fp_px is 78-frame mean; multiply by 78 to compare with 32-absent-frame integer total"
+  },
+  "note": "只 dense_fog train/val；冻结 V2b seed42；零骨干训练；不访问任何 test；阶段串联/其他天气/其他种子均需新书面授权"
+}

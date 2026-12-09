@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+outputs/d24/features.json
+outputs/d25/frame_features.json
