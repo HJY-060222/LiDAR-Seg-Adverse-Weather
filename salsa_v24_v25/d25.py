@@ -281,10 +281,10 @@ def evaluate_val(rows, oof, cal, device):
         covered = [] if band is None else [v for v in front[band]["frontier_fp_total"].values() if v is not None]
         all_recall_ok = True
         for c in CLASSES:
-            den = base_cms[:, c].sum()
-            br = float(base_cms[c, c] / den) if den > 0 else 0.0
-            den2 = cms[arm][:, c].sum()
-            cr = float(cms[arm][c, c] / den2) if den2 > 0 else 0.0
+            den = base_cms[:, :, c].sum()
+            br = float(base_cms[:, c, c].sum() / den) if den > 0 else 0.0
+            den2 = cms[arm][:, :, c].sum()
+            cr = float(cms[arm][:, c, c].sum() / den2) if den2 > 0 else 0.0
             if br > 0 and cr < CFG["gates"]["recall_floor_ratio"] * br - 1e-9:
                 all_recall_ok = False
         g = {
