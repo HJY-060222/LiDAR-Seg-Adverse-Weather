@@ -1,0 +1,6 @@
+{
+  "part": "V4 probe coverage",
+  "n_regions": 34750,
+  "supported": 13135,
+  "note": "Gate0 须先完成 parity；本命令只汇总，不做昂贵前向"
+}

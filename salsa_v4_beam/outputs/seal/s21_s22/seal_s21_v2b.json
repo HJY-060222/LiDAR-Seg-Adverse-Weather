@@ -1,0 +1,116 @@
+{
+  "direction": 21,
+  "name": "逐帧 Lovász-Softmax 区域重叠监督（V2b）",
+  "status": "SEALED_PASS",
+  "decision": "PASS_BEYOND_SALSA_V2B",
+  "frozen_weights_sha256": {
+    "full_v2_s42": {
+      "sha256": "6f4e8a5227320f90559bb47f04468e767e846de9fd4635be2019bdd54fc21cc8",
+      "match": true
+    },
+    "full_v2_s123": {
+      "sha256": "44af79bddb0816b1dc867069b99b16ea27873e53e9ad70334cb199d398b3b6ce",
+      "match": true
+    },
+    "full_v2_s2024": {
+      "sha256": "ffd260681b841319dcf07f52e1d4156e05c936df936be9f7fa99cc4014ad000f",
+      "match": true
+    },
+    "full_lovasz_v2b_s42": {
+      "sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "match": true
+    },
+    "full_lovasz_v2b_s123": {
+      "sha256": "0dd98e6d074b7beed9c4f09032a5238cd96bbf5bb17a0b8ba9268ea7942de3c6",
+      "match": true
+    },
+    "full_lovasz_v2b_s2024": {
+      "sha256": "86bb9fea9c153009a29d619f0f7333d7015430758e8181800f4fa9aa5a1cfc4e",
+      "match": true
+    }
+  },
+  "verdict": {
+    "cond1_dense_fog_f2_abs": {
+      "value": 0.2262438094375554,
+      "threshold": 0.22087,
+      "passed": true
+    },
+    "cond2_dense_fog_paired_ci_pos": {
+      "delta": 0.01660067983875202,
+      "frame_ci95": [
+        0.013468441984232813,
+        0.019749838137156372
+      ],
+      "sequence_ci95": [
+        0.011772816301544406,
+        0.020636459025900982
+      ],
+      "passed": true
+    },
+    "cond3_four_weather_mean_nonneg": {
+      "mean_delta": 0.015359177543496748,
+      "v2b_minus_historical": 0.012907064158615533,
+      "per_weather_delta_F2": [
+        0.01660067983875202,
+        0.014581433822977793,
+        0.015806880347878517,
+        0.014447716164378658
+      ],
+      "passed": true
+    },
+    "all_passed": true,
+    "decision": "PASS_BEYOND_SALSA_V2B"
+  },
+  "four_weather": {
+    "full_v2_F2_mean": 0.2013978866151188,
+    "v2b_F2_mean": 0.21675706415861554,
+    "full_v2_global_mean": 0.2030960675649917,
+    "v2b_global_mean": 0.21847008982269764,
+    "mean_delta_F2": 0.015359177543496748,
+    "mean_delta_global": 0.015374022257705913,
+    "historical_mean": 0.20385,
+    "v2b_minus_historical": 0.012907064158615533,
+    "per_weather_delta_F2": [
+      0.01660067983875202,
+      0.014581433822977793,
+      0.015806880347878517,
+      0.014447716164378658
+    ],
+    "per_seed_full_v2": {
+      "42": {
+        "F2": 0.2014047464096636,
+        "global_miou": 0.19960247374975332
+      },
+      "123": {
+        "F2": 0.20017241578393186,
+        "global_miou": 0.20593940638049213
+      },
+      "2024": {
+        "F2": 0.2026164976517609,
+        "global_miou": 0.2037463225647297
+      }
+    },
+    "per_seed_v2b": {
+      "42": {
+        "F2": 0.22049355138535154,
+        "global_miou": 0.21826356678636927
+      },
+      "123": {
+        "F2": 0.21616687725448883,
+        "global_miou": 0.22110568238503506
+      },
+      "2024": {
+        "F2": 0.21361076383600625,
+        "global_miou": 0.2160410202966886
+      }
+    }
+  },
+  "side_effects": {
+    "blank_sign_fp_dense_fog": "44 -> 700 px",
+    "blank_trunk_fp_dense_fog": "3542 -> 7091 px",
+    "overlap_sequence": "2018-10-29_16-38-10 (28 frames)"
+  },
+  "test_access": "frozen test once, lock present, no re-run in seal",
+  "test_lock_sha256": "bd779385348ed31006b2042a083c551dce3af62cf164e867d13978ad6908dc35",
+  "red_line": "data.py split in (train,val) guard unchanged"
+}

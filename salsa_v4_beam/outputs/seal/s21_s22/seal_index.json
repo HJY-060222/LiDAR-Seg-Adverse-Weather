@@ -1,0 +1,12 @@
+{
+  "part": "方向21/22 封箱索引",
+  "date": "2026-12-09",
+  "config_sha256": "6d9d550f8cadb82170eace81bcc03084ec2c8e56fd89cadd87ebe04eb9feb646",
+  "sources": {
+    "v2b_summary_sha256": "c44d9a1a379f64c42676a39cee18109683e9b34d127907d29680e79f8d94c40b",
+    "v2b_manifest_sha256": "826d99785c32097028b6fef2add2e51d952bf3c029d2927b6fa0ad4875fc5b24",
+    "b1_summary_sha256": "8a4241f0adc48d69060c07c466bdc3b39a43dc26caeb976510adc66c45daa38b",
+    "b1_equal_recall_sha256": "df24a6e57a9e514c50251a97a97af31e5a1a4a32468ef2bcbb89f25fb2d63022"
+  },
+  "test_access": "forbidden in this seal step"
+}

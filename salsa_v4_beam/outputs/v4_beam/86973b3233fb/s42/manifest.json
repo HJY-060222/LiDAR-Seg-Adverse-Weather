@@ -1,0 +1,93 @@
+{
+  "part": "V4 manifest",
+  "config_hash": "86973b3233fb",
+  "config": {
+    "version": "v4_beam_v1",
+    "date": "2026-12-09",
+    "part": "方向二十三 V4 同一扫描跨束证据验证（首批：自建代码+冻结V2b先导，只 train/val）",
+    "weather": "dense_fog",
+    "seed": 42,
+    "image": {
+      "H": 64,
+      "W": 2048,
+      "NC": 20
+    },
+    "sign_class": 19,
+    "allowed_splits": [
+      "train",
+      "val"
+    ],
+    "test_access": "forbidden",
+    "model": {
+      "arm": "full_lovasz_v2b",
+      "seed": 42,
+      "relative_path": "outputs/v2b_seed42/best_full_lovasz_v2b_s42.pth",
+      "sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "param_count": 475060,
+      "state_dict_keys": 140
+    },
+    "split": {
+      "sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+      "n_train": 403,
+      "n_val": 78,
+      "n_test": 156
+    },
+    "parity": {
+      "f2_seed42": 0.332377,
+      "global_seed42": 0.327866,
+      "blank_sign_fp_32_frames": 808,
+      "tol": 1e-06
+    },
+    "regions": {
+      "neighbor": "8-neighborhood with azimuth wrap, no row wrap",
+      "min_pixels": 1,
+      "window_expand_rows": 2,
+      "window_expand_cols": 4
+    },
+    "intervention": {
+      "distance_bins": [
+        0.0,
+        15.0,
+        35.0
+      ],
+      "n_random_repeats": 3,
+      "random_seed_salt": "v4_beam_random_v1",
+      "fp32": true,
+      "batch": 1
+    },
+    "verifier": {
+      "model": "LogisticRegression",
+      "C": 1.0,
+      "group_kfold": "sequence",
+      "threshold": "train_oof_recall_at_least_0.95_of_v2b_sign_recall",
+      "note": "验证器层折外，骨干训练内；不冒称整模型 OOF"
+    },
+    "gates": {
+      "sign_recall_floor_ratio": 0.95,
+      "blank_fp_pixels_max": 150,
+      "miou_drop_tolerance": 0.005,
+      "bootstrap_n": 10000,
+      "bootstrap_seed": 20261209,
+      "loso": true
+    },
+    "note": "all numbers above are preset/authority from frozen V2b records, not measured in V4"
+  },
+  "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+  "exp_root": "E:\\大三\\论文\\Scratch_Experiment",
+  "dependencies": {
+    "python": "3.13.9"
+  },
+  "test_access": "forbidden",
+  "files": [
+    "calibration.json",
+    "coverage.json",
+    "interventions.json",
+    "oracle.json",
+    "parity.json",
+    "probe_coverage.json",
+    "regions.json",
+    "smoke.json",
+    "val_cm.npz",
+    "val_report.json"
+  ]
+}

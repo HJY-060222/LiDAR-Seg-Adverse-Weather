@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.log
+_*.log
+outputs/v4_beam/*/s42/interventions.json
+outputs/v4_beam/*/s42/regions.json
+outputs/v4_beam/*/s42/val_cm.npz

@@ -1,0 +1,47 @@
+{
+  "part": "V4 calibration",
+  "n_fit_rows": 11337,
+  "features": {
+    "Base": [
+      "margin_mean",
+      "margin_max",
+      "log_area",
+      "dist_median",
+      "n_rings",
+      "row_span",
+      "col_span"
+    ],
+    "Random": [
+      "margin_mean",
+      "margin_max",
+      "log_area",
+      "dist_median",
+      "n_rings",
+      "row_span",
+      "col_span",
+      "rnd_delta_mean",
+      "rnd_delta_min",
+      "rnd_absdiff"
+    ],
+    "Beam": [
+      "margin_mean",
+      "margin_max",
+      "log_area",
+      "dist_median",
+      "n_rings",
+      "row_span",
+      "col_span",
+      "beam_delta_mean",
+      "beam_delta_min",
+      "beam_absdiff"
+    ]
+  },
+  "thresholds": {
+    "Base": 0.15971060071965776,
+    "Random": 0.16327353276382423,
+    "Beam": 0.07939600344435603
+  },
+  "base_recall_from_archived_cm": 0.32989941596365996,
+  "note": "验证器层折外，骨干训练内；阈值只用 train OOF",
+  "test_access": "forbidden"
+}

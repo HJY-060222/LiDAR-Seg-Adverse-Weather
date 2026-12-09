@@ -1,0 +1,9 @@
+{
+  "part": "方向二十二前沿表 FP 单位勘误归档",
+  "candidate_blank_fp_pixels": 844.0,
+  "candidate_unit": "32 个无牌帧的 sign FP 整数总像素",
+  "frontier_unit": "78 帧逐帧 FP 均值（每帧像素）",
+  "comparable_directly": false,
+  "note": "两种单位不可直接相减；按 78 折算后 v2b bias=11.731*78=915、undiluted bias=11.0*78=858，均大于候选 844。且 v2b 仅 1 个模式 covered，strictly_better 仍需 3 模式全覆盖，故 simple_control_frontier 维持 FAIL；总体 NO_GO 不变。",
+  "verdict_unchanged": true
+}

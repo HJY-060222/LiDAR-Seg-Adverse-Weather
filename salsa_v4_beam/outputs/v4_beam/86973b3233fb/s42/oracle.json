@@ -1,0 +1,5 @@
+{
+  "part": "V4 oracle upper bound (pessimistic floor)",
+  "unsupported_fp_total": 3897,
+  "note": "理想逐点选择过于乐观；本项只记无双侧支持的 sign FP 地板"
+}

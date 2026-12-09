@@ -1,0 +1,29 @@
+{
+  "part": "V4 val report",
+  "baseline": {
+    "F2": 0.33237729327236787,
+    "global": 0.3278655033249595,
+    "blank_sign_fp": {
+      "class": 19,
+      "n_absent_frames": 32,
+      "fp_pixels": 808,
+      "fp_per_absent_frame": 25.25,
+      "frames_with_fp": 23
+    },
+    "sign_recall": {
+      "gt": 12328,
+      "tp": 4067,
+      "recall": 0.32989941596365996
+    },
+    "truck_iou": 0.16205135098803602
+  },
+  "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+  "thresholds": {
+    "Base": 0.15971060071965776,
+    "Random": 0.16327353276382423,
+    "Beam": 0.07939600344435603
+  },
+  "operating_points": [],
+  "note": "回退只影响原 sign 点；精确整数重算所有类",
+  "test_access": "forbidden"
+}
