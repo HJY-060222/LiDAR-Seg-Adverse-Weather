@@ -8,7 +8,7 @@
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; & "E:\大三\论文\Scratch_Experiment\03_code（2）\salsa_v4_beam\run_v4_all.ps1"
 ```
 
-按顺序执行：封箱 21/22 → 15 项单测 → smoke → parity → extract → probe(coverage) → probe(interventions) → fit-verifier → val-report → pack。
+按顺序执行：封箱 21/22 → 16 项单测 → smoke → parity（三项硬门含 blank FP，runner 再读 `parity.json` 断言）→ extract → probe(coverage) → probe(interventions) → fit-verifier → val-report → pack。
 
 ## 关键约束
 

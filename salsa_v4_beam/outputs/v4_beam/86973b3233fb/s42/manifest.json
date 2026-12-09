@@ -74,6 +74,18 @@
   },
   "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
   "exp_root": "E:\\大三\\论文\\Scratch_Experiment",
+  "code_sha256": {
+    "main.py": "086ebbf51f82db815562216bbe5bd1c1d935aaba3ebafab731ff01113c4d0ccf",
+    "adapter.py": "14239b361a904a51ca8b84462b9de66950b33379f4dbd32a51a743d8912a3089",
+    "regions.py": "7f580598e204da1bb7ba83e30c5f75d261818a772fe88d1ff754bb10714b0088",
+    "intervene.py": "8f2a37f2dc313362fa7f0ea724f7dcdf63f18fb38227a0a0ce8840afded6b177",
+    "verifier.py": "4a1a6dfe5a7675faf792bc240e6f7c0d0af60fdb66ed97b53c78631c2fb75581",
+    "metrics.py": "55629a4cf2b02298a11f648a7aeb82ec3378eb630bc7dfff5ab9eb21b0d6e1d9",
+    "config.json": "6d9d550f8cadb82170eace81bcc03084ec2c8e56fd89cadd87ebe04eb9feb646",
+    "seal_directions21_22.py": "8f9c94e648b3861d2f934d2804699d588168ab295fe795c9b1379c5fc004d52a",
+    "tests/test_v4.py": "aac3e70455b3be1254c997245b1631af7319a717441a5f003f1992bf1dbf3761",
+    "run_v4_all.ps1": "5295274b665c6e22ae92637dc76fccc9c68b64666142589dc6f974e2b224d813"
+  },
   "dependencies": {
     "python": "3.13.9"
   },
@@ -81,7 +93,9 @@
   "files": [
     "calibration.json",
     "coverage.json",
+    "decision.md",
     "interventions.json",
+    "manifest.json",
     "oracle.json",
     "parity.json",
     "probe_coverage.json",

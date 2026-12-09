@@ -103,17 +103,26 @@ def cmd_parity(args):
     f2 = M.f2_frame(cms).mean()
     gm = M.global_miou(cms.sum(0))
     bl = M.blank_fp_from_cm_stack(cms, 19)
+    is_full_val = args.split == "val" and len(ids) == 78
     rec = {"part": "V4 parity", "split": args.split, "n_frames": len(ids),
            "seed": cfg["seed"], "weight_sha256": wsha,
            "F2": float(f2), "global": gm, "blank_sign_fp": bl,
-           "expected_F2": cfg["parity"]["f2_seed42"] if args.split == "val" and len(ids) == 78 else None,
-           "expected_global": cfg["parity"]["global_seed42"] if args.split == "val" and len(ids) == 78 else None,
+           "expected_F2": cfg["parity"]["f2_seed42"] if is_full_val else None,
+           "expected_global": cfg["parity"]["global_seed42"] if is_full_val else None,
+           "expected_blank_sign_fp": cfg["parity"]["blank_sign_fp_32_frames"] if is_full_val else None,
            "tol": cfg["parity"]["tol"], "test_access": "forbidden"}
-    if rec["expected_F2"] is not None:
-        rec["parity_ok"] = (abs(f2 - rec["expected_F2"]) <= cfg["parity"]["tol"] and
-                            abs(gm - rec["expected_global"]) <= cfg["parity"]["tol"])
+    if is_full_val:
+        rec["parity_ok"] = bool(
+            abs(f2 - rec["expected_F2"]) <= cfg["parity"]["tol"] and
+            abs(gm - rec["expected_global"]) <= cfg["parity"]["tol"] and
+            bl["fp_pixels"] == rec["expected_blank_sign_fp"]
+        )
+    else:
+        rec["parity_ok"] = None
     jdump(os.path.join(d, "parity.json"), rec)
     print(json.dumps({k: rec[k] for k in ("n_frames", "F2", "global", "parity_ok") if k in rec}, ensure_ascii=False))
+    if rec["parity_ok"] is False:
+        raise RuntimeError("V4 Gate0 parity failed; refusing to continue")
     return rec
 
 
@@ -141,7 +150,8 @@ def cmd_extract(args):
                 r["split"] = split
                 win = r.pop("window")   # 存线性索引，避免 probe 重算错位
                 r["window_lin"] = np.flatnonzero(win.ravel()).tolist()
-                r["range_median"] = float(np.median(x[0][win])) if win.any() else 0.0
+                # verifier.FEATURES 使用 dist_median；旧名 range_median 会使该特征恒为 0。
+                r["dist_median"] = float(np.median(x[0][win])) if win.any() else 0.0
                 wr, wc = np.nonzero(win)
                 r["row_span"] = int(np.ptp(wr)) if len(wr) else 0
                 r["col_span"] = int(np.ptp(wc)) if len(wc) else 0
@@ -318,7 +328,8 @@ def cmd_fit_verifier(args):
     jdump(os.path.join(d, "calibration.json"), {"part": "V4 calibration",
           "n_fit_rows": len(fit_rows), "features": V.FEATURES,
           "thresholds": thr, "base_recall_from_archived_cm": base_recall,
-          "note": "验证器层折外，骨干训练内；阈值只用 train OOF", "test_access": "forbidden"})
+          "note": "验证器层折外，骨干训练内；阈值只用 train OOF，按候选内 sign TP 像素保留≥95%选取；部署只回退原 sign 点、不新增 TP，故等价于保住 V2b sign 召回的95%",
+          "test_access": "forbidden"})
     print(json.dumps({"fit_rows": len(fit_rows), "thresholds": thr}, ensure_ascii=False))
 
 
@@ -336,18 +347,22 @@ def cmd_val_report(args):
         pred = A.forward_logits(model, x, dev).argmax(0).astype(np.int64)
         cms.append(A.valid_cm(A.raw_cm(pred, y, m)))
     cms = np.stack(cms)
-    np.savez_compressed(os.path.join(d, "val_cm.npz"), cm=cms, ids=np.asarray(ids),
+    # Windows 下该 npz 可能被外部索引器短暂占用；先写临时文件再原子替换。
+    cm_target = os.path.join(d, "val_cm.npz")
+    cm_tmp = os.path.join(d, "val_cm.tmp.npz")  # numpy 会保证 .npz 后缀
+    np.savez_compressed(cm_tmp, cm=cms, ids=np.asarray(ids),
                         seq=np.asarray([A.seq_of(i) for i in ids]))
+    os.replace(cm_tmp, cm_target)
     base = {"F2": float(M.f2_frame(cms).mean()), "global": M.global_miou(cms.sum(0)),
             "blank_sign_fp": M.blank_fp_from_cm_stack(cms, 19),
             "sign_recall": M.sign_recall_from_cm_stack(cms, 19),
             "truck_iou": M.per_class_iou(cms.sum(0))[16]}
-    # 三臂工作点：仅部署形式断言（回退 sign 像素），重算 CM
+    # 首批只做冻结先导：这里只出基线，不执行部署回退工作点（阶段二设计预留）。
     cal = jload(os.path.join(d, "calibration.json")) if os.path.isfile(os.path.join(d, "calibration.json")) else {"thresholds": {}}
     report = {"part": "V4 val report", "baseline": base, "weight_sha256": wsha,
               "thresholds": cal.get("thresholds", {}),
               "operating_points": [],
-              "note": "回退只影响原 sign 点；精确整数重算所有类",
+              "note": "首批只产基线；三臂部署操作点为阶段二预留，未执行。若执行，回退只影响原 sign 点并精确整数重算所有类",
               "test_access": "forbidden"}
     jdump(os.path.join(d, "val_report.json"), report)
     print(json.dumps({"F2": round(base["F2"], 6), "global": round(base["global"], 6),
@@ -360,8 +375,13 @@ def cmd_pack(args):
     d, cfg, ch = out_root(args)
     root = A.exp_root(getattr(args, "exp_root", None))
     model, wsha = A.load_model(root, cfg, "cpu")
+    code_files = ["main.py", "adapter.py", "regions.py", "intervene.py",
+                  "verifier.py", "metrics.py", "config.json",
+                  "seal_directions21_22.py", "tests/test_v4.py", "run_v4_all.ps1"]
+    code_sha = {f: A.sha256(os.path.join(HERE, f)) for f in code_files}
     mf = {"part": "V4 manifest", "config_hash": ch, "config": cfg,
           "weight_sha256": wsha, "exp_root": root,
+          "code_sha256": code_sha,
           "dependencies": {"python": sys.version.split()[0]},
           "test_access": "forbidden",
           "files": sorted(os.listdir(d))}

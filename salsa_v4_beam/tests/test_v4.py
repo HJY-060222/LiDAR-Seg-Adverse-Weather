@@ -160,6 +160,13 @@ class TestVerifier(unittest.TestCase):
         # 更严格召回门槛 => 阈值不更高（保留更多候选）
         self.assertLessEqual(t_hi, t_lo)
 
+    def test_threshold_for_recall_returns_strictest(self):
+        # 0.9 只保 1/3 召回；0.5 保 2/3 >= 0.6，故最严格阈值应为 0.5。
+        scores = np.array([0.1, 0.5, 0.9])
+        px = np.ones(3)
+        self.assertAlmostEqual(V.threshold_for_recall(scores, px, 0.6), 0.5)
+        self.assertAlmostEqual(V.threshold_for_recall(scores, px, 1.0), 0.1)
+
 
 class TestRedLine(unittest.TestCase):
     def test_fake_test_path_rejected(self):

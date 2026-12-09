@@ -15,6 +15,7 @@
   },
   "expected_F2": 0.332377,
   "expected_global": 0.327866,
+  "expected_blank_sign_fp": 808,
   "tol": 1e-06,
   "test_access": "forbidden",
   "parity_ok": true

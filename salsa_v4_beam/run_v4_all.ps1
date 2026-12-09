@@ -22,6 +22,9 @@ Run-Step @('-m','unittest','discover','-s','tests','-v') 'UNIT TESTS'
 # 2) V4 Gate0：smoke / parity / extract / probe(coverage)
 Run-Step @('main.py','smoke','--device','cuda') 'SMOKE'
 Run-Step @('main.py','parity','--split','val','--seed','42','--device','cuda') 'PARITY val'
+$parityPath = Join-Path $Here 'outputs\v4_beam\86973b3233fb\s42\parity.json'
+$parity = Get-Content -LiteralPath $parityPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($parity.parity_ok -ne $true) { throw "Gate0 parity failed: $parityPath" }
 Run-Step @('main.py','extract','--splits','train','val','--seed','42','--device','cuda') 'EXTRACT candidates'
 Run-Step @('main.py','probe','--phase','coverage','--seed','42') 'PROBE coverage'
 

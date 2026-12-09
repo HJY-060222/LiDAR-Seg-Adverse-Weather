@@ -66,7 +66,9 @@ def threshold_for_recall(scores, sign_pixels, floor_ratio):
         return None
     target = float(floor_ratio)
     total = px.sum()
-    cand = sorted(set(s.tolist()))
+    # 任务单要求“满足召回门槛的最严格阈值”：从高到低扫描，返回仍能
+    # 保住 floor_ratio 像素召回的最高阈值。低到高会返回最宽松阈值，属错误。
+    cand = sorted(set(s.tolist()), reverse=True)
     for t in cand:
         if px[s >= t].sum() / total >= target:
             return float(t)
