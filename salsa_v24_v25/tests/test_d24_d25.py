@@ -53,7 +53,8 @@ class TestD25(unittest.TestCase):
         self.assertEqual(int(out[0, 0]), 0)
 
     def test_absent_direction_uses_present_probability(self):
-        self.assertTrue(d25.is_absent(0.2, 0.9))
+        self.assertTrue(d25.is_absent(0.05, 0.9))
+        self.assertFalse(d25.is_absent(0.2, 0.9))
         self.assertFalse(d25.is_absent(0.8, 0.9))
         self.assertFalse(d25.is_absent(None, 0.9))
 
