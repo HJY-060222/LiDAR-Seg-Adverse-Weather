@@ -72,7 +72,7 @@ def feasibility(rows):
         out["classes"][str(c)] = {"present_frames": npos, "gt_pixels": gtpx, "supported": ok}
     out["insufficient_classes"] = insufficient
     out["gateable_support_count"] = len(CLASSES) - len(insufficient)
-    out["focus"] = {str(c): out["classes"][str(c)] for c in (19, 20, 16)}
+    out["focus"] = {str(c): out["classes"][str(c)] for c in (19, 18, 16)}
     jdump(os.path.join(D25_OUT, "feasibility.json"), out)
     return out
 
