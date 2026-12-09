@@ -1,0 +1,5 @@
+split,support,n_candidates,fp_sign_pixels,tp_sign_pixels
+train,supported,11654,17123,29173
+train,unsupported,19911,3309,2046
+val,supported,1481,3884,3646
+val,unsupported,1704,588,421

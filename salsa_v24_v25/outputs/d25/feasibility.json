@@ -1,0 +1,126 @@
+{
+  "part": "D25 feasibility",
+  "n_frames": 403,
+  "min_support_frames": 30,
+  "classes": {
+    "1": {
+      "present_frames": 386,
+      "gt_pixels": 258083,
+      "supported": true
+    },
+    "2": {
+      "present_frames": 13,
+      "gt_pixels": 341,
+      "supported": false
+    },
+    "3": {
+      "present_frames": 0,
+      "gt_pixels": 0,
+      "supported": false
+    },
+    "4": {
+      "present_frames": 104,
+      "gt_pixels": 80642,
+      "supported": true
+    },
+    "5": {
+      "present_frames": 107,
+      "gt_pixels": 55545,
+      "supported": true
+    },
+    "6": {
+      "present_frames": 202,
+      "gt_pixels": 30235,
+      "supported": true
+    },
+    "7": {
+      "present_frames": 17,
+      "gt_pixels": 537,
+      "supported": false
+    },
+    "8": {
+      "present_frames": 6,
+      "gt_pixels": 213,
+      "supported": false
+    },
+    "9": {
+      "present_frames": 403,
+      "gt_pixels": 2955232,
+      "supported": true
+    },
+    "10": {
+      "present_frames": 186,
+      "gt_pixels": 387311,
+      "supported": true
+    },
+    "11": {
+      "present_frames": 310,
+      "gt_pixels": 1440990,
+      "supported": true
+    },
+    "12": {
+      "present_frames": 179,
+      "gt_pixels": 880888,
+      "supported": true
+    },
+    "13": {
+      "present_frames": 294,
+      "gt_pixels": 2071395,
+      "supported": true
+    },
+    "14": {
+      "present_frames": 333,
+      "gt_pixels": 875921,
+      "supported": true
+    },
+    "15": {
+      "present_frames": 397,
+      "gt_pixels": 1629137,
+      "supported": true
+    },
+    "16": {
+      "present_frames": 295,
+      "gt_pixels": 100119,
+      "supported": true
+    },
+    "17": {
+      "present_frames": 399,
+      "gt_pixels": 3130213,
+      "supported": true
+    },
+    "18": {
+      "present_frames": 398,
+      "gt_pixels": 133667,
+      "supported": true
+    },
+    "19": {
+      "present_frames": 338,
+      "gt_pixels": 59990,
+      "supported": true
+    }
+  },
+  "insufficient_classes": [
+    2,
+    3,
+    7,
+    8
+  ],
+  "gateable_support_count": 15,
+  "focus": {
+    "19": {
+      "present_frames": 338,
+      "gt_pixels": 59990,
+      "supported": true
+    },
+    "18": {
+      "present_frames": 398,
+      "gt_pixels": 133667,
+      "supported": true
+    },
+    "16": {
+      "present_frames": 295,
+      "gt_pixels": 100119,
+      "supported": true
+    }
+  }
+}

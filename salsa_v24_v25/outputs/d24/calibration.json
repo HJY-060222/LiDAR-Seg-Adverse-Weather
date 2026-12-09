@@ -1,0 +1,18 @@
+{
+  "part": "D24 verifier calibration",
+  "n_fit_rows": 11337,
+  "features": [
+    "margin_mean",
+    "margin_max",
+    "log_area",
+    "dist_median",
+    "n_rings",
+    "row_span",
+    "col_span"
+  ],
+  "threshold": 0.24054461833250024,
+  "candidate_tp_recall_oof": 0.9501585572888305,
+  "oof_nonfinite": 0,
+  "note": "阈值只用 train OOF 的候选内 sign TP 像素保留>=95%选取；val 只评一次",
+  "test_access": "forbidden"
+}

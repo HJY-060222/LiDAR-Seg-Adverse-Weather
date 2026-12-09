@@ -1,0 +1,4 @@
+arm,point,threshold,val_recall,blank_fp_total,blank_fp_mean,frames_with_fp,F2,global,truck_iou,test_access
+raw_argmax,恒接受,,0.32989941596365996,808,25.25,23,0.33237729327236787,0.3278655033249595,0.16205135098803602,forbidden
+D25_bias,frozen train-OOF combo,"{'arm': 'bias', 'prob': 0.7, 'bias': -2.0, 'key': 'bias|0.7|-2.0'}",0.34798831927319923,690,21.5625,19,0.3887962555630557,0.33238737809978197,0.1662514750229448,forbidden
+D25_suppress,frozen train-OOF combo,"{'arm': 'suppress', 'prob': 0.7, 'bias': None, 'key': 'suppress|0.7'}",0.34798831927319923,672,21.0,16,0.4071311542314515,0.3325136643903522,0.16624619114707906,forbidden
