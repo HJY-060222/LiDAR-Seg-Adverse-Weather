@@ -52,6 +52,11 @@ class TestD25(unittest.TestCase):
         out = d25._apply_bias(lg, pred, [2], -1.0)
         self.assertEqual(int(out[0, 0]), 0)
 
+    def test_absent_direction_uses_present_probability(self):
+        self.assertTrue(d25.is_absent(0.2, 0.9))
+        self.assertFalse(d25.is_absent(0.8, 0.9))
+        self.assertFalse(d25.is_absent(None, 0.9))
+
     def test_apply_suppress_maps_to_allowed(self):
         lg = np.zeros((20, 1, 1), dtype=np.float64)
         lg[0, 0, 0] = 0.0

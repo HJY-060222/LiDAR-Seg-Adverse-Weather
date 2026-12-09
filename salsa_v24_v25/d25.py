@@ -117,6 +117,11 @@ def _score_maps(oof, split):
     return maps
 
 
+def is_absent(score, p):
+    """分类器分数为 P(present)；缺席判据为 P(absent)>=p。"""
+    return score is not None and float(score) <= 1.0 - float(p)
+
+
 def _apply_bias(lg, pred, absent, bias, fallback=(), fallback_bias=0.0):
     out = lg.copy()
     for c in absent:
@@ -127,15 +132,20 @@ def _apply_bias(lg, pred, absent, bias, fallback=(), fallback_bias=0.0):
     return out.argmax(0).astype(np.int64)
 
 
-def _apply_suppress(lg, pred, absent):
+def _apply_suppress(lg, pred, absent, fallback=(), fallback_bias=0.0):
+    # 支持不足/不可门控类同样先退回方向22全局偏置，保证两臂口径一致。
+    work = lg.copy()
+    for c in fallback:
+        work[c] += float(fallback_bias)
+    base_pred = work.argmax(0).astype(np.int64)
     if not absent:
-        return pred.copy()
+        return base_pred
     allowed = [0] + [c for c in CLASSES if c not in absent]
     arr = np.asarray(allowed, dtype=np.int64)
-    mapped = arr[lg[allowed].argmax(0)].astype(np.int64)
-    out = pred.copy()
+    mapped = arr[work[allowed].argmax(0)].astype(np.int64)
+    out = base_pred.copy()
     for c in absent:
-        out[pred == c] = mapped[pred == c]
+        out[base_pred == c] = mapped[base_pred == c]
     return out
 
 
@@ -161,15 +171,16 @@ def calibrate(rows, oof, device):
         baseline += valid_cm(ff["pred"], ff["y"], ff["mask"])
         absent_by_p = {}
         for p in CFG["d25"]["prob_grid"]:
-            absent_by_p[p] = [c for c in gateable
-                              if smaps[c].get(fid) is not None and float(smaps[c][fid]) >= p]
+            # 分类器输出 P(present)；缺席判据为 1-P(present) >= p，即 P(present) <= 1-p。
+            absent_by_p[p] = [c for c in gateable if is_absent(smaps[c].get(fid), p)]
         for combo in combos:
             absent = absent_by_p[combo["prob"]]
             if combo["arm"] == "bias":
                 pred2 = _apply_bias(ff["logits"], ff["pred"], absent, combo["bias"],
                                     fallback_classes, gfb)
             else:
-                pred2 = _apply_suppress(ff["logits"], ff["pred"], absent)
+                pred2 = _apply_suppress(ff["logits"], ff["pred"], absent,
+                                        fallback_classes, gfb)
             tot[combo["key"]] += valid_cm(pred2, ff["y"], ff["mask"])
     base_recall = {}
     for c in CLASSES:
@@ -234,12 +245,13 @@ def evaluate_val(rows, oof, cal, device):
         cms = []
         for fid in ids:
             ff = forward_frame(model, fid, device, "val")
-            absent = [c for c in gateable if val_scores[c].get(fid) is not None and val_scores[c][fid] >= p]
+            absent = [c for c in gateable if is_absent(val_scores[c].get(fid), p)]
             if arm == "bias":
                 pred2 = _apply_bias(ff["logits"], ff["pred"], absent, b,
                                     fallback_classes, gfb)
             else:
-                pred2 = _apply_suppress(ff["logits"], ff["pred"], absent)
+                pred2 = _apply_suppress(ff["logits"], ff["pred"], absent,
+                                        fallback_classes, gfb)
             cms.append(valid_cm(pred2, ff["y"], ff["mask"]))
         return np.stack(cms)
 
@@ -294,15 +306,20 @@ def evaluate_val(rows, oof, cal, device):
 
     # 按 train OOF 目标选中主臂，val 只做预指定双臂报告，不事后挑臂。
     primary = min(gates_all, key=lambda a: gates_all[a]["objective_train"])
-    any_pass = any(all(x["gates"].values()) for x in gates_all.values())
-    if any_pass:
-        status, reason = "GO", "预指定双臂中至少一臂全部硬门通过"
-    elif gates_all[primary]["recall_band"] is None or not gates_all[primary]["covered_frontier"]:
-        status, reason = "INCONCLUSIVE", "召回带不足或前沿未覆盖，无法等召回比较"
+    pass_arms = [a for a, x in gates_all.items() if all(x["gates"].values())]
+    incomparable = [a for a, x in gates_all.items()
+                    if x["recall_band"] is None or not x["covered_frontier"]]
+    if pass_arms:
+        status = "GO"
+        reason = f"预指定臂 {pass_arms[0]} 全部硬门通过"
+    elif len(incomparable) == len(gates_all):
+        status, reason = "INCONCLUSIVE", "所有预指定臂召回带不足或前沿未覆盖，无法等召回比较"
     else:
         status = "NO_GO"
-        failed = next(k for k, v in gates_all[primary]["gates"].items() if not v)
-        reason = f"两臂均未过；主臂({primary})首个失败门: {failed}"
+        comparable = [a for a in gates_all if a not in incomparable]
+        focus = primary if primary in comparable else comparable[0]
+        failed = next(k for k, v in gates_all[focus]["gates"].items() if not v)
+        reason = f"可比臂均未过；主臂({focus})首个失败门: {failed}"
     savez_replace(os.path.join(D25_OUT, "val_cm.npz"), cm=cms[primary],
                   ids=np.asarray(ids), seq=np.asarray(seqs))
     decision = {"part": "方向25 decision", "status": status, "reason": reason,
