@@ -114,7 +114,7 @@ def fit_calibrate(rows):
     thr = V.threshold_for_recall(oof, px, CFG["gates"]["recall_floor_ratio"])
     finite = np.isfinite(oof) & (px > 0)
     achieved = float(px[finite & (oof >= thr)].sum() / px[finite].sum()) if thr is not None else None
-    val_scores = V.fit_full_predict(train, val_all, "Base")
+    val_scores = V.fit_full_predict(train, "Base", val_all)
     score_map = {r["region_id"]: float(s) for r, s in zip(val_all, val_scores)}
     jdump(os.path.join(D24_OUT, "calibration.json"), {
         "part": "D24 verifier calibration", "n_fit_rows": len(train),
@@ -164,8 +164,8 @@ def run(device="cuda"):
     sup_rows = _supported_v4_rows(rows, imap)
     sup_train = [r for r in sup_rows if r["split"] == "train" and r["n_valid_sup"] > 0]
     sup_val = [r for r in sup_rows if r["split"] == "val"]
-    s_base = V.fit_full_predict(sup_train, sup_val, "Base")
-    s_beam = V.fit_full_predict(sup_train, sup_val, "Beam")
+    s_base = V.fit_full_predict(sup_train, "Base", sup_val)
+    s_beam = V.fit_full_predict(sup_train, "Beam", sup_val)
     score_maps = (score_map,
                   {r["region_id"]: float(s) for r, s in zip(sup_val, s_base)},
                   {r["region_id"]: float(s) for r, s in zip(sup_val, s_beam)})
