@@ -1,0 +1,26 @@
+{
+  "part": "任务0 补交明细索引",
+  "test_access": "test_access=forbidden; this script only reads train/val-derived artifacts under outputs/v3_b1_s42 and outputs/v3_pilot_s42",
+  "files": {
+    "khs_decomposition_val.json": {
+      "path": "v3_b1_s42/pilot1_supplement/khs_decomposition_val.json",
+      "sha256": "705b1a7e63c2107d13f90321ebb05bd85b9b9170c4382a74fca3c78115ff3904",
+      "derived_from_existing": true
+    },
+    "equal_recall_pareto_val.json": {
+      "path": "v3_b1_s42/pilot1_supplement/equal_recall_pareto_val.json",
+      "sha256": "2fdc307dcca2fcac121e4cba0bab326874f56f0a25bc6fc0a86862f66e684a1b",
+      "derived_from_existing": true
+    },
+    "v3_pilot_s42_compare.json": {
+      "path": "v3_b1_s42/pilot1_supplement/v3_pilot_s42_compare.json",
+      "sha256": "fa88004426f38a16b58c12ea419edf93758969af2d19a2a66aa3a15b262c1e29",
+      "derived_from_existing": false
+    },
+    "b2_label20_prereq.json": {
+      "path": "v3_b1_s42/pilot1_supplement/b2_label20_prereq.json",
+      "sha256": "157adb54283edeb1fa3435ed726f4d69a8e2a0aa086c14ff84a1fe4f751e735f",
+      "derived_from_existing": true
+    }
+  }
+}

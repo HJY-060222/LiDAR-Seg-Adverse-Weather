@@ -1,0 +1,100 @@
+{
+  "part": "方向二十二闭环审计（只读，未访问 test）",
+  "all_pass": true,
+  "missing": [],
+  "forbidden_paths": [],
+  "checks": {
+    "required_files": true,
+    "b1_no_go": true,
+    "v2b_pass": true,
+    "simple_control_failed": true,
+    "b2_no_go": true,
+    "no_seed_expansion": true,
+    "no_cross_backbone": true,
+    "no_test_access": true,
+    "no_forbidden_artifacts": true,
+    "summary_eq_hash": true,
+    "extras_eq_hash": true,
+    "summary_split_hash": true,
+    "extras_split_hash": true,
+    "undiluted_maxp_cfg_hash": true,
+    "undiluted_maxp_weight_hash": true,
+    "undiluted_maxp_cm_hash": true,
+    "undiluted_maxp_test_forbidden": true,
+    "B1_full_cfg_hash": true,
+    "B1_full_weight_hash": true,
+    "B1_full_cm_hash": true,
+    "B1_full_test_forbidden": true,
+    "b1_fp_match": true,
+    "b1_recall_match": true,
+    "v2b_delta_match": true,
+    "b1_delta_gate_consistent": true
+  },
+  "hashes": {
+    "step0_sha256": "06202965135ba3e9cb9d1cc21974fd5d21f3e0402038309fb65dc30200650169",
+    "equal_recall_sha256": "df24a6e57a9e514c50251a97a97af31e5a1a4a32468ef2bcbb89f25fb2d63022",
+    "split_sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+    "source_sha256": {
+      "summary": "8a4241f0adc48d69060c07c466bdc3b39a43dc26caeb976510adc66c45daa38b",
+      "equal_recall": "df24a6e57a9e514c50251a97a97af31e5a1a4a32468ef2bcbb89f25fb2d63022",
+      "extras": "c18df491f9d3964a7e93cf7363eb1546fc163cc9bc20155a86625fb194e603e0",
+      "step0": "06202965135ba3e9cb9d1cc21974fd5d21f3e0402038309fb65dc30200650169",
+      "timing": "c8477d4f2d19698939a477de0dec9f3742d37fb2cb97764a0c109cd46a4f6745",
+      "fit_undiluted": "3a03003aeaf3324eba7c96e53e1e3aec69a26de79099dd188a63605d21a6d2ea",
+      "fit_b1": "db5a43efd0b5ece7d92205a873b69dd3bca656c38f375079f9fafae0c0f5e605",
+      "eval_undiluted": "a16e7a0e560aa91153b225108ab3140e02993f25932efe66572fe75e1e6f3601",
+      "eval_b1": "59dbb6acd7ae2390c9bfec84535aaeb68f158e935584594c08841be549c19b4d",
+      "v3_compare": "fa88004426f38a16b58c12ea419edf93758969af2d19a2a66aa3a15b262c1e29",
+      "khs": "c459eb5c6d553792f5169c3109265b233fff8f6ec7b94ddfafa91072fe8561f3",
+      "b2": "ae478fdcdedca9f8d74a18afb250a7f41ec6a74145d4339900c196d8e843e5e2",
+      "pareto": "b53992bee200d2ad514d4ddb1f91df11b17d2d2cb1ad181194b99d0800d916fe",
+      "v2b_final": "c44d9a1a379f64c42676a39cee18109683e9b34d127907d29680e79f8d94c40b"
+    }
+  },
+  "numeric": {
+    "b1_fp_summary": 844.0,
+    "b1_fp_equal": 844.0,
+    "b1_recall_summary": 0.33857884490590523,
+    "b1_recall_equal": 0.33857884490590523,
+    "v2b_delta_summary": 0.030896333158552256,
+    "v2b_delta_symmetric": 0.030896333158552263,
+    "b1_delta_summary": 0.026951166337224112,
+    "b1_delta_gate": false,
+    "step0_lambda_d": 0.009126822216831986,
+    "step0_lambda_v": 1.0049661076108627
+  },
+  "decisions": {
+    "b1_decision": "NO_GO_SEED42",
+    "b1_strict_all_pass": false,
+    "v2b_decision": "PASS_BEYOND_SALSA_V2B",
+    "v2b_all_passed": true,
+    "b2_status": "NO-GO",
+    "simple_control_pass": false,
+    "three_seed_status": "NOT_STARTED; only seed42 pilot is authorized; seed123/2024 require GO_SEED42_ELIGIBLE",
+    "cross_backbone_status": "NOT_STARTED; CENet deferred until Lite three seeds pass all gates",
+    "test_access": "forbidden; no test frame was read in this pilot"
+  },
+  "step0": {
+    "seed": 42,
+    "weather": "dense_fog",
+    "batch": 8,
+    "used_frames": 400,
+    "temperature": {
+      "T_u": 0.25,
+      "T_v": 0.25,
+      "main": 0.25,
+      "diagnostic": [
+        0.125,
+        0.25,
+        0.5
+      ]
+    },
+    "median_logit_grad_frobenius": {
+      "g0": 0.0012839700211770833,
+      "gd": 0.01406809501349926,
+      "gv": 0.00012776251969626173
+    },
+    "lambda_d": 0.009126822216831986,
+    "lambda_v": 1.0049661076108627
+  }
+}

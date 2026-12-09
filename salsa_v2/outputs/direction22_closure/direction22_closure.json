@@ -1,0 +1,560 @@
+{
+  "part": "方向二十二逻辑闭环包（只读汇总；B1 未访问 test）",
+  "closure_status": "LOGIC_CLOSED_FOR_PAPER",
+  "decisions": {
+    "v2b": "PASS_BEYOND_SALSA_V2B",
+    "b1": "NO_GO_SEED42",
+    "b2": "NO-GO",
+    "recipe_closed": true,
+    "seed_expansion": "NOT_STARTED; only seed42 pilot is authorized; seed123/2024 require GO_SEED42_ELIGIBLE",
+    "cross_backbone": "NOT_STARTED; CENet deferred until Lite three seeds pass all gates",
+    "test_access": "forbidden for B1; V2b final test is a prior locked result"
+  },
+  "strong_baseline": {
+    "decision": "PASS_BEYOND_SALSA_V2B",
+    "dense_fog_f2": 0.2262438094375554,
+    "dense_fog_delta_f2": 0.01660067983875202,
+    "dense_fog_delta_ci95": [
+      0.013468441984232813,
+      0.019749838137156372
+    ],
+    "four_weather_mean_delta_f2": 0.015359177543496748,
+    "v2b_minus_historical": 0.012907064158615533
+  },
+  "b1_evidence_rows": [
+    {
+      "arm": "full_v2",
+      "F2": "0.30148",
+      "delta_F": "0.00000",
+      "global_miou": "0.30224",
+      "excl_sign": "0.31752",
+      "truck_iou": "0.12258",
+      "sign_iou": "0.05789",
+      "sign_recall": "0.0605",
+      "sign_fp": 59,
+      "trunk_fp": 659,
+      "pred0": "n/a"
+    },
+    {
+      "arm": "full_lovasz_v2b",
+      "F2": "0.33238",
+      "delta_F": "0.03090",
+      "global_miou": "0.32787",
+      "excl_sign": "0.33323",
+      "truck_iou": "0.13784",
+      "sign_iou": "0.24208",
+      "sign_recall": "0.3299",
+      "sign_fp": 808,
+      "trunk_fp": 1882,
+      "pred0": "n/a"
+    },
+    {
+      "arm": "full_lovasz_all_s42",
+      "F2": "0.33102",
+      "delta_F": "0.02954",
+      "global_miou": "0.31003",
+      "excl_sign": "0.31705",
+      "truck_iou": "0.00000",
+      "sign_iou": "0.19766",
+      "sign_recall": "0.2632",
+      "sign_fp": 691,
+      "trunk_fp": 392,
+      "pred0": "0.000000"
+    },
+    {
+      "arm": "undiluted_maxp",
+      "F2": "0.35417",
+      "delta_F": "0.05269",
+      "global_miou": "0.31815",
+      "excl_sign": "0.32005",
+      "truck_iou": "0.00000",
+      "sign_iou": "0.28778",
+      "sign_recall": "0.4168",
+      "sign_fp": 1218,
+      "trunk_fp": 978,
+      "pred0": "0.000000"
+    },
+    {
+      "arm": "B1_full",
+      "F2": "0.32843",
+      "delta_F": "0.02695",
+      "global_miou": "0.31611",
+      "excl_sign": "0.31985",
+      "truck_iou": "0.08222",
+      "sign_iou": "0.25639",
+      "sign_recall": "0.3386",
+      "sign_fp": 844,
+      "trunk_fp": 1409,
+      "pred0": "0.000000"
+    }
+  ],
+  "b1_gate_rows": [
+    {
+      "gate": "delta_F_ge_0.030",
+      "label": "逐帧 ΔF ≥ +0.030",
+      "status": "FAIL",
+      "threshold": 0.03
+    },
+    {
+      "gate": "truck_iou_ge_ce",
+      "label": "truck IoU ≥ 同 seed CE",
+      "status": "FAIL",
+      "threshold": 0.12258129875392564
+    },
+    {
+      "gate": "sign_fp_le_150",
+      "label": "无牌帧 sign FP ≤ 150px",
+      "status": "FAIL",
+      "threshold": 150
+    },
+    {
+      "gate": "pred0_frac_le_1e-4",
+      "label": "有效点 pred==0 比例 ≤ 1e-4",
+      "status": "PASS",
+      "threshold": 0.0001
+    },
+    {
+      "gate": "sign_recall_ge_95pct_v2b",
+      "label": "sign 召回 ≥ V2b 95%",
+      "status": "PASS",
+      "threshold": 0.31340444516547694
+    },
+    {
+      "gate": "sign_iou_and_recall_gt_ce",
+      "label": "sign IoU 与召回均高于 CE",
+      "status": "PASS",
+      "threshold": 0.05789228620207978
+    },
+    {
+      "gate": "simple_control_frontier",
+      "label": "严格优于简单对照前沿",
+      "status": "FAIL",
+      "threshold": null
+    }
+  ],
+  "simple_control": {
+    "candidate_recall": 0.33857884490590523,
+    "candidate_fp": 844.0,
+    "v2b_frontier_fp": {
+      "bias": 11.73076923076923,
+      "gate": null,
+      "minpix": null
+    },
+    "undiluted_frontier_fp": {
+      "bias": 11.0,
+      "gate": 11.833333333333334,
+      "minpix": 14.153846153846153
+    },
+    "pass_simple_control": false
+  },
+  "step0": {
+    "seed": 42,
+    "weather": "dense_fog",
+    "batch": 8,
+    "used_frames": 400,
+    "temperature": {
+      "T_u": 0.25,
+      "T_v": 0.25,
+      "main": 0.25,
+      "diagnostic": [
+        0.125,
+        0.25,
+        0.5
+      ]
+    },
+    "median_logit_grad_frobenius": {
+      "g0": 0.0012839700211770833,
+      "gd": 0.01406809501349926,
+      "gv": 0.00012776251969626173
+    },
+    "lambda_d": 0.009126822216831986,
+    "lambda_v": 1.0049661076108627
+  },
+  "training_cost": {
+    "timing_arm": "B1_full",
+    "single_epoch_seconds": 17.884,
+    "peak_alloc_MiB": 2108.91357421875,
+    "peak_reserved_MiB": 2764.0,
+    "b1_full_seconds": 860.6872982978821,
+    "undiluted_seconds": 840.4038240909576
+  },
+  "attribution": {
+    "symmetric_replacement": {
+      "CE_to_V2b_s42": {
+        "n_frames": 78,
+        "mean_dS": 0.042403318040106934,
+        "mean_dH": -0.01150698488155467,
+        "mean_dF": 0.030896333158552263,
+        "sum_check_max_err": 6.938893903907228e-17
+      },
+      "CE_to_V2b_s123": {
+        "n_frames": 78,
+        "mean_dS": 0.03831655006114719,
+        "mean_dH": -0.009438001410316064,
+        "mean_dF": 0.02887854865083112,
+        "sum_check_max_err": 9.020562075079397e-17
+      },
+      "CE_to_V2b_s2024": {
+        "n_frames": 78,
+        "mean_dS": 0.039839502759957734,
+        "mean_dH": 0.0024559262470904616,
+        "mean_dF": 0.04229542900704819,
+        "sum_check_max_err": 7.632783294297951e-17
+      },
+      "CE_to_LovaszAll_s42": {
+        "n_frames": 78,
+        "mean_dS": 0.020431660047254045,
+        "mean_dH": 0.009110052077594947,
+        "mean_dF": 0.029541712124848993,
+        "sum_check_max_err": 1.1102230246251565e-16
+      }
+    },
+    "khs_identity": "F_frame = S/(K+H)",
+    "khs_max_abs_err": 1.1102230246251565e-16,
+    "khs_tol": 1e-12,
+    "lovasz_coefficient_note": "Lovász 项系数由 1/K 变 1/19；CE 梯度本身未按 K/19 缩放。",
+    "lovasz_strict_note": "seed42 Lovász-all 0.33102-CE 0.30148=+0.02954 < +0.030，严格判据未过，禁止先四舍五入。",
+    "oof_boundary": "偏置/门控/min_pix 的折外仅指偏置层；若骨干曾训练该折，只能称训练内冻结分数，不能称整模型 OOF。"
+  },
+  "b2": {
+    "status": "NO-GO",
+    "scope": "dense_fog seed42 邻域/任务",
+    "reason": "sign FP 3x3 label20 覆盖=0；trunk 仅 3.35%；不跑 trunk 特供版",
+    "evidence": {
+      "part": "V3 任务4：label20 与空白帧 FP 覆盖度（dense_fog val，只读）",
+      "note": "V2b s42 冻结权重前向；误报点、同帧全背景、同(ring,距离段)匹配背景、帧内置换label20四种口径邻域包含 label==20 的比例序列前缀同帧天然满足",
+      "label20": {
+        "total_points": 125883,
+        "n_frames": 31,
+        "frac_of_val_pixels": 0.012312962458683895
+      },
+      "classes": {
+        "class_19": {
+          "fp_points": 808,
+          "fp_3x3_with20_frac": 0.0,
+          "fp_ring_with20_frac": 0.0012376237623762376,
+          "bg_points": 1054851,
+          "bg_3x3_with20_frac": 0.009926520428003576,
+          "bg_ring_with20_frac": 0.0026875833648543727,
+          "matched_bg_points": 807,
+          "matched_bg_3x3_with20_frac": 0.0012391573729863693,
+          "matched_bg_ring_with20_frac": 0.0,
+          "perm_fp_points": 808,
+          "perm_fp_3x3_with20_frac": 0.011138613861386138,
+          "perm_fp_ring_with20_frac": 0.0049504950495049506
+        },
+        "class_16": {
+          "fp_points": 1882,
+          "fp_3x3_with20_frac": 0.0334750265674814,
+          "fp_ring_with20_frac": 0.013283740701381509,
+          "bg_points": 777675,
+          "bg_3x3_with20_frac": 0.004553315973896551,
+          "bg_ring_with20_frac": 0.0011688687433696597,
+          "matched_bg_points": 1881,
+          "matched_bg_3x3_with20_frac": 0.02711323763955343,
+          "matched_bg_ring_with20_frac": 0.006911217437533227,
+          "perm_fp_points": 1882,
+          "perm_fp_3x3_with20_frac": 0.11689691817215728,
+          "perm_fp_ring_with20_frac": 0.07704569606801276
+        }
+      }
+    }
+  },
+  "clean_overlap": {
+    "full_v2_s42": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.20132804461143075,
+      "overlap_F2": 0.31792397609181905
+    },
+    "full_lovasz_v2b_s42": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.2127727709932923,
+      "overlap_F2": 0.35201385663161905
+    },
+    "full_lovasz_all_s42_s42": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.2041454642778562,
+      "overlap_F2": 0.3518532586202898
+    },
+    "undiluted_maxp_s42": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.21587444104776637,
+      "overlap_F2": 0.37687504747025113
+    },
+    "B1_full_s42": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.1954892307122669,
+      "overlap_F2": 0.350258572020092
+    },
+    "full_v2_s123": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.20157547431164458,
+      "overlap_F2": 0.3042203632051256
+    },
+    "full_lovasz_v2b_s123": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.22457048684675726,
+      "overlap_F2": 0.334064865546597
+    },
+    "full_v2_s2024": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.21086827159789176,
+      "overlap_F2": 0.2976055501415359
+    },
+    "full_lovasz_v2b_s2024": {
+      "n_clean": 11,
+      "n_overlap": 67,
+      "clean_F2": 0.22038472930596525,
+      "overlap_F2": 0.3452826013021471
+    }
+  },
+  "v3_pilot_compare": {
+    "per_arm": {
+      "full_v2": {
+        "F2_mean": 0.30148096011381564,
+        "global_miou": 0.3022442564896816,
+        "excl_sign": 0.31751625463265676,
+        "truck": {
+          "iou": 0.12258129875392564,
+          "tp": 1210,
+          "recall_pos": 0.14688031075503763,
+          "precision_pos": 0.6767337807606264
+        },
+        "sign": {
+          "iou": 0.05789228620207978,
+          "tp": 746,
+          "recall_pos": 0.060512654120700844,
+          "precision_pos": 0.5991967871485944
+        },
+        "sign_absent": {
+          "n_absent": 32,
+          "fp_pixels": 59,
+          "frames_with_fp": 9
+        },
+        "trunk_absent": {
+          "n_absent": 26,
+          "fp_pixels": 659,
+          "frames_with_fp": 14
+        },
+        "khs": {
+          "mean_K": 8.08974358974359,
+          "mean_H": 2.923076923076923,
+          "mean_S": 3.207010943935699
+        },
+        "clean_F2": 0.20132804461143075,
+        "overlap_F2": 0.31792397609181905,
+        "pred0_frac": null
+      },
+      "full_pair_v2": {
+        "F2_mean": 0.30175995750421447,
+        "global_miou": 0.3267620326549851,
+        "excl_sign": 0.32583081834676486,
+        "truck": {
+          "iou": 0.049495061591388306,
+          "tp": 446,
+          "recall_pos": 0.05413935421218742,
+          "precision_pos": 0.687211093990755
+        },
+        "sign": {
+          "iou": 0.34166146158650845,
+          "tp": 6564,
+          "recall_pos": 0.5324464633354964,
+          "precision_pos": 0.5489212242849975
+        },
+        "sign_absent": {
+          "n_absent": 32,
+          "fp_pixels": 1490,
+          "frames_with_fp": 26
+        },
+        "trunk_absent": {
+          "n_absent": 26,
+          "fp_pixels": 3019,
+          "frames_with_fp": 20
+        },
+        "khs": {
+          "mean_K": 8.08974358974359,
+          "mean_H": 3.5128205128205128,
+          "mean_S": 3.4471885924347325
+        },
+        "clean_F2": 0.19328965665666392,
+        "overlap_F2": 0.31956851435978245,
+        "pred0_frac": null
+      },
+      "full_lovasz_v2b": {
+        "F2_mean": 0.33237729327236787,
+        "global_miou": 0.3278655033249595,
+        "excl_sign": 0.33322688894943614,
+        "truck": {
+          "iou": 0.1378413524057217,
+          "tp": 1378,
+          "recall_pos": 0.16727361009953873,
+          "precision_pos": 0.7928653624856157
+        },
+        "sign": {
+          "iou": 0.24208333333333334,
+          "tp": 4067,
+          "recall_pos": 0.32989941596365996,
+          "precision_pos": 0.5260638985900918
+        },
+        "sign_absent": {
+          "n_absent": 32,
+          "fp_pixels": 808,
+          "frames_with_fp": 23
+        },
+        "trunk_absent": {
+          "n_absent": 26,
+          "fp_pixels": 1882,
+          "frames_with_fp": 18
+        },
+        "khs": {
+          "mean_K": 8.08974358974359,
+          "mean_H": 3.3076923076923075,
+          "mean_S": 3.641873789068353
+        },
+        "clean_F2": 0.2127727709932923,
+        "overlap_F2": 0.35201385663161905,
+        "pred0_frac": null
+      },
+      "full_lovasz_all_s42": {
+        "F2_mean": 0.33102267223866466,
+        "global_miou": 0.31002701978951797,
+        "excl_sign": 0.31704989845144055,
+        "truck": {
+          "iou": 0.0,
+          "tp": 0,
+          "recall_pos": 0.0,
+          "precision_pos": null
+        },
+        "sign": {
+          "iou": 0.1976609611987574,
+          "tp": 3245,
+          "recall_pos": 0.26322193380921477,
+          "precision_pos": 0.4884841186211049
+        },
+        "sign_absent": {
+          "n_absent": 32,
+          "fp_pixels": 691,
+          "frames_with_fp": 19
+        },
+        "trunk_absent": {
+          "n_absent": 26,
+          "fp_pixels": 392,
+          "frames_with_fp": 15
+        },
+        "khs": {
+          "mean_K": 8.08974358974359,
+          "mean_H": 2.551282051282051,
+          "mean_S": 3.397630982909021
+        },
+        "clean_F2": 0.2041454642778562,
+        "overlap_F2": 0.3518532586202898,
+        "pred0_frac": 0.0
+      }
+    },
+    "delta": {
+      "full_pair_v2": {
+        "delta_F2": 0.00027899739039882954,
+        "frame_ci": [
+          -0.014367897787953962,
+          0.014717875554216843
+        ],
+        "seq_ci": [
+          -0.01602902986172136,
+          0.013954190459971016
+        ],
+        "clean_delta_F2": -0.008038387954766864,
+        "delta_vs_v2b": -0.030617335768153425
+      },
+      "full_lovasz_v2b": {
+        "delta_F2": 0.030896333158552256,
+        "frame_ci": [
+          0.014138299089340072,
+          0.048284965112906725
+        ],
+        "seq_ci": [
+          0.013587913720908304,
+          0.04910900260315074
+        ],
+        "clean_delta_F2": 0.01144472638186156,
+        "delta_vs_v2b": 0.0
+      },
+      "full_lovasz_all_s42": {
+        "delta_F2": 0.029541712124848997,
+        "frame_ci": [
+          0.01489541225039821,
+          0.044718119142626
+        ],
+        "seq_ci": [
+          0.015000656633221527,
+          0.04388692454719957
+        ],
+        "clean_delta_F2": 0.0028174196664254377,
+        "delta_vs_v2b": -0.0013546210337032612
+      }
+    }
+  },
+  "provenance": {
+    "step0_sha256": "06202965135ba3e9cb9d1cc21974fd5d21f3e0402038309fb65dc30200650169",
+    "equal_recall_sha256": "df24a6e57a9e514c50251a97a97af31e5a1a4a32468ef2bcbb89f25fb2d63022",
+    "split_sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+    "source_sha256": {
+      "summary": "8a4241f0adc48d69060c07c466bdc3b39a43dc26caeb976510adc66c45daa38b",
+      "equal_recall": "df24a6e57a9e514c50251a97a97af31e5a1a4a32468ef2bcbb89f25fb2d63022",
+      "extras": "c18df491f9d3964a7e93cf7363eb1546fc163cc9bc20155a86625fb194e603e0",
+      "step0": "06202965135ba3e9cb9d1cc21974fd5d21f3e0402038309fb65dc30200650169",
+      "timing": "c8477d4f2d19698939a477de0dec9f3742d37fb2cb97764a0c109cd46a4f6745",
+      "fit_undiluted": "3a03003aeaf3324eba7c96e53e1e3aec69a26de79099dd188a63605d21a6d2ea",
+      "fit_b1": "db5a43efd0b5ece7d92205a873b69dd3bca656c38f375079f9fafae0c0f5e605",
+      "eval_undiluted": "a16e7a0e560aa91153b225108ab3140e02993f25932efe66572fe75e1e6f3601",
+      "eval_b1": "59dbb6acd7ae2390c9bfec84535aaeb68f158e935584594c08841be549c19b4d",
+      "v3_compare": "fa88004426f38a16b58c12ea419edf93758969af2d19a2a66aa3a15b262c1e29",
+      "khs": "c459eb5c6d553792f5169c3109265b233fff8f6ec7b94ddfafa91072fe8561f3",
+      "b2": "ae478fdcdedca9f8d74a18afb250a7f41ec6a74145d4339900c196d8e843e5e2",
+      "pareto": "b53992bee200d2ad514d4ddb1f91df11b17d2d2cb1ad181194b99d0800d916fe",
+      "v2b_final": "c44d9a1a379f64c42676a39cee18109683e9b34d127907d29680e79f8d94c40b"
+    }
+  },
+  "audit_checks": {
+    "required_files": true,
+    "b1_no_go": true,
+    "v2b_pass": true,
+    "simple_control_failed": true,
+    "b2_no_go": true,
+    "no_seed_expansion": true,
+    "no_cross_backbone": true,
+    "no_test_access": true,
+    "no_forbidden_artifacts": true,
+    "summary_eq_hash": true,
+    "extras_eq_hash": true,
+    "summary_split_hash": true,
+    "extras_split_hash": true,
+    "undiluted_maxp_cfg_hash": true,
+    "undiluted_maxp_weight_hash": true,
+    "undiluted_maxp_cm_hash": true,
+    "undiluted_maxp_test_forbidden": true,
+    "B1_full_cfg_hash": true,
+    "B1_full_weight_hash": true,
+    "B1_full_cm_hash": true,
+    "B1_full_test_forbidden": true,
+    "b1_fp_match": true,
+    "b1_recall_match": true,
+    "v2b_delta_match": true,
+    "b1_delta_gate_consistent": true
+  },
+  "claim_boundary": [
+    "V2b is the only verified method-level result: frozen four-weather test PASSED_BEYOND_SALSA_V2B.",
+    "B1_full is a closed candidate: seed42 failed four hard gates; no seed expansion, no CENet, no V3 test.",
+    "B2 label20 neighborhood mechanism is NO-GO under dense_fog seed42; only negative evidence is claimed.",
+    "Equal-recall controls are descriptive stop-loss evidence; val curves are not deployment-threshold selection.",
+    "OOF applies only to the bias/gate/min_pix layer; it is not whole-model OOF when the backbone saw the fold.",
+    "No claim of absent-class supervision superiority, cross-backbone robustness, or independent-domain generalization."
+  ]
+}

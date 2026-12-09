@@ -1,0 +1,46 @@
+{
+  "part": "V3 任务4：label20 与空白帧 FP 覆盖度（dense_fog val，只读）",
+  "note": "V2b s42 冻结权重前向；误报点、同帧全背景、同(ring,距离段)匹配背景、帧内置换label20四种口径邻域包含 label==20 的比例序列前缀同帧天然满足",
+  "label20": {
+    "total_points": 125883,
+    "n_frames": 31,
+    "frac_of_val_pixels": 0.012312962458683895
+  },
+  "classes": {
+    "class_19": {
+      "fp_points": 808,
+      "fp_3x3_with20_frac": 0.0,
+      "fp_ring_with20_frac": 0.0012376237623762376,
+      "bg_points": 1054851,
+      "bg_3x3_with20_frac": 0.009926520428003576,
+      "bg_ring_with20_frac": 0.0026875833648543727,
+      "matched_bg_points": 807,
+      "matched_bg_3x3_with20_frac": 0.0012391573729863693,
+      "matched_bg_ring_with20_frac": 0.0,
+      "perm_fp_points": 808,
+      "perm_fp_3x3_with20_frac": 0.011138613861386138,
+      "perm_fp_ring_with20_frac": 0.0049504950495049506
+    },
+    "class_16": {
+      "fp_points": 1882,
+      "fp_3x3_with20_frac": 0.0334750265674814,
+      "fp_ring_with20_frac": 0.013283740701381509,
+      "bg_points": 777675,
+      "bg_3x3_with20_frac": 0.004553315973896551,
+      "bg_ring_with20_frac": 0.0011688687433696597,
+      "matched_bg_points": 1881,
+      "matched_bg_3x3_with20_frac": 0.02711323763955343,
+      "matched_bg_ring_with20_frac": 0.006911217437533227,
+      "perm_fp_points": 1882,
+      "perm_fp_3x3_with20_frac": 0.11689691817215728,
+      "perm_fp_ring_with20_frac": 0.07704569606801276
+    }
+  },
+  "verdict": "NO-GO",
+  "archive": {
+    "status": "NO-GO",
+    "scope": "dense_fog / seed42 / 邻域 / 分割误报",
+    "reason": "sign FP 3x3 label20 覆盖=0；trunk 仅 3.35% 且弱于置换对照 11.69%",
+    "decision": "不跑 trunk 特供版，不扩种子，不开放 test；结论不外推到其他天气/骨干。"
+  }
+}

@@ -1,0 +1,8 @@
+﻿gate,label,status,threshold
+delta_F_ge_0.030,逐帧 ΔF ≥ +0.030,FAIL,0.03
+truck_iou_ge_ce,truck IoU ≥ 同 seed CE,FAIL,0.12258129875392564
+sign_fp_le_150,无牌帧 sign FP ≤ 150px,FAIL,150
+pred0_frac_le_1e-4,有效点 pred==0 比例 ≤ 1e-4,PASS,0.0001
+sign_recall_ge_95pct_v2b,sign 召回 ≥ V2b 95%,PASS,0.31340444516547694
+sign_iou_and_recall_gt_ce,sign IoU 与召回均高于 CE,PASS,0.05789228620207978
+simple_control_frontier,严格优于简单对照前沿,FAIL,
