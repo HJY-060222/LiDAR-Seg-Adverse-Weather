@@ -60,6 +60,8 @@ def build_features(device):
                 "seq": ff["seq"], "supported": it is not None,
                 "tp_sign": int(r["tp_sign"]), "n_valid_sup": int(r["n_valid_sup"]),
                 "fp_sign": int(r["fp_sign"]),
+                "weight": float(max(int(r["tp_sign"]), 0) +
+                                max(int(r["n_valid_sup"]) - int(r["tp_sign"]), 0)),
                 "margin_mean": float(mean_margin), "margin_max": float(max_margin),
                 "log_area": float(r["log_area"]), "dist_median": float(r["dist_median"]),
                 "n_rings": int(r["n_rings"]), "row_span": int(r["row_span"]),
