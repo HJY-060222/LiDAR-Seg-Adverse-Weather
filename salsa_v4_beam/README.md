@@ -1,5 +1,7 @@
 # salsa_v4_beam — corrected V4 pilot (v4_beam_v2_audited)
 
+[Windows 宿主机中文运行说明](运行说明.md)
+
 V2b remains frozen. This directory evaluates the V4 mechanism on dense_fog train/val only. Existing v1 outputs are historical. No command trains a segmentation backbone, student, or accesses test. Existing v1 random scores cannot support the corrected joint-stratum claim. See [HOST_AGENT.md](HOST_AGENT.md) for the mandatory execution order.
 
 ## Start with CPU-only legacy review
