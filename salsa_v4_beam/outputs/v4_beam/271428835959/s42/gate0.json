@@ -1,0 +1,18 @@
+{
+  "status": "CONTINUE",
+  "max_fp": 150,
+  "n_absent_frames": 32,
+  "blank_fp_pixels": 808,
+  "frames_with_fp": 23,
+  "unsupported_fp_pixels": 138,
+  "supported_fp_pixels": 670,
+  "required_fraction_removed": 0.982089552238806,
+  "test_access": "forbidden",
+  "input_dir": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\salsa_v4_beam\\outputs\\v4_beam\\271428835959\\s42",
+  "input_sha256": {
+    "regions.json": "4811942d02359295fdba2e8f963a8917f6adc7d7835e7b320284956a510d5221",
+    "val_cm.npz": "7ae61c42d0eb8b7485988849eed80999f0ac4b30e4e799b35a593d856a34fe12",
+    "parity.json": "fb178f703e963db3afa70f87f198261966e70127bf0d34e6c67a41e66b12a806"
+  },
+  "config_hash": "271428835959"
+}

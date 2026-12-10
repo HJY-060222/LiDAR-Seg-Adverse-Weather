@@ -1,0 +1,22 @@
+{
+  "part": "V4 parity",
+  "split": "val",
+  "n_frames": 78,
+  "seed": 42,
+  "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+  "F2": 0.33237729327236787,
+  "global": 0.3278655033249595,
+  "blank_sign_fp": {
+    "class": 19,
+    "n_absent_frames": 32,
+    "fp_pixels": 808,
+    "fp_per_absent_frame": 25.25,
+    "frames_with_fp": 23
+  },
+  "expected_F2": 0.332377,
+  "expected_global": 0.327866,
+  "expected_blank_sign_fp": 808,
+  "tol": 1e-06,
+  "test_access": "forbidden",
+  "parity_ok": true
+}

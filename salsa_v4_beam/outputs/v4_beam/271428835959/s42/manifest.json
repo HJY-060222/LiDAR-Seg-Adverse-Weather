@@ -1,0 +1,110 @@
+{
+  "part": "V4 manifest",
+  "config_hash": "271428835959",
+  "config": {
+    "version": "v4_beam_v2_audited",
+    "date": "2026-12-09",
+    "part": "方向二十三 V4 同一扫描跨束证据验证（首批：自建代码+冻结V2b先导，只 train/val）",
+    "weather": "dense_fog",
+    "seed": 42,
+    "image": {
+      "H": 64,
+      "W": 2048,
+      "NC": 20
+    },
+    "sign_class": 19,
+    "allowed_splits": [
+      "train",
+      "val"
+    ],
+    "test_access": "forbidden",
+    "model": {
+      "arm": "full_lovasz_v2b",
+      "seed": 42,
+      "relative_path": "outputs/v2b_seed42/best_full_lovasz_v2b_s42.pth",
+      "sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+      "param_count": 475060,
+      "state_dict_keys": 140
+    },
+    "split": {
+      "sha256": "7f066d0919e2fb78f41a0b4b019be9af878292a882857e4e3ff0d32f8607d72e",
+      "n_train": 403,
+      "n_val": 78,
+      "n_test": 156
+    },
+    "parity": {
+      "f2_seed42": 0.332377,
+      "global_seed42": 0.327866,
+      "blank_sign_fp_32_frames": 808,
+      "tol": 1e-06
+    },
+    "regions": {
+      "neighbor": "8-neighborhood with azimuth wrap, no row wrap",
+      "min_pixels": 1,
+      "window_expand_rows": 2,
+      "window_expand_cols": 4
+    },
+    "intervention": {
+      "distance_bins": [
+        0.0,
+        15.0,
+        35.0
+      ],
+      "n_random_repeats": 3,
+      "random_seed_salt": "v4_beam_random_v1",
+      "fp32": true,
+      "batch": 1
+    },
+    "verifier": {
+      "model": "LogisticRegression",
+      "C": 1.0,
+      "group_kfold": "sequence",
+      "threshold": "train_oof_recall_at_least_0.95_of_v2b_sign_recall",
+      "note": "验证器层折外，骨干训练内；不冒称整模型 OOF"
+    },
+    "gates": {
+      "sign_recall_floor_ratio": 0.95,
+      "blank_fp_pixels_max": 150,
+      "miou_drop_tolerance": 0.005,
+      "bootstrap_n": 10000,
+      "bootstrap_seed": 20261209,
+      "loso": true
+    },
+    "note": "all numbers above are preset/authority from frozen V2b records, not measured in V4"
+  },
+  "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+  "exp_root": "E:\\大三\\论文\\Scratch_Experiment",
+  "code_sha256": {
+    "tests/test_v4_repairs.py": "a49c3b0e9d3ab677c4aa05e02cb449ef78c859f1c0502ef9aa2145be403dd29a",
+    "review.py": "be6f0265b4ebe36ddc7115f751daf80effa4894f0a86f243b0cc64b5d0d615bf",
+    "main.py": "94f00482b5a29930000af4a9ee6c05b7b7c174794c6714c1e62a535c54df7bb5",
+    "adapter.py": "dc9ddc245fe372b086aae979ae77e404669a8d1ea6996fc7333079f5eb975ba8",
+    "regions.py": "7f580598e204da1bb7ba83e30c5f75d261818a772fe88d1ff754bb10714b0088",
+    "intervene.py": "c64089d9ba9e4a85026618830d90f1335a8613cd7fd6e9606cfbd670b97731c4",
+    "verifier.py": "ea53d0e0ce56949e28f0bcb51a47ecc8521b1adfa1e34072b9c8d5fb9d10a2a1",
+    "metrics.py": "55629a4cf2b02298a11f648a7aeb82ec3378eb630bc7dfff5ab9eb21b0d6e1d9",
+    "config.json": "a6a17fce1b8224304c559cc533abd0acea9b2912c4914b782f901272bd734f01",
+    "seal_directions21_22.py": "8f9c94e648b3861d2f934d2804699d588168ab295fe795c9b1379c5fc004d52a",
+    "tests/test_v4.py": "aac3e70455b3be1254c997245b1631af7319a717441a5f003f1992bf1dbf3761",
+    "run_v4_all.ps1": "7555a34dc0c52fbc685f144676ef6d255ca6375a812ba5fac1ce863d23a33f27"
+  },
+  "dependencies": {
+    "python": "3.13.9"
+  },
+  "test_access": "forbidden",
+  "files": [
+    "calibration.json",
+    "coverage.json",
+    "decision.md",
+    "effective_floor.json",
+    "floor_by_frame.csv",
+    "gate0.json",
+    "interventions.json",
+    "parity.json",
+    "regions.json",
+    "smoke.json",
+    "val_cm.npz",
+    "val_cm_by_arm.npz",
+    "val_report.json"
+  ]
+}

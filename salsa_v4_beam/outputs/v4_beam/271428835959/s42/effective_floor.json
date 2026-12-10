@@ -1,0 +1,12 @@
+{
+  "status": "CONTINUE",
+  "max_fp": 150,
+  "n_absent_frames": 32,
+  "blank_fp_pixels": 808,
+  "frames_with_fp": 23,
+  "unsupported_fp_pixels": 145,
+  "supported_fp_pixels": 663,
+  "required_fraction_removed": 0.9924585218702866,
+  "test_access": "forbidden",
+  "n_comparable_regions": 12810
+}

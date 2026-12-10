@@ -19,6 +19,10 @@ venv/
 *.onnx
 outputs/val_logits_full/
 
+# V4 大体积中间产物（GitHub 单文件 100MB 限制，可由代码重建）
+salsa_v4_beam/outputs/**/regions.json
+salsa_v4_beam/outputs/**/interventions.json
+
 # 操作系统文件
 .DS_Store
 Thumbs.db

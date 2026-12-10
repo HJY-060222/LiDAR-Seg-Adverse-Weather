@@ -1,0 +1,22 @@
+{
+  "part": "V4 coverage",
+  "config_hash": "271428835959",
+  "weight_sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65",
+  "by_split": {
+    "train": {
+      "n_regions": 31565,
+      "n_pixels": 120975,
+      "tp_sign": 31219,
+      "fp_sign": 20432,
+      "n_supported": 11654
+    },
+    "val": {
+      "n_regions": 3185,
+      "n_pixels": 13758,
+      "tp_sign": 4067,
+      "fp_sign": 4472,
+      "n_supported": 1481
+    }
+  },
+  "test_access": "forbidden"
+}
