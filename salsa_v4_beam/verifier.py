@@ -15,61 +15,83 @@ FEATURES = {
 }
 
 
-def _lr_fit_predict(Xtr, ytr, wtr, Xte, C=1.0):
+def _arrays(rows, name):
+    X = np.asarray([[float(r[f]) for f in FEATURES[name]] for r in rows], dtype=np.float64)
+    pos = np.asarray([r["tp_sign"] for r in rows], dtype=np.float64)
+    neg = np.asarray([r["n_valid_sup"] - r["tp_sign"] for r in rows], dtype=np.float64)
+    if not len(X) or not np.isfinite(X).all() or np.any(pos < 0) or np.any(neg < 0):
+        raise ValueError("Invalid or missing verifier features/labels")
+    return X, pos, neg
+
+
+def fit(rows, name):
     from sklearn.linear_model import LogisticRegression
-    mu = Xtr.mean(0)
-    sd = Xtr.std(0)
+    X, pos, neg = _arrays(rows, name)
+    if pos.sum() <= 0 or neg.sum() <= 0:
+        raise ValueError("Both weighted supervision classes are required")
+    mu = X.mean(0)
+    sd = X.std(0)
     sd[sd < 1e-12] = 1.0
-    a = (Xtr - mu) / sd
-    b = (Xte - mu) / sd
-    clf = LogisticRegression(C=float(C), solver="liblinear", max_iter=1000)
-    clf.fit(a, ytr, sample_weight=wtr)
-    return clf.predict_proba(b)[:, 1]
+    Z = (X - mu) / sd
+    # Split each mixed region into two identical feature vectors with point-count weights.
+    clf = LogisticRegression(C=1.0, solver="liblinear", max_iter=1000)
+    clf.fit(np.concatenate([Z[pos > 0], Z[neg > 0]]),
+            np.concatenate([np.ones((pos > 0).sum()), np.zeros((neg > 0).sum())]),
+            sample_weight=np.concatenate([pos[pos > 0], neg[neg > 0]]))
+    return dict(features=FEATURES[name], mean=mu.tolist(), scale=sd.tolist(),
+                coef=clf.coef_[0].tolist(), intercept=float(clf.intercept_[0]))
 
 
-def group_oof(rows, name, n_splits=4, seed=20261209):
-    """序列分组折外预测；rows: list[dict]（已含特征与标签权重）。"""
+def predict(state, rows):
+    X = np.asarray([[float(r[f]) for f in state["features"]] for r in rows], dtype=np.float64)
+    if not len(X):
+        return np.empty(0)
+    if not np.isfinite(X).all():
+        raise ValueError("Non-finite verifier features")
+    z = ((X - state["mean"]) / state["scale"]) @ state["coef"] + state["intercept"]
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -700, 700)))
+
+
+def choose_folds(rows):
     from sklearn.model_selection import GroupKFold
-    feats = FEATURES[name]
-    X = np.asarray([[float(r.get(f, 0.0)) for f in feats] for r in rows], dtype=np.float64)
-    y = np.asarray([int(r.get("tp_sign", 0) > 0) for r in rows], dtype=np.int64)
-    w = np.asarray([float(r["weight"]) for r in rows], dtype=np.float64)
     groups = np.asarray([r["seq"] for r in rows])
+    pos = np.asarray([r["tp_sign"] for r in rows])
+    neg = np.asarray([r["n_valid_sup"] - r["tp_sign"] for r in rows])
+    for k in range(min(5, len(set(groups))), 1, -1):
+        folds = list(GroupKFold(n_splits=k).split(pos, groups=groups))
+        if all(pos[tr].sum() > 0 and neg[tr].sum() > 0 for tr, _ in folds):
+            return folds
+    raise ValueError("CALIBRATION_UNSUPPORTED: no sequence folds with both training classes")
+
+
+def group_oof(rows, name, folds=None):
+    folds = choose_folds(rows) if folds is None else folds
     out = np.full(len(rows), np.nan, dtype=np.float64)
-    gkf = GroupKFold(n_splits=min(n_splits, len(set(groups))))
-    for tr, te in gkf.split(X, y, groups):
-        if len(set(y[tr])) < 2:
-            continue
-        out[te] = _lr_fit_predict(X[tr], y[tr], w[tr], X[te])
+    for tr, te in folds:
+        model = fit([rows[i] for i in tr], name)
+        out[te] = predict(model, [rows[i] for i in te])
+    if not np.isfinite(out).all():
+        raise ValueError("Incomplete OOF coverage")
     return out
 
 
 def fit_full_predict(rows, name, X_eval_rows):
-    feats = FEATURES[name]
-    X = np.asarray([[float(r.get(f, 0.0)) for f in feats] for r in rows], dtype=np.float64)
-    y = np.asarray([int(r.get("tp_sign", 0) > 0) for r in rows], dtype=np.int64)
-    w = np.asarray([float(r["weight"]) for r in rows], dtype=np.float64)
-    Xe = np.asarray([[float(r.get(f, 0.0)) for f in feats] for r in X_eval_rows], dtype=np.float64)
-    return _lr_fit_predict(X, y, w, Xe)
+    return predict(fit(rows, name), X_eval_rows)
 
 
-def threshold_for_recall(scores, sign_pixels, floor_ratio):
-    """在 train 折外选满足 '保留 sign 像素 >= floor_ratio × 全部 sign 像素' 的最严格阈值。
-
-    sign_pixels: 每个候选的原模型 sign TP 像素数（像素级召回权重，非候选等权）。
-    """
+def threshold_for_recall(scores, sign_pixels, floor_ratio, fallback_tp=0):
+    """All scored candidates plus guaranteed unchanged fallback candidates form the denominator."""
     s = np.asarray(scores, dtype=np.float64)
     px = np.asarray(sign_pixels, dtype=np.float64)
-    ok = np.isfinite(s) & (px > 0)
-    s, px = s[ok], px[ok]
-    if len(s) == 0 or px.sum() <= 0:
-        return None
-    target = float(floor_ratio)
-    total = px.sum()
-    # 任务单要求“满足召回门槛的最严格阈值”：从高到低扫描，返回仍能
-    # 保住 floor_ratio 像素召回的最高阈值。低到高会返回最宽松阈值，属错误。
-    cand = sorted(set(s.tolist()), reverse=True)
-    for t in cand:
-        if px[s >= t].sum() / total >= target:
+    if s.shape != px.shape or not np.isfinite(s).all() or np.any(px < 0) or fallback_tp < 0:
+        raise ValueError("Incomplete scores or invalid TP counts")
+    total = float(px.sum() + fallback_tp)
+    if total <= 0:
+        raise ValueError("No original sign TP")
+    # Scores are probabilities: threshold 2 rejects every scored candidate.
+    if fallback_tp / total >= floor_ratio:
+        return 2.0
+    for t in sorted(set(s.tolist()), reverse=True):
+        if (fallback_tp + px[s >= t].sum()) / total >= floor_ratio:
             return float(t)
-    return float(s.min())
+    raise ValueError("No feasible threshold")

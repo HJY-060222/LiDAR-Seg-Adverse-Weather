@@ -91,6 +91,23 @@ def read_frame(root, weather, frame_id):
     return x, y, m, ring
 
 
+def check_ring_contract(root, weather, frame_id):
+    """Verify the winner-point indices against the original sensor ring values."""
+    cache = os.path.join(root,"02_processed","rangeview",weather,frame_id+".npz")
+    raw_root = os.environ.get("STF_RAW_ROOT", os.path.join(root,"01_data","SemanticSTF"))
+    raw = os.path.join(raw_root,weather,"velodyne",frame_id+".bin")
+    with np.load(cache,allow_pickle=False) as z:
+        mask=np.asarray(z["mask"],dtype=bool)
+        ix=np.asarray(z["point_idx"],dtype=np.int64)[mask]
+    points=np.fromfile(raw,dtype=np.float32).reshape(-1,5)
+    if np.any(ix<0) or np.any(ix>=len(points)):
+        raise ValueError("Winner index outside raw frame")
+    rr=np.nonzero(mask)[0]
+    if not np.array_equal(points[ix,4],H-1-rr):
+        raise ValueError(f"Raw ring disagrees with projected row: {frame_id}")
+    return dict(frame_id=frame_id,checked_points=len(ix),passed=True)
+
+
 def load_model(root, cfg, device):
     """严格加载冻结 V2b seed42 权重；返回 eval 模型与实测 SHA。"""
     added = _SALSA2 not in sys.path

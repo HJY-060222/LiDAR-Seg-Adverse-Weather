@@ -1,5 +1,5 @@
 {
-  "version": "v4_beam_v1",
+  "version": "v4_beam_v2_audited",
   "date": "2026-12-09",
   "part": "方向二十三 V4 同一扫描跨束证据验证（首批：自建代码+冻结V2b先导，只 train/val）",
   "weather": "dense_fog",

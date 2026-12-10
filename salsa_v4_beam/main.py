@@ -10,6 +10,7 @@ import csv
 import time
 import argparse
 import hashlib
+import tempfile
 
 import numpy as np
 
@@ -21,6 +22,7 @@ import metrics as M
 import regions as R
 import intervene as I
 import verifier as V
+import review as Q
 
 H, W, NC = 64, 2048, 20
 
@@ -37,11 +39,15 @@ def out_root(args):
 
 def jdump(path, obj):
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-    if os.path.exists(path):
-        os.remove(path)
-    with open(path, "w", encoding="utf-8") as f:
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=os.path.dirname(os.path.abspath(path)), delete=False) as f:
+        tmp = f.name
         json.dump(obj, f, ensure_ascii=False, indent=2, allow_nan=False)
         f.write("\n")
+    try:
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
 
 
 def jload(path):
@@ -70,12 +76,16 @@ def cmd_smoke(args):
     root = A.exp_root(getattr(args, "exp_root", None))
     tr = A.frame_ids(root, "dense_fog", "train", cfg["split"]["sha256"])
     va = A.frame_ids(root, "dense_fog", "val", cfg["split"]["sha256"])
+    if set(tr)&set(va) or len(tr)!=cfg["split"]["n_train"] or len(va)!=cfg["split"]["n_val"]:
+        raise ValueError("Unexpected split population")
+    ring_checks=[A.check_ring_contract(root,"dense_fog",fid) for fid in (tr[0],va[0])]
     res = {
+        "ring_checks": ring_checks,
         "part": "V4 smoke", "config_hash": ch, "device": dev,
         "n_train": len(tr), "n_val": len(va),
         "frame_overlap_train_val": sorted(set(tr) & set(va)),
         "seq_overlap_train_val": sorted({A.seq_of(x) for x in tr} & {A.seq_of(x) for x in va}),
-        "clean_val_frames": sorted(set(va) - set(tr)),
+        "clean_val_frames": sorted(x for x in va if A.seq_of(x) not in {A.seq_of(t) for t in tr}),
         "test_access": "forbidden",
     }
     jdump(os.path.join(d, "smoke.json"), res)
@@ -100,6 +110,9 @@ def cmd_parity(args):
         pred = lg.argmax(0).astype(np.int64)
         cms.append(A.valid_cm(A.raw_cm(pred, y, m)))
     cms = np.stack(cms)
+    if args.split == "val" and len(ids) == cfg["split"]["n_val"]:
+        np.savez_compressed(os.path.join(d, "val_cm.npz"), cm=cms, ids=np.asarray(ids),
+                            seq=np.asarray([A.seq_of(i) for i in ids]))
     f2 = M.f2_frame(cms).mean()
     gm = M.global_miou(cms.sum(0))
     bl = M.blank_fp_from_cm_stack(cms, 19)
@@ -115,7 +128,8 @@ def cmd_parity(args):
         rec["parity_ok"] = bool(
             abs(f2 - rec["expected_F2"]) <= cfg["parity"]["tol"] and
             abs(gm - rec["expected_global"]) <= cfg["parity"]["tol"] and
-            bl["fp_pixels"] == rec["expected_blank_sign_fp"]
+            bl["fp_pixels"] == rec["expected_blank_sign_fp"] and
+            bl["n_absent_frames"] == 32 and bl["frames_with_fp"] == 23
         )
     else:
         rec["parity_ok"] = None
@@ -133,6 +147,8 @@ def _v2b_out():
 # ---------------------------------------------------------------- extract
 def cmd_extract(args):
     check_split_only(args.splits)
+    if set(args.splits)!={"train","val"} or args.limit is not None:
+        raise ValueError("Corrected extract requires the full train/val population")
     dev = get_device(args)
     d, cfg, ch = out_root(args)
     root = A.exp_root(getattr(args, "exp_root", None))
@@ -151,11 +167,21 @@ def cmd_extract(args):
                 win = r.pop("window")   # 存线性索引，避免 probe 重算错位
                 r["window_lin"] = np.flatnonzero(win.ravel()).tolist()
                 # verifier.FEATURES 使用 dist_median；旧名 range_median 会使该特征恒为 0。
-                r["dist_median"] = float(np.median(x[0][win])) if win.any() else 0.0
-                wr, wc = np.nonzero(win)
-                r["row_span"] = int(np.ptp(wr)) if len(wr) else 0
-                r["col_span"] = int(np.ptp(wc)) if len(wc) else 0
+                ix = np.asarray(r["region_lin"], dtype=np.int64)
+                rr, cc = np.unravel_index(ix, (H,W))
+                orig = lg.reshape(NC,-1)[:,ix]
+                other = orig[:19].argmax(0)
+                margin = orig[19] - orig[other, np.arange(len(ix))]
+                r["margin_mean"] = float(margin.mean())
+                r["margin_max"] = float(margin.max())
+                r["dist_median"] = float(np.median(x[0].ravel()[ix]))
+                r["row_span"] = int(np.ptp(rr))
+                cols = np.unique(cc)
+                r["col_span"] = int(W - np.diff(np.r_[cols, cols[0]+W]).max())
                 r["log_area"] = float(np.log1p(r["n_echo"]))
+                target = y.ravel()[ix]
+                valid = (target > 0) & (target < NC)
+                r["fallback_cm"] = np.bincount(other[valid]*NC+target[valid], minlength=NC*NC).reshape(NC,NC).tolist()
             records.extend(recs)
     cov = {}
     for split in args.splits:
@@ -170,12 +196,7 @@ def cmd_extract(args):
     jdump(os.path.join(d, "coverage.json"), {"part": "V4 coverage", "config_hash": ch,
           "weight_sha256": wsha, "by_split": cov, "test_access": "forbidden"})
     slim = [{k: v for k, v in r.items() if k != "window"} for r in records]
-    jdump(os.path.join(d, "regions.json"), {"n": len(slim), "records": slim})
-    # oracle：无支持 FP 地板（只读汇总，不做逐点理想回退的过度外推）
-    oracle = {"part": "V4 oracle upper bound (pessimistic floor)",
-              "unsupported_fp_total": sum(r["fp_sign"] for r in records if not r["both_sides_supported"]),
-              "note": "理想逐点选择过于乐观；本项只记无双侧支持的 sign FP 地板"}
-    jdump(os.path.join(d, "oracle.json"), oracle)
+    jdump(os.path.join(d, "regions.json"), {"n": len(slim), "records": slim, "weight_sha256": wsha, "config_hash": ch})
     print(json.dumps({"regions": len(records), "coverage": cov}, ensure_ascii=False))
     return records
 
@@ -185,22 +206,69 @@ def _load_regions(d):
 
 
 # ---------------------------------------------------------------- probe
-def cmd_probe(args):
-    dev = get_device(args)
+def cmd_audit_floor(args):
     d, cfg, ch = out_root(args)
-    root = A.exp_root(getattr(args, "exp_root", None))
-    model, wsha = A.load_model(root, cfg, dev)
-    regions = _load_regions(d)
+    src = os.path.abspath(args.input_dir) if args.input_dir else d
+    # Legacy audit always writes to corrected output directory, never to source.
+    if args.input_dir and src == os.path.abspath(d):
+        raise ValueError("Audit input and output must differ")
+    root = A.exp_root(args.exp_root)
+    ids_ref = A.frame_ids(root, "dense_fog", "val", cfg["split"]["sha256"])
+    rec = jload(os.path.join(src, "regions.json"))
+    parity = jload(os.path.join(src, "parity.json"))
+    if not parity["parity_ok"] or parity["weight_sha256"] != cfg["model"]["sha256"]:
+        raise ValueError("Wrong input checkpoint or parity not passed")
+    if rec.get("weight_sha256", parity["weight_sha256"]) != cfg["model"]["sha256"]:
+        raise ValueError("Candidate checkpoint mismatch")
+    with np.load(os.path.join(src,"val_cm.npz"), allow_pickle=False) as z:
+        ids, cms = z["ids"], z["cm"]
+        if set(ids) != set(ids_ref):
+            raise ValueError("Validation split mismatch")
+        valid = M._valid_stack(cms)
+        if (abs(float(M.f2_frame(valid).mean())-parity["F2"])>cfg["parity"]["tol"] or
+                abs(M.global_miou(valid.sum(0))-parity["global"])>cfg["parity"]["tol"]):
+            raise ValueError("Validation CM does not reproduce parity scores")
+    result, rows = Q.audit_floor(rec["records"], cms, ids, cfg["gates"]["blank_fp_pixels_max"],
+                                expected_blank=32, expected_fp=808, expected_triggers=23)
+    result["input_dir"] = src
+    result["input_sha256"] = {f:A.sha256(os.path.join(src,f)) for f in ("regions.json","val_cm.npz","parity.json")}
+    result["config_hash"] = ch
+    if src != d:
+        result["legacy_source_without_region_provenance"] = "weight_sha256" not in rec
+    jdump(os.path.join(d, "gate0.json"), result)
+    with open(os.path.join(d, "floor_by_frame.csv"), "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    jdump(os.path.join(d,"decision.md"), dict(status=result["status"] if result["status"]=="COVERAGE_LIMIT" else "INCONCLUSIVE",test_access="forbidden"))
+    print(json.dumps(dict(output_dir=d, **result), ensure_ascii=False))
+    return result
+
+
+def require_gate(d):
+    gate = jload(os.path.join(d,"gate0.json"))
+    if gate["status"] != "CONTINUE" or os.path.abspath(gate["input_dir"]) != os.path.abspath(d):
+        raise ValueError("Current corrected run has no passing coverage gate")
+    for f, h in gate["input_sha256"].items():
+        if A.sha256(os.path.join(d,f)) != h:
+            raise ValueError(f"Gate source changed: {f}")
+    return gate
+
+
+def cmd_probe(args):
     if args.phase == "coverage":
-        jdump(os.path.join(d, "probe_coverage.json"), {
-            "part": "V4 probe coverage", "n_regions": len(regions),
-            "supported": sum(1 for r in regions if r["both_sides_supported"]),
-            "note": "Gate0 须先完成 parity；本命令只汇总，不做昂贵前向"})
-        print(json.dumps({"phase": "coverage", "n": len(regions)}, ensure_ascii=False))
-        return
+        return cmd_audit_floor(args)
     if args.phase != "interventions":
         raise ValueError(f"unknown phase {args.phase}")
     check_split_only(args.splits)
+    dev = get_device(args)
+    d, cfg, ch = out_root(args)
+    require_gate(d)
+    if set(args.splits)!={"train","val"} or args.limit is not None:
+        raise ValueError("Corrected interventions require full train/val")
+    root = A.exp_root(args.exp_root)
+    model, wsha = A.load_model(root, cfg, dev)
+    regions = _load_regions(d)
     bins = cfg["intervention"]["distance_bins"]
     salt = cfg["intervention"]["random_seed_salt"]
     out = []
@@ -223,6 +291,7 @@ def cmd_probe(args):
         if fid not in frame_cache:
             fx, fy, fm, fring = A.read_frame(root, "dense_fog", fid)
             flg = A.forward_logits(model, fx, dev)
+            frame_cache.clear()
             frame_cache[fid] = (fx, fy, fm, fring, flg)
         x, y, m, ring, lg0 = frame_cache[fid]
         # 直接用 extract 落盘的线性索引还原，避免重算连通域导致候选错位
@@ -232,12 +301,11 @@ def cmd_probe(args):
         win.ravel()[np.asarray(r["window_lin"], dtype=np.int64)] = True
         views = I.make_views(x, m, ring, win, reg_mask)
         if views is None:
-            out.append({"region_id": r["region_id"], "status": "unsupported",
-                        "frame_id": fid, "seq": A.seq_of(fid)})
-            continue
+            raise ValueError(f"Supported candidate has no two views: {fid}/{r['region_id']}")
         buckets = I.distance_buckets(x[0], bins)
         row = {"region_id": r["region_id"], "frame_id": fid, "seq": A.seq_of(fid),
-               "status": "ok", "split": r["split"], "supported": True}
+               "status": "ok", "split": r["split"], "supported": True,
+               "region_lin": r["region_lin"], "window_lin": r["window_lin"]}
         for direction, key in (("odd_deleted", "a"), ("even_deleted", "b")):
             vx, vm = views[f"view_{key}"]
             lgv = A.forward_logits(model, vx, dev)
@@ -246,136 +314,189 @@ def cmd_probe(args):
             row[f"{direction}_interv_margin"] = I.margin_stats(lgv, q, 19)
             row[f"{direction}_n_delete"] = int(views[f"del_{key}"].sum())
             n_rep = int(cfg["intervention"]["n_random_repeats"])
-            rep_margins, rep_ov, rep_deg, rep_n = [], [], [], []
+            rep_margins, rep_win, rep_ov, rep_deg, rep_n = [], [], [], [], []
             for rep in range(n_rep):
                 rnd_d, ov, deg = I.matched_random_delete(
                     x[0], m, q, views[f"del_{key}"], buckets,
-                    I.stable_seed(fid, r["region_id"], direction, rep, salt), win)
+                    I.stable_seed(fid, r["region_id"], direction, rep, salt), win, region_mask=reg_mask)
                 vxr = np.asarray(x, dtype=np.float32).copy()
                 vxr[:, rnd_d] = 0.0
                 # 随机对照读出同一 Q：Q 未被删；W 外不变
                 lgr = A.forward_logits(model, vxr, dev)
                 sm = I.margin_stats(lgr, q, 19)
-                rep_margins.append(sm["mean"] if sm else 0.0)
+                if sm is None:
+                    raise ValueError("Missing anchors in random control")
+                rep_margins.append(sm["mean"])
+                rep_win.append(sm["win_frac"])
                 rep_ov.append(ov); rep_deg.append(deg); rep_n.append(int(rnd_d.sum()))
             # 重复均值；不可挑最差的一次
             row[f"{direction}_random_margin"] = {"mean": float(np.mean(rep_margins)),
-                                                  "win_frac": None, "n": int(q.sum())}
+                                                  "win_frac": float(np.mean(rep_win)), "n": int(q.sum())}
             row[f"{direction}_random_overlap"] = float(np.mean(rep_ov))
             row[f"{direction}_random_degenerate"] = any(rep_deg)
             row[f"{direction}_n_random_delete"] = float(np.mean(rep_n))
             row[f"{direction}_n_random_repeats"] = n_rep
+            row[f"{direction}_random_degenerate_repeats"] = [bool(x) for x in rep_deg]
+            row[f"{direction}_random_replicates"] = [dict(mean=float(v),win_frac=float(w),overlap=int(o),degenerate=bool(g),n_delete=int(n)) for v,w,o,g,n in zip(rep_margins,rep_win,rep_ov,rep_deg,rep_n)]
         out.append(row)
     jdump(os.path.join(d, "interventions.json"), {"part": "V4 interventions",
           "n": len(out), "n_skipped_unsupported": n_skipped,
           "seconds": float(time.time() - t0), "weight_sha256": wsha,
-          "rows": out})
+          "regions_sha256": A.sha256(os.path.join(d,"regions.json")),
+          "control_version": "joint_region_distance_v2", "rows": out})
     print(json.dumps({"interventions": len(out), "skipped_unsupported": n_skipped,
                       "seconds": round(time.time() - t0, 2)}, ensure_ascii=False))
     return out
 
 
 # ---------------------------------------------------------------- fit-verifier
+def load_verified_features(d,cfg):
+    regions = _load_regions(d)
+    inter = jload(os.path.join(d,"interventions.json"))
+    if (inter["control_version"] != "joint_region_distance_v2" or
+        inter["weight_sha256"] != cfg["model"]["sha256"] or
+        inter["regions_sha256"] != A.sha256(os.path.join(d,"regions.json"))):
+        raise ValueError("Unsupported/stale intervention cache")
+    return regions, Q.add_features(regions, inter["rows"])
+
+
 def cmd_fit_verifier(args):
-    d, cfg, ch = out_root(args)
-    regions = [r for r in _load_regions(d) if r["split"] == "train"]
-    inter = jload(os.path.join(d, "interventions.json"))["rows"] if os.path.isfile(os.path.join(d, "interventions.json")) else []
-    imap = {r["region_id"]: r for r in inter if r.get("status") == "ok"}
-    for r in regions:
-        it = imap.get(r["region_id"], {})
-        om = it.get("odd_deleted_orig_margin") or {}
-        im = it.get("odd_deleted_interv_margin") or {}
-        rm = it.get("odd_deleted_random_margin") or {}
-        # 奇偶对称合并：均值、较小值、两者绝对差（避免奇偶编号成捷径）
-        oa = it.get("odd_deleted_interv_margin") or {}
-        ea = it.get("even_deleted_interv_margin") or {}
-        oo = it.get("odd_deleted_orig_margin") or {}
-        eo = it.get("even_deleted_orig_margin") or {}
-        ro = it.get("odd_deleted_random_margin") or {}
-        re_ = it.get("even_deleted_random_margin") or {}
-        d_odd = (oa.get("mean", 0.0) - oo.get("mean", 0.0))
-        d_even = (ea.get("mean", 0.0) - eo.get("mean", 0.0))
-        beam_mean = (d_odd + d_even) / 2.0
-        rnd_odd = ro.get("mean", 0.0) - oo.get("mean", 0.0)
-        rnd_even = re_.get("mean", 0.0) - eo.get("mean", 0.0)
-        rnd_mean = (rnd_odd + rnd_even) / 2.0
-        r["margin_mean"] = (oo.get("mean", 0.0) + eo.get("mean", 0.0)) / 2.0
-        r["margin_max"] = max(oo.get("mean", 0.0), eo.get("mean", 0.0))
-        r["beam_delta_mean"] = beam_mean
-        r["beam_delta_min"] = min(d_odd, d_even)
-        r["beam_absdiff"] = abs(d_odd - d_even)
-        r["rnd_delta_mean"] = rnd_mean
-        r["rnd_delta_min"] = min(rnd_odd, rnd_even)
-        r["rnd_absdiff"] = abs(rnd_odd - rnd_even)
+    if args.split != "train":
+        raise ValueError("Verifier only fits train")
+    d,cfg,_ = out_root(args)
+    require_gate(d)
+    regions, rows = load_verified_features(d,cfg)
+    # Any degenerate comparison must retain its original prediction in all arms.
+    scored_keys={Q.key(r) for r in rows}
+    with np.load(os.path.join(d,"val_cm.npz"),allow_pickle=False) as z:
+        effective, _ = Q.audit_floor([dict(r,both_sides_supported=Q.key(r) in scored_keys) for r in regions],
+                                     z["cm"],z["ids"],cfg["gates"]["blank_fp_pixels_max"],
+                                     expected_blank=32,expected_fp=808,expected_triggers=23)
+    effective["n_comparable_regions"] = len(rows)
+    jdump(os.path.join(d,"effective_floor.json"),effective)
+    if effective["status"]=="COVERAGE_LIMIT":
+        jdump(os.path.join(d,"calibration.json"),dict(status="COVERAGE_LIMIT",test_access="forbidden"))
+        return
+    tr = [r for r in rows if r["split"]=="train" and r["n_valid_sup"]>0]
+    for r in tr:
         r["seq"] = A.seq_of(r["frame_id"])
-        npos, nneg = int(r["tp_sign"]), int(r["n_valid_sup"] - r["tp_sign"])
-        r["weight"] = float(max(npos, 0) + max(nneg, 0))
-    fit_rows = [r for r in regions if r["n_valid_sup"] > 0]
-    oof = {}
-    for name in V.FEATURES:
-        oof[name] = V.group_oof(fit_rows, name)
-    # 原模型 sign 召回必须由归档 V2b val CM 真实计算，禁止占位常数。
-    acm = np.load(os.path.join(_v2b_out(), "v2b_seed42", "val_cm_full_lovasz_v2b_s42.npz"))
-    vcm = A.valid_cm(acm["cm"])
-    base_recall = M.sign_recall_from_cm_stack(vcm, 19)["recall"]
-    if base_recall is None:
-        raise RuntimeError("no V2b sign GT in archived val CM")
-    sign_px = [float(r.get("tp_sign", 0)) for r in fit_rows]
-    thr = {}
-    for name in V.FEATURES:
-        thr[name] = V.threshold_for_recall(oof[name], sign_px,
-                                           cfg["gates"]["sign_recall_floor_ratio"])
-    jdump(os.path.join(d, "calibration.json"), {"part": "V4 calibration",
-          "n_fit_rows": len(fit_rows), "features": V.FEATURES,
-          "thresholds": thr, "base_recall_from_archived_cm": base_recall,
-          "note": "验证器层折外，骨干训练内；阈值只用 train OOF，按候选内 sign TP 像素保留≥95%选取；部署只回退原 sign 点、不新增 TP，故等价于保住 V2b sign 召回的95%",
-          "test_access": "forbidden"})
-    print(json.dumps({"fit_rows": len(fit_rows), "thresholds": thr}, ensure_ascii=False))
+    total = sum(r["tp_sign"] for r in regions if r["split"]=="train")
+    tp = np.asarray([r["tp_sign"] for r in tr])
+    fallback = total - int(tp.sum())
+    try:
+        folds = V.choose_folds(tr)
+        states = {}
+        scores = {}
+        for name in V.FEATURES:
+            oof = V.group_oof(tr,name,folds)
+            threshold = V.threshold_for_recall(oof,tp,cfg["gates"]["sign_recall_floor_ratio"],fallback)
+            states[name] = dict(model=V.fit(tr,name),threshold=threshold,
+                                oof_retention=float((fallback+tp[oof>=threshold].sum())/total))
+            scores[name] = oof.tolist()
+    except ValueError as error:
+        jdump(os.path.join(d,"calibration.json"),dict(status="CALIBRATION_UNSUPPORTED",reason=str(error),
+                                                     test_access="forbidden"))
+        return
+    jdump(os.path.join(d,"calibration.json"),dict(status="OK",n_fit_rows=len(tr),total_train_tp=total,
+               fallback_tp=fallback,scored_tp=int(tp.sum()),models=states,
+               rng_note="verifier OOF; backbone train-in",folds=[
+                   dict(train=sorted({tr[i]["seq"] for i in a}),held_out=sorted({tr[i]["seq"] for i in b}),
+                        n_held=len(b)) for a,b in folds],
+               keys=[Q.key(r) for r in tr],oof_scores=scores,
+               regions_sha256=A.sha256(os.path.join(d,"regions.json")),
+               interventions_sha256=A.sha256(os.path.join(d,"interventions.json")),
+               test_access="forbidden"))
 
 
-# ---------------------------------------------------------------- val-report
 def cmd_val_report(args):
-    d, cfg, ch = out_root(args)
-    root = A.exp_root(getattr(args, "exp_root", None))
-    dev = get_device(args)
-    # val 全帧 CM（V2b 基线，冻结前向一次）
-    ids = A.frame_ids(root, "dense_fog", "val", cfg["split"]["sha256"])
-    model, wsha = A.load_model(root, cfg, dev)
-    cms = []
-    for fid in ids:
-        x, y, m, ring = A.read_frame(root, "dense_fog", fid)
-        pred = A.forward_logits(model, x, dev).argmax(0).astype(np.int64)
-        cms.append(A.valid_cm(A.raw_cm(pred, y, m)))
-    cms = np.stack(cms)
-    # Windows 下该 npz 可能被外部索引器短暂占用；先写临时文件再原子替换。
-    cm_target = os.path.join(d, "val_cm.npz")
-    cm_tmp = os.path.join(d, "val_cm.tmp.npz")  # numpy 会保证 .npz 后缀
-    np.savez_compressed(cm_tmp, cm=cms, ids=np.asarray(ids),
-                        seq=np.asarray([A.seq_of(i) for i in ids]))
-    os.replace(cm_tmp, cm_target)
-    base = {"F2": float(M.f2_frame(cms).mean()), "global": M.global_miou(cms.sum(0)),
-            "blank_sign_fp": M.blank_fp_from_cm_stack(cms, 19),
-            "sign_recall": M.sign_recall_from_cm_stack(cms, 19),
-            "truck_iou": M.per_class_iou(cms.sum(0))[16]}
-    # 首批只做冻结先导：这里只出基线，不执行部署回退工作点（阶段二设计预留）。
-    cal = jload(os.path.join(d, "calibration.json")) if os.path.isfile(os.path.join(d, "calibration.json")) else {"thresholds": {}}
-    report = {"part": "V4 val report", "baseline": base, "weight_sha256": wsha,
-              "thresholds": cal.get("thresholds", {}),
-              "operating_points": [],
-              "note": "首批只产基线；三臂部署操作点为阶段二预留，未执行。若执行，回退只影响原 sign 点并精确整数重算所有类",
-              "test_access": "forbidden"}
-    jdump(os.path.join(d, "val_report.json"), report)
-    print(json.dumps({"F2": round(base["F2"], 6), "global": round(base["global"], 6),
-                      "blank_fp": base["blank_sign_fp"]["fp_pixels"]}, ensure_ascii=False))
-    return report
+    if args.split != "val":
+        raise ValueError("Only val report supported")
+    d,cfg,_ = out_root(args)
+    require_gate(d)
+    cal = jload(os.path.join(d,"calibration.json"))
+    if cal["status"] != "OK":
+        jdump(os.path.join(d,"val_report.json"),dict(status=cal["status"],test_access="forbidden"))
+        return
+    regions, rows = load_verified_features(d,cfg)
+    for name in ("regions","interventions"):
+        if cal[name+"_sha256"] != A.sha256(os.path.join(d,name+".json")):
+            raise ValueError("Calibration inputs changed")
+    rows = [r for r in rows if r["split"]=="val"]
+    with np.load(os.path.join(d,"val_cm.npz"),allow_pickle=False) as z:
+        base,ids,seq=z["cm"].astype(np.int64),z["ids"],z["seq"]
+    baseline=Q.measure(base)
+    points={}
+    cm_arms={"V2b":base}
+    scores={}
+    for name,entry in cal["models"].items():
+        score=V.predict(entry["model"],rows)
+        scores[name]=score
+        cm=Q.apply_rejections(base,ids,rows,score,entry["threshold"])
+        cm_arms[name]=cm
+        points[name]=dict(threshold=entry["threshold"],**Q.measure(cm))
+    beam=points["Beam"]
+    gates=cfg["gates"]
+    target=beam["sign_recall"]
+    # Descriptive frontier: exact attainable thresholds using candidate TP/FP counts.
+    # No val threshold is used for the deployed frozen operating point.
+    original_tp=int(base[:,19,19].sum())
+    blank={str(fid) for fid,cm in zip(ids,base) if cm[:,19].sum()==0}
+    frontier={}
+    for name,score in scores.items():
+        order=np.argsort(score)
+        tp=original_tp
+        fp=baseline["blank_sign_fp"]["fp_pixels"]
+        best=dict(fp_pixels=fp,recall=baseline["sign_recall"],threshold=0.0)
+        j=0
+        gt=int(base[:,:,19].sum())
+        while j<len(order):
+            k=j+1
+            while k<len(order) and score[order[k]]==score[order[j]]:
+                k+=1
+            for i in order[j:k]:
+                r=rows[i]
+                tp-=r["tp_sign"]
+                if r["frame_id"] in blank:
+                    fp-=r["fp_sign"]
+            recall=tp/gt
+            if recall>=target and fp<=best["fp_pixels"]:
+                best=dict(fp_pixels=int(fp),recall=recall,threshold=float(np.nextafter(score[order[j]],np.inf)))
+            j=k
+        frontier[name]=best
+    ci={name:Q.sequence_ci(cm_arms["Beam"],cm_arms[name],seq) for name in ("Base","Random")}
+    good=(beam["sign_recall"] >= gates["sign_recall_floor_ratio"]*baseline["sign_recall"]
+          and beam["blank_sign_fp"]["fp_pixels"] <= gates["blank_fp_pixels_max"]
+          and all(beam[k]>=baseline[k]-gates["miou_drop_tolerance"] for k in ("F2","global_miou")))
+    better=all(beam["blank_sign_fp"]["fp_pixels"]<frontier[n]["fp_pixels"] for n in ("Base","Random"))
+    # LOSO: check absolute FP-rate advantage on the same remaining blank frames.
+    loso={}
+    for n in ("Base","Random"):
+        loo=[]
+        for group in sorted(set(seq)):
+            keep=seq!=group
+            bb=Q.measure(cm_arms["Beam"][keep])
+            cc=Q.measure(cm_arms[n][keep])
+            if bb["blank_sign_fp"]["n_absent_frames"]:
+                loo.append(dict(seq=str(group),fp_delta=bb["blank_sign_fp"]["fp_pixels"]-cc["blank_sign_fp"]["fp_pixels"],
+                                recall_delta=bb["sign_recall"]-cc["sign_recall"] if bb["sign_recall"] is not None else None))
+        loso[n]=loo
+    stable=all(ci[n]["fp_per_blank_frame"]["ci95"] is not None and
+               ci[n]["fp_per_blank_frame"]["ci95"][1]<0 and
+               points[n]["sign_recall"]<=beam["sign_recall"]+1e-12 and
+               all(row["fp_delta"]<=0 for row in loso[n]) for n in ("Base","Random"))
+    status="NO_GO" if not(good and better) else ("GO_TO_FROZEN_REPLICATION" if stable else "INCONCLUSIVE")
+    np.savez_compressed(os.path.join(d,"val_cm_by_arm.npz"),ids=ids,seq=seq,**cm_arms)
+    jdump(os.path.join(d,"val_report.json"),dict(status=status,baseline=baseline,operating_points=points,
+             frontier_at_beam_recall=frontier,sequence_CI=ci,loso=loso,all_hard_gates=bool(good),
+             strict_better_frontier=bool(better),seq_stable=bool(stable),test_access="forbidden"))
 
 
 # ---------------------------------------------------------------- pack
 def cmd_pack(args):
     d, cfg, ch = out_root(args)
     root = A.exp_root(getattr(args, "exp_root", None))
-    model, wsha = A.load_model(root, cfg, "cpu")
-    code_files = ["main.py", "adapter.py", "regions.py", "intervene.py",
+    wsha = cfg["model"]["sha256"]
+    code_files = ["tests/test_v4_repairs.py", "review.py", "main.py", "adapter.py", "regions.py", "intervene.py",
                   "verifier.py", "metrics.py", "config.json",
                   "seal_directions21_22.py", "tests/test_v4.py", "run_v4_all.ps1"]
     code_sha = {f: A.sha256(os.path.join(HERE, f)) for f in code_files}
@@ -386,16 +507,20 @@ def cmd_pack(args):
           "test_access": "forbidden",
           "files": sorted(os.listdir(d))}
     jdump(os.path.join(d, "manifest.json"), mf)
-    decision = {"part": "V4 decision", "status": "INCONCLUSIVE",
-                "reason": "首批仅自建代码+冻结先导；未取得足以判定真实束有效的完整证据",
-                "note": "阶段二只写设计预留，不由此 runner 自动执行",
-                "test_access": "forbidden"}
+    gate=jload(os.path.join(d,"gate0.json"))
+    status=gate["status"]
+    if status=="CONTINUE":
+        report_path=os.path.join(d,"val_report.json")
+        status=jload(report_path)["status"] if os.path.isfile(report_path) else "INCONCLUSIVE"
+    decision=dict(part="V4 decision", status=status, test_access="forbidden",
+                  note="No automatic student training or test.")
     jdump(os.path.join(d, "decision.md"), decision)
     print(json.dumps({"packed": d, "status": decision["status"]}, ensure_ascii=False))
 
 
 COMMANDS = {
     "smoke": cmd_smoke, "parity": cmd_parity, "extract": cmd_extract,
+    "audit-floor": cmd_audit_floor,
     "probe": cmd_probe, "fit-verifier": cmd_fit_verifier,
     "val-report": cmd_val_report, "pack": cmd_pack,
 }
@@ -406,6 +531,7 @@ def main(argv=None):
     ap.add_argument("command", choices=sorted(COMMANDS))
     ap.add_argument("--config", default=None)
     ap.add_argument("--exp-root", default=None)
+    ap.add_argument("--input-dir", default=None)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--split", default="val")
     ap.add_argument("--splits", nargs="+", default=["train", "val"])
@@ -415,7 +541,16 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.seed != 42:
         raise ValueError("V4 v1 only seed 42")
-    COMMANDS[args.command](args)
+    check_split_only([args.split, *args.splits])
+    try:
+        COMMANDS[args.command](args)
+    except (ValueError, KeyError, OSError) as error:
+        if args.command == "audit-floor":
+            d, _, _ = out_root(args)
+            result = dict(status="AUDIT_BLOCKED", reason=str(error), test_access="forbidden")
+            jdump(os.path.join(d,"gate0.json"),result)
+            jdump(os.path.join(d,"decision.md"),result)
+        raise
 
 
 if __name__ == "__main__":

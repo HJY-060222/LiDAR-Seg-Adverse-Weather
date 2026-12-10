@@ -54,10 +54,10 @@ def distance_buckets(rv_range, bins):
     return b.reshape(rv_range.shape)
 
 
-def matched_random_delete(rv_range, echo, anchors, del_true, buckets, seed, allow_mask=None):
+def matched_random_delete(rv_range, echo, anchors, del_true, buckets, seed, allow_mask=None, *, region_mask=None):
     """真实删点按距离桶等量随机删（不删 anchor）；返回 (mask, overlap, degenerate)。
 
-    allow_mask 限定候选池（通常为 W）；若某桶无可替换位置，该桶跳过并标 degenerate。
+    allow_mask 限定候选池（通常为 W）；region_mask 使距离桶进一步区分候选内外。
     """
     rng = np.random.default_rng(int(seed))
     pool = echo & (~anchors)
@@ -66,14 +66,18 @@ def matched_random_delete(rv_range, echo, anchors, del_true, buckets, seed, allo
     out = np.zeros_like(echo)
     overlap = 0
     degenerate = False
-    for b in np.unique(buckets[del_true]):
-        need = int((del_true & (buckets == b)).sum())
-        cand = np.flatnonzero(pool & (buckets == b))
+    if np.any(del_true & ~pool):
+        raise ValueError("True deletion must be inside the allowed non-anchor echo pool")
+    region = np.zeros_like(echo) if region_mask is None else np.asarray(region_mask, dtype=bool)
+    # Joint strata: candidate interior and exterior, then distance.
+    strata = 2 * buckets + region.astype(np.int64)
+    for b in np.unique(strata[del_true]):
+        need = int((del_true & (strata == b)).sum())
+        cand = np.flatnonzero(pool & (strata == b))
         if need <= 0:
             continue
         if len(cand) < need:
-            degenerate = True
-            need = len(cand)
+            raise ValueError("Matched random control has insufficient candidates")
         if need == 0:
             continue
         pick = rng.choice(cand, size=need, replace=False)
