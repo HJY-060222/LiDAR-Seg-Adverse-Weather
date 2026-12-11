@@ -5,7 +5,7 @@
 # This file is kept pure ASCII for PowerShell 5.1 (no UTF-8 BOM parsing issues).
 
 param(
-    [string]$Only = "",
+    [string[]]$Only = @(),
     [string]$Python = "D:\Compiler\Anaconda\APP\python.exe"
 )
 
@@ -26,8 +26,16 @@ $steps = @(
     @{ Id = 'eval';   Script = 'eval.py';   Desc = 'formal verdict GO(green)/NO_GO(red)' }
 )
 
+# -Only train,eval  bound to string[] either as one "train,eval" or as "train","eval".
+# Normalize both forms: split on commas and whitespace, drop empties.
 $onlySet = @()
-if ($Only -ne "") { $onlySet = $Only.Split(',') | ForEach-Object { $_.Trim() } }
+foreach ($tok in $Only) {
+    foreach ($piece in ($tok -split '[,\s]+')) {
+        $t = $piece.Trim()
+        if ($t -ne "") { $onlySet += $t }
+    }
+}
+if ($onlySet.Count -gt 0) { Write-Host ("Only running: " + ($onlySet -join ',')) }
 
 foreach ($s in $steps) {
     if ($onlySet.Count -gt 0 -and $onlySet -notcontains $s.Id) {
