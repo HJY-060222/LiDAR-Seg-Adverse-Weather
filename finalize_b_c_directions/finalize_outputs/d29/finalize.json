@@ -1,0 +1,23 @@
+{
+  "direction": "29",
+  "stage": "finalize_close",
+  "status": "PILOT_ONLY（功效不足-关闭）",
+  "reason": "序列 36 < 40 未达预注册功效下限；同域无更多序列可加，继续实验不改变样本量。按纪律冻结为先导证据并关闭，不出定量红/绿结论。",
+  "boundary": [
+    "①当前数据域 dense_fog 序列数 36 < 40，无法达到功效门槛，按纪律不出定量结论。",
+    "②先导 AUROC 均值 0.5685（三子 [0.5855, 0.5818, 0.5382]），接近随机 0.5 且不确定性标量基线更强，为负面信号；但因样本不足，不构成对『序列早期预警不可行』的正式否证。"
+  ],
+  "power": {
+    "n_sequences": 36,
+    "min_sequences": 40,
+    "n_positive": 11,
+    "min_positives": 8
+  },
+  "auroc_mean": 0.5684848484848485,
+  "color": "黄（关闭，非红非绿）",
+  "not_a_red_or_green": true,
+  "source_decision_sha256": "4e08b7a9ebeaf13a49f9f2756a5480c1ae34e956879463a0cfe88e4f5218eb72",
+  "source_decision_unmodified": true,
+  "reinstatement_condition": "唯一出路是合并其他天气序列或换数据集凑够 >=40 序列，但那改变数据定义、需重新预注册，实质为新方向；先导信号偏负，不建议。",
+  "test_access": "forbidden"
+}

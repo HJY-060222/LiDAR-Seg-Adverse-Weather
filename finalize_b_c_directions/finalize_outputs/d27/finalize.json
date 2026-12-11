@@ -1,0 +1,31 @@
+{
+  "direction": "27",
+  "stage": "finalize_gold_gate",
+  "gold_labels_path": "E:\\大三\\论文\\Scratch_Experiment\\03_code（2）\\s64_s68_directions\\outputs\\d27\\gold_labels.csv",
+  "test_access": "forbidden",
+  "status": "AWAITING_GOLD",
+  "reason": "人工金标未回填，唯一主终点（金标宏F1）未评；按预注册不出定量结论。已生成待标注工作副本 finalize_outputs\\d27\\gold_labels.blank.csv（200 单元，答案列全空）。",
+  "blank_template": "finalize_outputs\\d27\\gold_labels.blank.csv",
+  "n_units_to_annotate": 200,
+  "template_fields": [
+    "weather",
+    "frame_id",
+    "unit_id",
+    "row",
+    "col_start",
+    "width",
+    "annotatorA",
+    "annotatorB",
+    "arbitrated"
+  ],
+  "procedure": [
+    "把 gold_labels.blank.csv 交两名标注者背靠背盲标 annotatorA/annotatorB（shadow/attenuation）",
+    "分歧单元由第三人仲裁填 arbitrated；不得参考银标 heuristic_label",
+    "另存为 E:/大三/论文/Scratch_Experiment/03_code（2）/s64_s68_directions/outputs/d27/gold_labels.csv",
+    "重跑本脚本；s64a/s64b 不必重跑"
+  ],
+  "decision_branches": {
+    "kappa_lt_0.4": "两类空洞物理可分性证据不足 -> NARROWED（阴性收窄，定论红），不再评主终点",
+    "kappa_ge_0.4": "跑 s64c 评金标宏F1：增益>=+0.05 且三种子配对CI下界>0 且 Holm 显著 且 KITTI特异性>=0.9 -> GO(绿)，否则 NO_GO(红)"
+  }
+}

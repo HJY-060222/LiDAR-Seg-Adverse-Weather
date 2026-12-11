@@ -1,0 +1,122 @@
+{
+  "direction": "24",
+  "stage": "finalize_diagnosis",
+  "status": "NO_GO",
+  "reason": "门槛召回 0.3134 下：Base FP=695(recall=0.3137,miou_drop=-0.0002)；Random FP=680(recall=0.3137,miou_drop=-0.0006)；Beam FP=684(recall=0.3134,miou_drop=-0.0004)；方向22封存前沿 FP=352.0(32无牌帧)，FP<=150 且 mIoU损失<=0.005 且严格优于前沿 -> 全部未达标",
+  "step1": {
+    "step": "1_recall_ceiling",
+    "gt_sign_points": 12328,
+    "baseline_tp": 4067,
+    "baseline_recall": 0.32989941596365996,
+    "recall_floor_ratio": 0.95,
+    "recall_floor": 0.31340444516547694,
+    "n_val_candidates_all": 3185,
+    "n_val_candidates_supported": 1451,
+    "tp_in_all_candidates": 4067,
+    "tp_in_supported_candidates": 3597,
+    "ceiling_all_candidates": 0.32989941596365996,
+    "ceiling_supported_candidates": 0.29177482154445167,
+    "primary_ceiling": 0.32989941596365996,
+    "note": "所有 baseline TP 均落在候选内，故全候选天花板恒等于 baseline recall；supported 天花板仅覆盖验证器可打分的候选，作为诊断量报告，不作步骤1主判据。",
+    "branch": "瓶颈在验证器阈值 -> 进入步骤2",
+    "bottleneck_generation": false
+  },
+  "step2": {
+    "step": "2_threshold_scan",
+    "floor_recall": 0.31340444516547694,
+    "arms": {
+      "Base": {
+        "threshold_at_floor_recall": 0.21677591983199482,
+        "sign_recall": 0.31367618429591176,
+        "blank_fp_pixels": 695,
+        "F2": 0.33242779047387355,
+        "global_miou": 0.3280704572599061,
+        "miou_drop": -0.00020495393494657232,
+        "baseline_blank_fp_pixels": 808,
+        "baseline_sign_recall": 0.32989941596365996,
+        "fallback_tp": 470
+      },
+      "Random": {
+        "threshold_at_floor_recall": 0.22284695565995566,
+        "sign_recall": 0.31367618429591176,
+        "blank_fp_pixels": 680,
+        "F2": 0.3318604969081579,
+        "global_miou": 0.3284601503960627,
+        "miou_drop": -0.0005946470711031826,
+        "baseline_blank_fp_pixels": 808,
+        "baseline_sign_recall": 0.32989941596365996,
+        "fallback_tp": 470
+      },
+      "Beam": {
+        "threshold_at_floor_recall": 0.21625949939615138,
+        "sign_recall": 0.31343283582089554,
+        "blank_fp_pixels": 684,
+        "F2": 0.3322695667001799,
+        "global_miou": 0.3282309823356412,
+        "miou_drop": -0.00036547901068167965,
+        "baseline_blank_fp_pixels": 808,
+        "baseline_sign_recall": 0.32989941596365996,
+        "fallback_tp": 470
+      }
+    }
+  },
+  "step3": {
+    "step": "3_frontier_compare",
+    "frontier_source": "seal/s21_s22/seal_s22_b1.json::unit_erratum",
+    "frontier_unit": "32 blank-frame sign FP pixels (conservative folded from 78-frame means)",
+    "frontier_fp_pixels_32_blank_frames_strict": 352.0,
+    "frontier_fp_pixels_32_blank_frames_candidate": 844.0,
+    "frontier_78_frame_means": [
+      915,
+      858
+    ],
+    "frontier_fp_pixels_32_blank_frames": 352.0,
+    "unit_warning": "两种单位不可直接相减；按 78 折算后 v2b bias=11.731*78=915、undiluted bias=11.0*78=858，均大于候选 844。且 v2b 仅 1 个模式 covered，strictly_better 仍需 3 模式全覆盖，故 simple_control_frontier 维持 FAIL；总体 NO_GO 不变。",
+    "comparable_directly": false,
+    "fp_gate": 150,
+    "miou_tolerance": 0.005,
+    "arms": {
+      "Base": {
+        "blank_fp_pixels": 695,
+        "frontier_fp_pixels": 352.0,
+        "strict_better_than_frontier": false,
+        "fp_le_150": false,
+        "miou_drop": -0.00020495393494657232,
+        "miou_ok": true,
+        "recall_at_floor": 0.31367618429591176,
+        "recall_ok": true,
+        "green": false
+      },
+      "Random": {
+        "blank_fp_pixels": 680,
+        "frontier_fp_pixels": 352.0,
+        "strict_better_than_frontier": false,
+        "fp_le_150": false,
+        "miou_drop": -0.0005946470711031826,
+        "miou_ok": true,
+        "recall_at_floor": 0.31367618429591176,
+        "recall_ok": true,
+        "green": false
+      },
+      "Beam": {
+        "blank_fp_pixels": 684,
+        "frontier_fp_pixels": 352.0,
+        "strict_better_than_frontier": false,
+        "fp_le_150": false,
+        "miou_drop": -0.00036547901068167965,
+        "miou_ok": true,
+        "recall_at_floor": 0.31343283582089554,
+        "recall_ok": true,
+        "green": false
+      }
+    },
+    "any_green": false
+  },
+  "frozen_source_sha256": {
+    "regions": "4811942d02359295fdba2e8f963a8917f6adc7d7835e7b320284956a510d5221",
+    "calibration": "83ab5582c549196b33949434553913cab91180351b2913f1fb803f926977e513",
+    "seal_s22": "e959ae85cdee0d40408af87d8d0cf4f29ddc1ab3410b5af2b2f1da3d2aafadda"
+  },
+  "test_access": "forbidden",
+  "note": "只读诊断，不重跑训练/干预、不改任何既有 decision；阈值来自 train 折拟合的冻结验证器。"
+}
