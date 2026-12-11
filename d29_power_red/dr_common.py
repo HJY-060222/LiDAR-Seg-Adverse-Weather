@@ -43,8 +43,9 @@ def ensure_dir(p):
 
 
 def out_path(*parts):
+    """返回产物路径；只创建父目录，不创建路径本身（否则传入已存在的文件名会 FileExistsError）。"""
     p = os.path.join(OUT, *parts)
-    os.makedirs(p, exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
     return p
 
 
