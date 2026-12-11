@@ -64,11 +64,19 @@ def jload(p):
     return C.jload(p)
 
 
+def _clear_dir_shell(p):
+    """若目标路径被残留成目录（中断写入常见），删掉它，保证后续能当文件写。"""
+    import shutil
+    if os.path.isdir(p):
+        shutil.rmtree(p)
+
+
 def jdump(p, obj):
     # 直接覆写（不先 os.remove），避开部分运行环境的 remove 拦截；语义与 C.jdump 一致
     import json
     d = os.path.dirname(os.path.abspath(p))
     os.makedirs(d, exist_ok=True)
+    _clear_dir_shell(p)
     with open(p, "w", encoding="utf-8") as f:
         json.dump(C._jsonable(obj), f, ensure_ascii=False, indent=2, allow_nan=False)
         f.write("\n")
@@ -76,6 +84,14 @@ def jdump(p, obj):
 
 def jdump_atomic(p, obj):
     jdump(p, obj)
+
+
+def write_text(p, text):
+    """写文本文件，带目录壳自愈（目标若是残留目录则先删除）。"""
+    os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
+    _clear_dir_shell(p)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 def sha256(p):
@@ -155,8 +171,7 @@ def freeze_prereg(tag, body_lines):
             raise RuntimeError("预注册已冻结且协议不一致：%s；确需改动请登记后删除重跑" % path)
         return path, sha256(path)
     info = "code_fingerprint(仅记录): %s\n" % sha256(os.path.abspath(__file__))
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(body + "\n" + info)
+    write_text(path, body + "\n" + info)
     return path, sha256(path)
 
 

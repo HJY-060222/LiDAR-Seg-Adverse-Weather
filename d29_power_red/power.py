@@ -116,8 +116,7 @@ def main():
                      (r["effect_auroc"], g["40"], g["120"], g["240"],
                       r["n_for_80pct_green_power"] or ("n/a" if r["effect_auroc"] < GATE_AUC else ">4000")))
     lines += ["", res["caveat"], "", res["decision"]]
-    with open(R.out_path("power.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+    R.write_text(R.out_path("power.md"), "\n".join(lines) + "\n")
     for r in out:
         R.log("a=%.4f: 判红80%%把握需 %s 序列；判绿80%%功效需 %s" %
               (r["effect_auroc"], r["n_for_80pct_red_confidence"] or ">4000",

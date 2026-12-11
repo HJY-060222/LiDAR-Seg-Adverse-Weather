@@ -144,8 +144,7 @@ def main():
                           R.fmt(x["delta"]["lo"]), R.fmt(x["delta"]["hi"])))
     lines += ["", "## 判据门", "- " + str(result["gates"]), "",
               "## 边界", result["boundary"]]
-    with open(R.out_path("decision.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+    R.write_text(R.out_path("decision.md"), "\n".join(lines) + "\n")
     R.log("判定：%s（颜色：%s） —— %s" % (status, color, reason))
 
 
