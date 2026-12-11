@@ -112,13 +112,14 @@ def main():
     assert len(set(groups)) == n_seq, "序列ID不唯一"
     assert all("|" in g for g in groups), "存在未加天气前缀的序列ID"
 
+    # 先落盘最昂贵的特征（V2b 前向 3 分钟），再写 csv/json；即便后续写盘异常也可复用
+    R.savez_compressed(R.out_path("features.npz"),
+                       X=X, X1=X1, X5=X5, y=y, groups=np.array(groups),
+                       feature_names=np.array(names), k=np.int64(R.K), k5=np.int64(min(5, R.K)))
     R.write_csv(R.out_path("seq_table.csv"), table,
                 ["merged_seq", "weather", "split", "n_frames", "n_blank_sign_frames",
                  "sign_fp_px_total", "sign_fp_density", "n_blank_truck_frames",
                  "truck_fp_px_total", "truck_fp_density", "label"])
-    np.savez_compressed(R.out_path("features.npz"),
-                        X=X, X1=X1, X5=X5, y=y, groups=np.array(groups),
-                        feature_names=np.array(names), k=np.int64(R.K), k5=np.int64(min(5, R.K)))
     build = {
         "direction": "29", "stage": "stage0_1_build_power",
         "data_definition": "merged 4 weathers official train+val",

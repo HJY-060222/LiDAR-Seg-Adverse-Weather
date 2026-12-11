@@ -62,7 +62,7 @@ def main():
         ok = np.isfinite(s_model)
         R.log("  seed %4d: OOF 覆盖 %d/%d，AUROC=%.4f（仅记录）" %
               (seed, int(ok.sum()), len(uniq), R.auroc(y[ok], s_model[ok])))
-    np.savez_compressed(R.out_path("oof_scores.npz"), **out)
+    R.savez_compressed(R.out_path("oof_scores.npz"), **out)
     R.jdump(R.out_path("train.json"),
             {"direction": "29", "stage": "stage2_train_power", "seeds": seeds,
              "n_sequences": len(uniq), "n_positive": int(y.sum()),

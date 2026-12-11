@@ -99,7 +99,17 @@ def sha256(p):
 
 
 def write_csv(path, rows, fields):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    _clear_dir_shell(path)
     C.write_csv(path, rows, fields)
+
+
+def savez_compressed(path, **kwargs):
+    """带目录壳自愈的 np.savez_compressed。"""
+    import numpy as np
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    _clear_dir_shell(path)
+    np.savez_compressed(path, **kwargs)
 
 
 def frame_ids(weather, split):
