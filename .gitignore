@@ -23,6 +23,10 @@ outputs/val_logits_full/
 salsa_v4_beam/outputs/**/regions.json
 salsa_v4_beam/outputs/**/interventions.json
 
+# 方向27-31：产物由 run_all.ps1 重跑生成（含近 1GB 的 patches*.npy），不入库；仅源码入库
+s64_s68_directions/outputs/
+s64_s68_directions/logs/
+
 # 操作系统文件
 .DS_Store
 Thumbs.db

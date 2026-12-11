@@ -1,0 +1,284 @@
+{
+  "version": "d27_d31_v1",
+  "date": "2026-12-10",
+  "note": "方向二十七至三十一预注册参数（唯一真源）。这些数值一旦被 freeze_prereg 写入 outputs/prereg/ 即视为冻结，改动须登记重算。",
+  "exp_root": null,
+  "image": {
+    "H": 64,
+    "W": 2048,
+    "NC": 20
+  },
+  "allowed_splits": [
+    "train",
+    "val"
+  ],
+  "test_access": "forbidden",
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261210,
+    "ci": [
+      2.5,
+      97.5
+    ],
+    "ddof": 1
+  },
+  "sign_class": 19,
+  "void_label": 20,
+  "d27": {
+    "weathers": [
+      "dense_fog",
+      "light_fog",
+      "rain",
+      "snow"
+    ],
+    "seq_split": {
+      "val_ratio": 0.25,
+      "seed": 42,
+      "note": "官方 train/val 在 dense_fog 上共享 16 个序列，故在 train+val 并集上按整序列重划为序列互斥子集；test 不进入。"
+    },
+    "void": {
+      "min_width_cols": 3,
+      "max_width_cols": 128,
+      "interior_only": true,
+      "wrap_azimuth": true,
+      "note": "单元=行内连续无回波段（方位角环绕）。只收两侧都有有效回波的内闭区间：延伸到帧边界或宽度超上限的空隙无法与传感器极限/天空区分，不计单元。"
+    },
+    "rule": {
+      "expect_rows": 3,
+      "gap_shadow_m": 3.0,
+      "coh_min_rows": 3,
+      "coh_near_ratio": 0.75,
+      "att_min_range_m": 30.0,
+      "att_intensity_ratio": 0.8,
+      "min_shadow_range_m": 4.0,
+      "note": "银标：遮挡=边界与近距表面对齐(同列近邻比期望距离近且纵向连贯>=3行)；衰减=远距+回波强度低且无近距边界；其余记 ambiguous 不进监督。"
+    },
+    "caps": {
+      "train": {
+        "shadow": 6000,
+        "attenuation": 6000,
+        "ambiguous": 3000
+      },
+      "val": {
+        "shadow": 2500,
+        "attenuation": 2500,
+        "ambiguous": 1200
+      }
+    },
+    "kitti": {
+      "seqs": [
+        "00"
+      ],
+      "max_frames": 60,
+      "max_units": 4000,
+      "min_attenuation": 300,
+      "note": "晴天特异性对照，只作特异性，不作性能断言。单元按行为分层抽样，避免 5 万单元把推理预算吃光。"
+    },
+    "gold": {
+      "n_per_weather": 100,
+      "weathers": [
+        "dense_fog",
+        "snow"
+      ],
+      "seed": 42,
+      "min_kappa": 0.4
+    },
+    "model": {
+      "patch": [
+        32,
+        64
+      ],
+      "in_channels": 4,
+      "params_max": 500000,
+      "epochs": 40,
+      "patience": 8,
+      "batch": 64,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "class_weights": "inverse_frequency"
+    },
+    "gates": {
+      "macro_f1_gain": 0.05,
+      "kitti_specificity": 0.9,
+      "holm_alpha": 0.05
+    }
+  },
+  "d28": {
+    "label_ids": {
+      "accumulated_snow": 111,
+      "falling_snow": 110,
+      "unlabeled": 0
+    },
+    "stop_gate": {
+      "min_sequences": 10,
+      "min_points": 300000
+    },
+    "train": {
+      "frames_per_seq": 16,
+      "epochs": 3,
+      "batch": 6,
+      "base_channels": 12,
+      "lr": 0.002,
+      "weight_decay": 0.0001,
+      "val_frames_per_seq": 8,
+      "note": "计算预算上限：每序列统一等间隔抽样固定帧数（非按难度挑选），仅 train/val 帧，seq 的 test 帧永不读取。"
+    },
+    "baseline": {
+      "intensity_bins": 32,
+      "range_bins": 16,
+      "ground_rows": [
+        30,
+        63
+      ],
+      "note": "行号 0=最上，63=最下（ring0）；地面带取 row>=row0，row0 在 ground_rows 区间内搜索。两条启发式基线都在训练折上网格拟合阈值/行界，再原样用于留出序列。"
+    },
+    "gates": {
+      "iou_gain": 0.05,
+      "holm_alpha": 0.05
+    }
+  },
+  "d29": {
+    "k": 10,
+    "k_sensitivity": [
+      5,
+      10
+    ],
+    "k_sensitivity_note": "预注册 k<=10；操作流程正文又写 k in {5,10,20}，两者冲突。按更严格的前者执行，k=20 不跑并在报告登记冲突。",
+    "label": {
+      "quartile": 0.75,
+      "threshold_from": "train",
+      "note": "阈值分位数只在 train 序列上确定并冻结，val 序列用同一阈值打标，不重新分位。"
+    },
+    "power": {
+      "min_sequences": 40,
+      "min_positives": 8
+    },
+    "features": {
+      "intensity_bins": 8,
+      "range_bins": 10,
+      "range_percentiles": [
+        10,
+        25,
+        50,
+        75,
+        90
+      ]
+    },
+    "model": {
+      "hidden": 32,
+      "params_max": 100000,
+      "epochs": 60,
+      "patience": 10,
+      "lr": 0.01,
+      "weight_decay": 0.0001,
+      "dropout": 0.2
+    },
+    "gates": {
+      "auroc": 0.75,
+      "ci_lower": 0.5,
+      "holm_alpha": 0.05
+    }
+  },
+  "d30": {
+    "features": [
+      "range",
+      "intensity",
+      "local_density",
+      "ring",
+      "range_grad",
+      "intensity_diff"
+    ],
+    "head": {
+      "hidden": 16,
+      "epochs": 30,
+      "patience": 6,
+      "batch": 8,
+      "lr": 0.01,
+      "frames_per_weather": 120,
+      "planar_std_m": 0.15,
+      "planar_min_valid": 2,
+      "note": "弱正判据：轴向邻居(同行左右/同列上下，方位环绕)>=planar_min_valid 个有效，且本点到邻居距离中位数的偏差 <= max(planar_std_m, 2%*range)。STF 距离图约 40% 像素有回波，要求 3x3 全有效只剩 3 个像素/帧，不成立。"
+    },
+    "icp": {
+      "max_iter": 40,
+      "tol": 1e-06,
+      "trim_percentile": 90.0,
+      "max_corr_dist": 1.0,
+      "min_gt_translation_m": 0.5,
+      "note": "NumPy SVD 加权 point-to-point ICP；open3d 不支持逐点权重，故自实现并按 s25 口径先过单测门控。"
+    },
+    "eval": {
+      "seqs": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "pairs_per_seq": 40,
+      "arms": [
+        "weighted",
+        "unweighted",
+        "dsor",
+        "intensity"
+      ],
+      "rpe_unit": "m_per_m",
+      "note": "配对帧只取 train 与 val 都在官方划分内的相邻帧；任一帧属 test 则整对丢弃。"
+    },
+    "gates": {
+      "rpe_reduction": 0.1,
+      "holm_alpha": 0.05
+    }
+  },
+  "d31": {
+    "fog": {
+      "alpha_levels": "fit_train_only",
+      "levels": 3,
+      "note": "雾消光系数由 STF dense_fog train 的回波存活率-距离曲线拟合，冻结后用于 KITTI 合成；禁止读取任何真实天气标签构造监督。"
+    },
+    "train": {
+      "seqs": [
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ],
+      "max_frames": 400,
+      "epochs": 12,
+      "batch": 4,
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "eval": {
+      "seqs": [
+        "08",
+        "09",
+        "10"
+      ],
+      "max_frames": 200
+    },
+    "head": {
+      "hidden": 16,
+      "in_channels": 7
+    },
+    "gates": {
+      "mae_reduction": 0.3,
+      "proxy_min_improve": 1,
+      "semantic_flip_max": 0.05
+    },
+    "truncate_margin_m": 0.2
+  }
+}
