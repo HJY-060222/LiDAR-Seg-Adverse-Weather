@@ -5,7 +5,6 @@
 strict=True 可加载 04_runs/SALSA_s42/best.pth（可训练参数 475,060）。
 不搬运 range_guided/guided 分支与旧实验注册表。
 """
-import math
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

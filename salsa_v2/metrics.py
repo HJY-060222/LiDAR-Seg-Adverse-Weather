@@ -7,7 +7,6 @@
 - frame_miou：逐帧各自存在类 mIoU 再对帧平均（对应历史 test 0.21087）。
 """
 import numpy as np
-import torch
 
 NUM_CLASSES = 20
 TARGET_NAMES = {15: "vegetation", 16: "trunk", 18: "pole", 19: "traffic-sign"}
