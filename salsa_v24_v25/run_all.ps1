@@ -14,5 +14,4 @@ function Run-Step([string[]]$a, [string]$label) {
 
 Run-Step @('-m','unittest','discover','-s','tests','-v') 'UNIT TESTS'
 Run-Step @('main.py','d24','--device','cuda') 'DIRECTION 24'
-Run-Step @('main.py','d25','--device','cuda') 'DIRECTION 25'
-Write-Host "`nDONE. d24 + d25 complete. No test access."
+Write-Host "`nDONE. d24 complete. No test access."

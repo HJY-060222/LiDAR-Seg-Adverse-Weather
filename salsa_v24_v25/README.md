@@ -1,25 +1,7 @@
-# salsa_v24_v25
+# 方向二十四与二十五
 
-按 `实验操作流程.docx` 的方向二十四、二十五预注册实现。
+方向 24 记录为 INCONCLUSIVE。现有 d24.py 与 main.py d24 供候选级诊断，依赖原冻结产物。先核对候选与误报前沿的覆盖范围，覆盖不足时不要外推。见 [方向 24 原记录](outputs/d24/decision.md)。
 
-## 运行
+方向 25 帧级类别存在性门控已关闭。bias 与 suppress 两臂均未达到空白帧的误报上限。帧级类别判断无法单独证明逐点识别改善。再次设计时需区分类别存在概率与缺席概率，并验证抑制后确实回退到可用类别。见 [方向 25 原记录](outputs/d25/decision.md)。
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass; & "E:\大三\论文\Scratch_Experiment\03_code（2）\salsa_v24_v25\run_all.ps1"
-```
-
-顺序：单测 → 方向二十四 → 方向二十五。
-
-## 边界
-
-- 只读 dense_fog train/val；V2b seed42 冻结；零骨干训练；不访问任何 test。
-- 方向二十四复用 V4 候选与干预产物，但**不重跑跨束干预**；supported 用 V4 Base 臂单边 margin，unsupported 用原始单次前向区域像素 margin。
-- 方向二十五只用冻结 V2b 单次前向的帧级统计；`y_*`/`gtpx_*` 只作标签与可行性，不进分类器特征。
-- 两方向阈值/强度均只用 train OOF 选定；val 一次性冻结评估；不访问 test。
-
-## 产物
-
-- `outputs/d24/`：features(ignore)、calibration、coverage.csv、operating_points.csv、val_cm.npz、paired_stats.json、v4_arms.json、decision.md
-- `outputs/d25/`：frame_features(ignore)、feasibility、presence_oof、calibration、operating_points.csv、val_cm.npz、paired_stats.json、val_metrics.json、decision.md
-
-阶段串联（帧级门控+候选验证）、trunk 扩展、其他天气、seed 123/2024 均需新书面授权。
+[实验止损记录与复现方法](../RETIRED_EXPERIMENTS.md)

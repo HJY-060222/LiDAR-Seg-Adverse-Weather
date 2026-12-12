@@ -13,7 +13,6 @@ sys.path.insert(0, ROOT)
 import adapter as A
 import metrics as M
 import regions as R
-import intervene as I
 import verifier as V
 
 
@@ -48,64 +47,6 @@ class TestRegions(unittest.TestCase):
         w = R.expand_window(m, 2, 4)
         self.assertTrue(w[0, 0])          # 列环绕
         self.assertFalse(w[-1, 0])        # 行裁剪
-
-
-class TestIntervention(unittest.TestCase):
-    def test_odd_even_complement_and_Q_untouched(self):
-        x = np.zeros((2, 64, 2048), dtype=np.float32)
-        x[0] = 1.0
-        x[1] = 0.5
-        m = np.ones((64, 2048), dtype=bool)
-        ring = (64 - 1 - np.arange(64)[:, None]) * np.ones((1, 2048), dtype=np.int64)
-        reg = np.zeros((64, 2048), dtype=bool)
-        reg[10, 100] = True
-        reg[11, 100] = True  # 两行不同奇偶
-        win = R.expand_window(reg, 2, 4)
-        v = I.make_views(x, m, ring, win, reg)
-        self.assertIsNotNone(v)
-        self.assertTrue((v["Q_a"] & v["del_a"]).sum() == 0)
-        self.assertTrue((v["Q_b"] & v["del_b"]).sum() == 0)
-        self.assertTrue((v["del_a"] & v["del_b"]).sum() == 0)
-        # Q 未被删：视图在该点仍保留原值
-        # Q_a = R∩even ring；row11(ring=52,even) 属于 Q_a，view_a 不得删它
-        self.assertTrue(v["Q_a"][11, 100])
-        self.assertEqual(v["view_a"][0][0, 11, 100], 1.0)
-        # row10(ring=53,odd) 属于 del_a，view_a 必须清零
-        self.assertTrue(v["del_a"][10, 100])
-        self.assertEqual(v["view_a"][0][0, 10, 100], 0.0)
-
-    def test_random_bucket_count_matches_and_degenerate(self):
-        echo = np.ones((4, 4), dtype=bool)
-        anchors = np.zeros((4, 4), dtype=bool)
-        anchors[0, 0] = True
-        dele = np.zeros((4, 4), dtype=bool)
-        dele[0, 1] = True
-        dele[1, 0] = True
-        buckets = np.zeros((4, 4), dtype=int)
-        pool = echo.copy()
-        mask, ov, deg = I.matched_random_delete(np.zeros((4, 4)), echo, anchors, dele, buckets, 1, pool)
-        self.assertEqual(int(mask.sum()), 2)
-        self.assertFalse(mask[0, 0])
-
-    def test_degenerate_when_random_equals_only_original(self):
-        echo = np.zeros((4, 4), dtype=bool)
-        echo[0, 1] = True
-        anchors = np.zeros((4, 4), dtype=bool)
-        dele = np.zeros((4, 4), dtype=bool)
-        dele[0, 1] = True
-        buckets = np.zeros((4, 4), dtype=int)
-        mask, ov, deg = I.matched_random_delete(np.zeros((4, 4)), echo, anchors, dele, buckets, 1, echo)
-        self.assertTrue(deg)
-
-    def test_margin(self):
-        lg = np.zeros((20, 2, 2))
-        lg[19] = 2.0
-        lg[18] = 1.0
-        q = np.zeros((2, 2), dtype=bool)
-        q[0, 0] = True
-        r = I.margin_stats(lg, q, 19)
-        self.assertAlmostEqual(r["mean"], 1.0)
-        self.assertEqual(r["win_frac"], 1.0)
 
 
 class TestMetrics(unittest.TestCase):

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""方向二十四/二十五共享底座：只读冻结 V2b、复用 V4 产物与指标口径。
+"""方向二十四诊断：只读冻结 V2b、复用 V4 产物与指标口径。
 
 红线：只 dense_fog train/val；任何 test 入口在读取帧前拒绝；零骨干训练。
 """
@@ -132,15 +132,6 @@ def frontier_totals():
     return out
 
 
-def global_bias_fallback():
-    """方向22封存的 0.95x recall 全局 bias 参数（非 gateable 类退回该偏置）。"""
-    d = jload(os.path.join(B1_OUT, "equal_recall_val.json"))
-    wp = d["workpoints"][CFG["frontier"]["arm"]]["0.95x_v2b_recall"]["bands"]["bias"]
-    if wp.get("status") != "ok":
-        raise RuntimeError("frozen global bias fallback unavailable")
-    return float(wp["param"])
-
-
 def recall_band(recall, base_recall):
     tol = 1e-9
     if recall >= base_recall - tol:
@@ -188,56 +179,3 @@ def paired_stats(cand_cms, base_cms, seqs, n_boot=None, seed=None):
     else:
         out["delta_recall_bootstrap"] = None
     return out
-
-
-def _standardize_fit(Xtr, Xte):
-    mu = Xtr.mean(0)
-    sd = Xtr.std(0)
-    sd[sd < 1e-12] = 1.0
-    return (Xtr - mu) / sd, (Xte - mu) / sd
-
-
-def group_oof_lr(rows, feature_keys, label_key, n_splits=None, C=None):
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.model_selection import GroupKFold
-    n_splits = int(n_splits or CFG["d25"]["oof_splits"])
-    C = float(C if C is not None else CFG["d25"]["C"])
-    X = np.asarray([[float(r.get(k, 0.0)) for k in feature_keys] for r in rows], dtype=np.float64)
-    y = np.asarray([int(r[label_key]) for r in rows], dtype=np.int64)
-    g = np.asarray([str(r["seq"]) for r in rows])
-    out = np.full(len(rows), np.nan, dtype=np.float64)
-    if len(set(y.tolist())) < 2:
-        return out
-    gkf = GroupKFold(n_splits=min(n_splits, len(set(g.tolist()))))
-    for tr, te in gkf.split(X, y, g):
-        if len(set(y[tr].tolist())) < 2:
-            continue
-        a, b = _standardize_fit(X[tr], X[te])
-        clf = LogisticRegression(C=C, solver="liblinear", max_iter=1000)
-        clf.fit(a, y[tr])
-        out[te] = clf.predict_proba(b)[:, 1]
-    return out
-
-
-def fit_predict_lr(train_rows, eval_rows, feature_keys, label_key, C=None):
-    from sklearn.linear_model import LogisticRegression
-    C = float(C if C is not None else CFG["d25"]["C"])
-    Xtr = np.asarray([[float(r.get(k, 0.0)) for k in feature_keys] for r in train_rows], dtype=np.float64)
-    ytr = np.asarray([int(r[label_key]) for r in train_rows], dtype=np.int64)
-    Xe = np.asarray([[float(r.get(k, 0.0)) for k in feature_keys] for r in eval_rows], dtype=np.float64)
-    if len(set(ytr.tolist())) < 2:
-        return np.full(len(eval_rows), np.nan, dtype=np.float64)
-    a, b = _standardize_fit(Xtr, Xe)
-    clf = LogisticRegression(C=C, solver="liblinear", max_iter=1000)
-    clf.fit(a, ytr)
-    return clf.predict_proba(b)[:, 1]
-
-
-def auprc(y, scores):
-    from sklearn.metrics import average_precision_score
-    y = np.asarray(y, dtype=np.int64)
-    s = np.asarray(scores, dtype=np.float64)
-    ok = np.isfinite(s)
-    if ok.sum() == 0 or len(set(y[ok].tolist())) < 2:
-        return None
-    return float(average_precision_score(y[ok], s[ok]))
