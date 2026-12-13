@@ -8,19 +8,19 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
-if (!$Checkpoint) { $Checkpoint = Join-Path $repo 'salsa_v2outputs2b_seed42est_full_lovasz_v2b_s42.pth' }
-if (!$ReferenceCM) { $ReferenceCM = Join-Path $repo 'backed_resultssalsa_v5_20261212rames.npz' }
-if (!$RawRoot) { $RawRoot = Join-Path $ExpRoot '01_dataSemanticSTF' }
+if (!$Checkpoint) { $Checkpoint = Join-Path $repo 'salsa_v2/outputs/v2b_seed42/best_full_lovasz_v2b_s42.pth' }
+if (!$ReferenceCM) { $ReferenceCM = Join-Path $repo 'backed_results/salsa_v5_20261212/frames.npz' }
+if (!$RawRoot) { $RawRoot = Join-Path $ExpRoot '01_data/SemanticSTF' }
 if (!$OutputDir) {
     $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
-    $OutputDir = Join-Path $repo "backed_resultssalsa_v6_s42_$stamp"
+    $OutputDir = Join-Path $repo "backed_results/salsa_v6_s42_$stamp"
 }
 if (Test-Path -LiteralPath $OutputDir) { throw "Output already exists: $OutputDir" }
-foreach ($file in @($Checkpoint, $ReferenceCM, (Join-Path $ExpRoot '02_processedsplitsdense_fog_split.json'))) {
+foreach ($file in @($Checkpoint, $ReferenceCM, (Join-Path $ExpRoot '02_processed/splits/dense_fog_split.json'))) {
     if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Missing input: $file" }
 }
-if (!(Test-Path -LiteralPath (Join-Path $RawRoot 'dense_fogelodyne') -PathType Container)) {
-    throw "Expected dense_fogelodyne under $RawRoot"
+if (!(Test-Path -LiteralPath (Join-Path $RawRoot 'dense_fog/velodyne') -PathType Container)) {
+    throw "Expected dense_fog/velodyne under $RawRoot"
 }
 function Invoke-V6Python([string[]]$Arguments) {
     $previous = $ErrorActionPreference
