@@ -12,6 +12,19 @@ Run the PowerShell blocks in section 1 from the repository root. Set the experim
 
 ## 1. 直接运行（Windows 4070）
 
+### 离线 ZIP 入口
+
+如果收到 `SALSA_V6_seed42.zip`，解压到新目录。进入同时含有 `salsa_v6`、`salsa_v2` 和 `backed_results` 的解压根目录。参考矩阵已随包附带。下列命令只需填写本机实验根、Python 和 V2b 权重路径。用此方式时跳过下一节 Git 命令。回传时注明使用离线 ZIP，并附上 `Get-FileHash .\salsa_v6\pilot.py` 的输出。
+
+```powershell
+$exp = 'E:\大三\论文\Scratch_Experiment'
+$py = 'D:\Compiler\Anaconda\APP\python.exe'
+$ckpt = 'E:\大三\论文\Scratch_Experiment\03_code（2）\salsa_v2\outputs\v2b_seed42\best_full_lovasz_v2b_s42.pth'
+.\salsa_v6\run_v6.ps1 -ExpRoot $exp -Python $py -Checkpoint $ckpt
+```
+
+### Git 分支入口
+
 **先进入有真实权重的 LiDAR-Seg-Adverse-Weather 仓库根目录。** 根目录应包含 `salsa_v2` 和 `backed_results`。使用 PowerShell。先执行第一个代码块检查分支；若有未提交的本地代码，先保留工作并报告，避免自动覆盖、清理或暂存。
 
 ```powershell
