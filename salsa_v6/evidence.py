@@ -137,12 +137,39 @@ def winners(scores, allowed):
     return group[scores.masked_fill(~allowed, -torch.inf).argmax(1)]
 
 
+def bounded_winners(scores, base, allowed):
+    """Cap each foreground count over *all* editable returns, before GT masking.
+
+    For each foreground winner retain up to its original count, ranked by
+    advantage over vegetation. Rejected points revert to vegetation. If that
+    fallback is unavailable, preserve the entire scan's original decisions.
+    """
+    original = base.argmax(1)
+    proposed = scores.masked_fill(~allowed, -torch.inf).argmax(1)
+    result = torch.zeros_like(original)
+    for c in range(1, len(CLASSES)):
+        credit = (original == c).sum()
+        gain = (scores[:, c] - scores[:, 0]).masked_fill(proposed != c, -torch.inf)
+        order = torch.argsort(gain, descending=True, stable=True)
+        keep = (torch.arange(len(order), device=scores.device) < credit) & (
+            proposed[order] == c
+        )
+        result[order] = torch.where(keep, c, result[order])
+    chosen = torch.where(allowed[0], result, original)
+    return torch.tensor(CLASSES, device=scores.device)[chosen]
+
+
 @torch.no_grad()
-def predict(model, head, x, xyz, mask):
+def predict(model, head, x, xyz, mask, *, capacity=False):
     """Inference on a single scan. No ground truth is accepted."""
     logits, d1 = model.forward_with_d1(x[None])
-    inputs = scan_inputs(logits[0], d1[0], xyz, mask)
-    scores = head(inputs["local"], inputs["votes"], inputs["base"])
+    inputs = scan_inputs(logits[0], d1[0], xyz, mask, with_control=capacity)
+    context = inputs["point"] if capacity else inputs["votes"]
+    scores = head(inputs["local"], context, inputs["base"])
     pred = logits[0].argmax(0)
-    pred.flatten()[inputs["index"]] = winners(scores, inputs["allowed"])
+    if capacity:
+        choices = bounded_winners(scores, inputs["base"], inputs["allowed"])
+    else:
+        choices = winners(scores, inputs["allowed"])
+    pred.flatten()[inputs["index"]] = choices
     return pred

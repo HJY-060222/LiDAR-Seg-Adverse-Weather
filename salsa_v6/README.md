@@ -1,5 +1,7 @@
 # V6 · 跨高度分层投票 / Leave-height-out band voting
 
+> **本轮请运行 [V6.1 数量约束与位置排序](V6_1.md)**。必须显式传 `-Capacity`。以下原 V6 命令用于复现已结束的等层投票先导。两组结果分别归档。
+
 ## Quick start for the GPU host
 
 V6 freezes V2b and trains four matching 1,972-parameter heads. It tests whether equal votes from different height bands improve on ordinary point pooling, and whether restricting winners to classes already predicted on the scan limits new false alarms. The first run uses **seed 42, dense_fog train/val only**.

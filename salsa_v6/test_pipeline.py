@@ -82,6 +82,31 @@ class PipelineTest(unittest.TestCase):
             ):
                 with patch.multiple(data, H=8, W=32):
                     result = pilot.run(args)
+                    args.capacity = True
+                    args.out = root / "capacity"
+                    trial = pilot.run(args)
+                    self.assertEqual(trial["variant"], "v6.1_capacity")
+                    self.assertEqual(
+                        trial["arms"]["point"]["F"], result["arms"]["point"]["F"]
+                    )
+                    with np.load(args.out / "frames.npz") as new:
+                        for name in (
+                            "rank_cap",
+                            "point_cap",
+                            "local_cap",
+                            "shuffled_cap",
+                            "rank",
+                            "point",
+                        ):
+                            np.testing.assert_array_equal(
+                                new[name].sum(1), new["v2b"].sum(1)
+                            )
+                            t = new["transitions_" + name]
+                            np.testing.assert_array_equal(
+                                new[name].sum(0) - new["v2b"].sum(0),
+                                t.sum(0) - t.sum(1),
+                            )
+                    args.out = root / "out"
             self.assertEqual(len(result["arms"]), 6)
             with np.load(args.out / "frames.npz") as saved:
                 for name in ("local", "mismatch", "point", "height", "unguarded"):

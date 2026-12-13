@@ -12,7 +12,15 @@ import time
 import numpy as np
 import torch
 
-from evidence import CLASSES, Readout, donors, predict, scan_inputs, winners
+from evidence import (
+    CLASSES,
+    Readout,
+    bounded_winners,
+    donors,
+    predict,
+    scan_inputs,
+    winners,
+)
 
 V2 = Path(__file__).resolve().parents[1] / "salsa_v2"
 sys.path.insert(0, str(V2))
@@ -47,7 +55,7 @@ def confusion(pred, target):
 
 
 @torch.no_grad()
-def extract(model, sample, fid, device):
+def extract(model, sample, fid, device, *, capacity=False):
     x, y, mask, meta = sample
     # The V2 dataset returns tensor x/y/mask but NumPy xyz and gather_ok.
     xyz = torch.as_tensor(meta["xyz"], dtype=torch.float32)
@@ -73,7 +81,9 @@ def extract(model, sample, fid, device):
     active = idx[selected]
     baseline = confusion(pred[valid], truth[valid])
     fixed = baseline - confusion(pred[active], truth[active])
-    votes = fields["votes"]
+    votes = fields["point"] if capacity else fields["votes"]
+    # Counts and ranking operate on raw returns. Only scoring may see GT validity.
+    use = np.ones(len(idx), dtype=bool) if capacity else selected
     return dict(
         fid=fid,
         baseline=baseline,
@@ -81,11 +91,12 @@ def extract(model, sample, fid, device):
         allowed=fields["allowed"],
         old=pred[active],
         truth=truth[active],
-        local=fields["local"][selected],
-        base=fields["base"][selected],
-        point=fields["point"][selected],
-        height=votes[selected],
-        mismatch=votes[donor[selected]],
+        selected=selected if capacity else np.ones(len(active), dtype=bool),
+        local=fields["local"][use],
+        base=fields["base"][use],
+        point=fields["point"][use],
+        height=fields["votes"][use],
+        mismatch=votes[donor[use]],
     )
 
 
@@ -115,7 +126,27 @@ def frame_loss(scores, truth, fixed):
     return ce + 0.5 * jaccard
 
 
-def fit(rows, arm, device):
+def allocation_loss(scores, truth, base):
+    """Loss-augmented top-k regret, with the same competition as bounded_winners.
+
+    k uses only the supervised part of the training scan. At inference, the
+    count constraint uses the complete raw support and no labels.
+    """
+    terms = []
+    old = base.argmax(1)
+    for c in range(1, len(CLASSES)):
+        positive = truth == CLASSES[c]
+        k = int(torch.minimum((old == c).sum(), positive.sum()).item())
+        if k == 0:
+            continue
+        gain = scores[:, c] - scores[:, 0]
+        correct = gain[positive].topk(k).values
+        augmented = (gain + (~positive).float() * 0.5).topk(k).values
+        terms.append((augmented - correct).mean())
+    return torch.stack(terms).mean() if terms else scores.sum() * 0
+
+
+def fit(rows, arm, device, *, rank=False):
     torch.manual_seed(SEED)
     model = Readout().to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=1e-4)
@@ -131,12 +162,21 @@ def fit(rows, arm, device):
                 row = rows[i]
                 if not len(row["truth"]):
                     continue
-                z = model(*tensors(row, arm, device))
+                inputs = tensors(row, arm, device)
+                selected = torch.as_tensor(row["selected"], device=device)
+                # Match V6's supervised matrix dimensions even when raw echoes
+                # also include unlabeled returns. Inference sees the entire scan.
+                z = model(*(value[selected] for value in inputs))
                 y = torch.as_tensor(row["truth"], device=device)
                 fixed = torch.as_tensor(
                     row["fixed"], device=device, dtype=torch.float32
                 )
-                batch.append(frame_loss(z, y, fixed))
+                objective = frame_loss(z, y, fixed)
+                if rank:
+                    objective = objective + 0.10 * allocation_loss(
+                        z, y, inputs[2][selected]
+                    )
+                batch.append(objective)
             if not batch:
                 continue
             loss = torch.stack(batch).mean()
@@ -158,15 +198,28 @@ def oracle(row):
 
 
 @torch.no_grad()
-def evaluate(rows, head, arm, device, guard=True):
+def evaluate(rows, head, arm, device, guard=True, *, bounded=False):
     matrices = []
     changes = np.zeros((20, 20, 20), dtype=np.int64)
     for row in rows:
-        scores = head(*tensors(row, arm, device))
+        inputs = tensors(row, arm, device)
+        scores = head(*inputs)
         allowed = torch.as_tensor(row["allowed"], device=device)
         if not guard:
             allowed = torch.ones_like(allowed)
-        pred = winners(scores, allowed).cpu().numpy()
+        raw = (
+            bounded_winners(scores, inputs[2], allowed)
+            if bounded
+            else winners(scores, allowed)
+        )
+        if bounded:
+            labels = torch.tensor(CLASSES, device=device)
+            before = labels[inputs[2].argmax(1)]
+            after_counts = (raw[:, None] == labels[1:]).sum(0)
+            before_counts = (before[:, None] == labels[1:]).sum(0)
+            if (after_counts > before_counts).any():
+                raise RuntimeError(f"Raw count limit violated on {row['fid']}")
+        pred = raw.cpu().numpy()[row["selected"]]
         if guard and not np.isin(pred, np.asarray(CLASSES)[row["allowed"]]).all():
             raise RuntimeError("A prediction escaped the original scan vocabulary")
         matrices.append(row["fixed"] + confusion(pred, row["truth"]))
@@ -292,7 +345,102 @@ def verdict(report):
     return "ELIGIBLE_FOR_REPLICATION"
 
 
+def capacity_verdict(report):
+    primary = report["arms"]["rank_cap"]
+    base = report["arms"]["v2b"]
+    controls = report["rank_cap_minus"]
+    if not report["different_contexts"]:
+        return "INCONCLUSIVE_NO_DISTINCT_CONTROL"
+    if primary["delta_F"] < 0.005 or primary["delta_global"] <= 0:
+        return "STOP_ACCURACY"
+    if any(
+        primary["blank"][c]["fp_pixels"] > base["blank"][c]["fp_pixels"]
+        for c in (16, 19)
+    ):
+        return "HOLD_BLANK_FP"
+    if any(
+        controls[k]["delta_F"] <= 0
+        for k in ("point", "point_cap", "shuffled_cap", "local_cap")
+    ):
+        return "STOP_NO_INCREMENT"
+    if (
+        min(
+            primary["sequence_F_CI95"][0],
+            *(
+                controls[k]["sequence_F_CI95"][0]
+                for k in ("point", "point_cap", "shuffled_cap", "local_cap")
+            ),
+        )
+        <= 0
+    ):
+        return "INCONCLUSIVE_SEQUENCE_INTERVAL"
+    return "ELIGIBLE_FOR_REPLICATION"
+
+
+def verify_replay(model, head, val, expected, device, *, capacity):
+    for i in (0, 39, 77):
+        x, y, m, meta = val[i]
+        direct = (
+            predict(model, head, x.to(device), meta["xyz"], m, capacity=capacity)
+            .cpu()
+            .numpy()
+        )
+        valid = m.numpy() & (y.numpy() > 0) & (y.numpy() < 20)
+        if not np.array_equal(confusion(direct[valid], y.numpy()[valid]), expected[i]):
+            raise ValueError(f"Direct/cached mismatch {val.ids[i]}")
+
+
+def capacity_trial(args, model, val, rows, train_rows, arrays, report, seq, clean):
+    # Same initialization and frame order. Each fitted model has just 1,972 parameters.
+    arms = (
+        ("point", "point", False),
+        ("local", "local", True),
+        ("shuffled", "mismatch", True),
+        ("rank", "point", True),
+    )
+    report["history"] = {}
+    for name, feature, rank in arms:
+        start = time.monotonic()
+        head, losses = fit(train_rows, feature, args.device, rank=rank)
+        torch.save(head.state_dict(), args.out / f"{name}.pth")
+        report["history"][name] = dict(loss=losses, seconds=time.monotonic() - start)
+        for bounded in (False, True):
+            arm = name + "_cap" if bounded else name
+            cms, changes = evaluate(rows, head, feature, args.device, bounded=bounded)
+            np.testing.assert_array_equal(
+                cms.sum(0) - arrays["v2b"].sum(0), changes.sum(0) - changes.sum(1)
+            )
+            arrays[arm] = cms
+            arrays["transitions_" + arm] = changes
+            report["arms"][arm] = summarize(cms, arrays["v2b"], seq, clean)
+            metrics = report["arms"][arm]
+            print(
+                f"{arm}: F={metrics['F']:.6f} dF={metrics['delta_F']:+.6f}", flush=True
+            )
+        if name == "rank":
+            verify_replay(
+                model, head, val, arrays["rank_cap"], args.device, capacity=True
+            )
+    report["rank_cap_minus"] = {
+        k: delta(arrays["rank_cap"], arrays[k], seq)
+        for k in ("point", "point_cap", "rank", "local_cap", "shuffled_cap")
+    }
+    # Paired difference of per-frame confusion counts, not an estimate of
+    # physical objects. Count any extra foreground-to-vegetation fallback.
+    report["cap_effect"] = {}
+    for arm in ("rank", "point", "local", "shuffled"):
+        before = arrays[arm]
+        after = arrays[arm + "_cap"]
+        report["cap_effect"][arm] = {
+            "delta": delta(after, before, seq),
+            "changed_frames": int(np.any(after != before, axis=(1, 2)).sum()),
+            "fallback_pixels": int((after[:, 15, :] - before[:, 15, :]).sum()),
+        }
+    report["decision"] = capacity_verdict(report)
+
+
 def run(args):
+    capacity = getattr(args, "capacity", False)
     split = args.root / "02_processed" / "splits" / "dense_fog_split.json"
     if sha(split) != SPLIT or sha(args.weights) != WEIGHTS:
         raise ValueError("Frozen seed 42 split or weight SHA mismatch")
@@ -329,7 +477,7 @@ def run(args):
         torch.cuda.reset_peak_memory_stats()
     rows = []
     for i, fid in enumerate(val.ids):
-        row = extract(model, val[i], fid, args.device)
+        row = extract(model, val[i], fid, args.device, capacity=capacity)
         if not np.array_equal(row["baseline"], ref[fid]):
             raise ValueError(f"{fid}: frozen baseline CM mismatch")
         rows.append(row)
@@ -337,6 +485,7 @@ def run(args):
     ideal = np.stack([oracle(r) for r in rows])
     report = dict(
         seed=SEED,
+        variant="v6.1_capacity" if capacity else "v6_original",
         split="dense_fog val",
         test_access=False,
         weights_sha256=WEIGHTS,
@@ -352,7 +501,12 @@ def run(args):
         },
         eligible=sum(len(r["old"]) for r in rows),
         different_contexts=sum(
-            int((r["height"] != r["mismatch"]).any(1).sum()) for r in rows
+            int(
+                (r["point" if capacity else "height"] != r["mismatch"])[r["selected"]]
+                .any(1)
+                .sum()
+            )
+            for r in rows
         ),
         arms={"v2b": summarize(base, base, seq, clean)},
         ideal=delta(ideal, base, seq),
@@ -374,44 +528,20 @@ def run(args):
     else:
         train_rows = []
         for i, fid in enumerate(train.ids):
-            train_rows.append(extract(model, train[i], fid, args.device))
+            train_rows.append(
+                extract(model, train[i], fid, args.device, capacity=capacity)
+            )
             if (i + 1) % 50 == 0:
                 print(f"Frozen backbone {i + 1}/403", flush=True)
         report["history"] = {}
-        for arm in ARMS:
-            start = time.monotonic()
-            head, losses = fit(train_rows, arm, args.device)
-            torch.save(head.state_dict(), args.out / f"{arm}.pth")
-            report["history"][arm] = dict(loss=losses, seconds=time.monotonic() - start)
-            modes = [(arm, True)]
-            if arm == "height":
-                modes.append(("unguarded", False))
-            for name, guard in modes:
-                cms, changes = evaluate(rows, head, arm, args.device, guard)
-                arrays[name] = cms
-                arrays["transitions_" + name] = changes
-                report["arms"][name] = summarize(cms, base, seq, clean)
-            if arm == "height":
-                for i in (0, 39, 77):
-                    x, y, m, meta = val[i]
-                    direct = (
-                        predict(model, head, x.to(args.device), meta["xyz"], m)
-                        .cpu()
-                        .numpy()
-                    )
-                    valid = m.numpy() & (y.numpy() > 0) & (y.numpy() < 20)
-                    if not np.array_equal(
-                        cm_check := confusion(direct[valid], y.numpy()[valid]),
-                        arrays["height"][i],
-                    ):
-                        raise ValueError(
-                            f"Direct/cached mismatch {val.ids[i]}: {cm_check.sum()} points"
-                        )
-        report["height_minus"] = {
-            k: delta(arrays["height"], arrays[k], seq)
-            for k in ("local", "mismatch", "point", "unguarded")
-        }
-        report["decision"] = verdict(report)
+        if capacity:
+            capacity_trial(
+                args, model, val, rows, train_rows, arrays, report, seq, clean
+            )
+        else:
+            original_trial(
+                args, model, val, rows, train_rows, arrays, report, seq, clean
+            )
     if args.device == "cuda":
         report["peak_cuda_allocated_mib"] = torch.cuda.max_memory_allocated() / 2**20
         report["device_name"] = torch.cuda.get_device_name()
@@ -421,10 +551,39 @@ def run(args):
     return report
 
 
+def original_trial(args, model, val, rows, train_rows, arrays, report, seq, clean):
+    base = arrays["v2b"]
+    for arm in ARMS:
+        start = time.monotonic()
+        head, losses = fit(train_rows, arm, args.device)
+        torch.save(head.state_dict(), args.out / f"{arm}.pth")
+        report["history"][arm] = dict(loss=losses, seconds=time.monotonic() - start)
+        modes = [(arm, True)]
+        if arm == "height":
+            modes.append(("unguarded", False))
+        for name, guard in modes:
+            cms, changes = evaluate(rows, head, arm, args.device, guard)
+            arrays[name] = cms
+            arrays["transitions_" + name] = changes
+            report["arms"][name] = summarize(cms, base, seq, clean)
+        if arm == "height":
+            verify_replay(
+                model, head, val, arrays["height"], args.device, capacity=False
+            )
+    report["height_minus"] = {
+        k: delta(arrays["height"], arrays[k], seq)
+        for k in ("local", "mismatch", "point", "unguarded")
+    }
+    report["decision"] = verdict(report)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "weights", "reference", "out"):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--raw-root", type=Path)
+    parser.add_argument(
+        "--capacity", action="store_true", help="Run the V6.1 point allocation trial"
+    )
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")
     print(run(parser.parse_args())["decision"])
