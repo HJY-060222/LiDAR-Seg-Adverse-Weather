@@ -1,6 +1,6 @@
 # V6 · 跨高度分层投票 / Leave-height-out band voting
 
-> **当前入口为 [V6.2：三种子复核、运行及回传指南](V6_2.md)。** 本轮运行 run_v62.ps1，优先复用已完成的 seed 42 的 point.pth。下面是旧 V6 和 [V6.1](V6_1.md) 的历史复现说明。
+> **当前任务为 [V6.2 Point 机制对照与测速](V62_RUN.md)。** 先读 [两包回传清单](V62_RETURN.md) 和 [原创性判断](V62_NOVELTY.md)。使用 run_followup62.ps1，保留原 17 件包。下方为历史流程，旧版 [V6.2](V6_2.md) 和 [V6.1](V6_1.md) 仅用于追溯。
 
 ## Quick start for the GPU host
 
