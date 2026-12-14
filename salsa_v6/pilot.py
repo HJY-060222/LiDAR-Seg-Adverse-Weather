@@ -146,11 +146,11 @@ def allocation_loss(scores, truth, base):
     return torch.stack(terms).mean() if terms else scores.sum() * 0
 
 
-def fit(rows, arm, device, *, rank=False):
-    torch.manual_seed(SEED)
+def fit(rows, arm, device, *, rank=False, seed=SEED):
+    torch.manual_seed(seed)
     model = Readout().to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=1e-4)
-    order = np.random.default_rng(SEED)
+    order = np.random.default_rng(seed)
     history = []
     for _ in range(EPOCHS):
         losses = []

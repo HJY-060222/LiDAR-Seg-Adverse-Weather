@@ -1,6 +1,6 @@
 # V6 · 跨高度分层投票 / Leave-height-out band voting
 
-> **本轮请运行 [V6.1 数量约束与位置排序](V6_1.md)**。必须显式传 `-Capacity`。以下原 V6 命令用于复现已结束的等层投票先导。两组结果分别归档。
+> **当前入口为 [V6.2：三种子复核、运行及回传指南](V6_2.md)。** 本轮运行 run_v62.ps1，优先复用已完成的 seed 42 的 point.pth。下面是旧 V6 和 [V6.1](V6_1.md) 的历史复现说明。
 
 ## Quick start for the GPU host
 
