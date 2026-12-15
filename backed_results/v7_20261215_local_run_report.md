@@ -2,7 +2,7 @@
 
 ## 摘要
 
-在宿主机运行 V7.1 full（`experiment/v7-weather-relations`，commit cd6797bd），产物 `v7_20261215_124715_full.zip`（11件），验包 **PASS_V7_FULL**（SHA `f01127ffb7d395f74ee74b20572a47326496cc1be796219701d5728b4398ae05`）。**两条主判据均为阴性**：科学主问题"天气改变空间类别关联"的支持度为负（四天气等权 `marginal_minus_weather` 宏平均 −0.0068 nat，与预设"应为正"相反）；分割主比较 `blind−point` ΔF=−0.000069、CI[−0.000236,+0.000075]跨零，blind 不优于冻结 Point。按 V7 预注册"完整包阴性也要交"，如实报告。唯一阳性是继承 V6.2 的 `point_vs_v2b` ΔF=+0.0028（CI全正），**不是 V7 的贡献**。全程 test_access=false，无 test 访问、无重训、无调阈值。
+在宿主机运行 V7.1 full（`experiment/v7-weather-relations`，commit cd6797bd），产物 `v7_20261215_124715_full.zip`（11件），验包 **PASS_V7_FULL**（SHA `f01127ffb7d395f74ee74b20572a47326496cc1be796219701d5728b4398ae05`）。**两条主判据均为阴性**：科学主问题"天气改变空间类别关联"的支持度为负（四天气等权 `marginal_minus_weather` cross.macro 宏平均 −0.006414 nat，与预设"应为正"相反）；分割主比较 `blind−point` ΔF=−0.000069、CI[−0.000236,+0.000075]跨零，blind 不优于冻结 Point。按 V7 预注册"完整包阴性也要交"，如实报告。唯一阳性是继承 V6.2 的 `point_vs_v2b` ΔF=+0.0028（CI全正），**不是 V7 的贡献**。全程 test_access=false，无 test 访问、无重训、无调阈值。
 
 ## 运行与核验
 
@@ -14,6 +14,8 @@
 ## 一、科学主问题：天气是否改变空间类别关联（阴性）
 
 判据：19类异层邻居逐帧交叉熵，四天气等权；`边际模型损失 − 天气交互模型损失` 应为正，且超过帧内置换期望表的同一差值（`excess_over_null`）。
+
+**主量（cross.macro，四天气等权）**：marginal−weather = −0.006414 nat、CI[−0.012149,−0.000490]（全负）；excess_over_null = +0.007311 nat、CI[−0.011022,+0.037460]（跨零）。以下逐天气表与 matched_cross 为分层/诊断结果。
 
 | 天气 | marginal−weather (nat) | CI95 | 正序列 | excess_over_null (nat) | CI95 | sensor_acc |
 |---|---:|---|---|---:|---|---:|
@@ -29,7 +31,7 @@
 
 宏平均（四天气等权、三种子）；F 与 global 为 0..1 的 mIoU，差值×100 为百分点。
 
-| 比较 | ΔF | 帧CI95 | 判读 |
+| 比较 | ΔF | 序列区间95% | 判读 |
 |---|---:|---|---|
 | **blind−point（主）** | **−0.000069** | [−0.000236,+0.000075] | CI跨零，blind 不优于冻结 Point |
 | blind−uniform | −0.000119 | [−0.000246,−0.000015] | 略低于四天气等权交互 |

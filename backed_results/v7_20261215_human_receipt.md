@@ -3,7 +3,7 @@
 ## 状态与来源
 
 - **状态**：PASS_V7_FULL
-- **代码分支与 commit**：`experiment/v7-weather-relations`，运行代码 commit `cd6797bd`（Fit common conditional associations jointly and audit V7 archives…）。分析报告另提交于 commit `14a37e2`。本地工作区当前 HEAD 在 main 分支（`8a011b43`），V7 代码以独立 worktree/分支检出运行，未改动源码。
+- **代码分支与 commit**：`experiment/v7-weather-relations`，运行代码 commit `cd6797bd`（Fit common conditional associations jointly and audit V7 archives…）。分析报告提交于 `14a37e2`、人工回执提交于 `ae5314d`、核心 JSON 小包提交于 `199e962`。本地工作区当前 HEAD 在 main 分支（`8a011b43`），V7 代码以独立 worktree/分支检出运行，未改动源码。
 - **执行命令**（在 `03_code（2）` 下，PowerShell）：
   1. 核验原包：`python -B ./salsa_v6/check_v62_package.py ./backed_results/salsa_v62_20261214_211236.zip` → `PASS_ARTIFACTS POSITIVE_VALIDATION_EVIDENCE`
   2. full：`python -B -u ./salsa_v7/main.py full --root $exp --raw-root $raw --weights $weights --original $old --out $out`
@@ -24,6 +24,11 @@
 - SHA-256：**f01127ffb7d395f74ee74b20572a47326496cc1be796219701d5728b4398ae05**
 - 内含11件：manifest.json、observations.npz、tables.npz、transitions.csv、relations.json、sha256.json、s42.npz、s123.npz、s2024.npz、segmentation.json、equal_recall.json（验包 PASS 确认完整）
 
+### 整包回传状态与核心 JSON 小包（2026-12-15 补交）
+
+- **整包未上 GitHub**：整包 326,248,407 字节超过 GitHub 单文件 100 MB 上限，且本机无 git-lfs，普通 git 无法推送。整包原件保留在宿主机 `03_code（2）/backed_results/v7_20261215_124715_full.zip`，字节数与 SHA-256 已按 RETURN.md 逐项复核一致，验包重跑 `PASS_V7_FULL f01127ff…`（日志 `05_results/d42_d45/v7_verify_final.log`）。未强行 add 整包、未覆盖归档。
+- **核心小包已上传**：`backed_results/v7_20261215_124715_core5json.zip`（64,263 字节），从整包直接取出 5 份 JSON，**保持原文件名**：manifest.json、relations.json、segmentation.json、equal_recall.json、sha256.json。逐件 SHA-256 与整包内对应文件字节一致。小包 SHA-256：`d5a2258beb035eb8ce25c865fae18ecf3ee56369e3b7897ac2d5e77ab2f00c23`。提交 `199e962`。小包可核对逐天气、逐种子与等召回明细；无法独立复算 CI、哈希链或逐帧分割 CM——按玻尔 RETURN.md 第 53 行口径如实标注此限制。
+
 ## cross（科学主问题）逐天气与宏平均
 
 `marginal_minus_weather` = 边际模型损失 − 天气交互模型损失，**正值更好**，单位 nat。四天气等权宏平均（`cross.macro`）与该条件的 CI（`cross.macro_ci95`）：
@@ -36,6 +41,8 @@
 | null_marginal_minus_weather | −0.013725 | [−0.044825, +0.003624] |
 | excess_over_null | +0.007311 | [−0.011022, +0.037460] |
 
+**主量口径**：以上 `cross.macro` 的 −0.006414 与 excess_over_null +0.007311 为科学主问题的正式结果；matched_cross（76 共同支持分层）的 −0.006811 / +0.009351 为分层诊断，不作主量。
+
 逐天气 `marginal_minus_weather`：dense_fog −0.007884（CI[−0.015007,−0.001025]，正序列8/21、sensor_acc 0.833）、light_fog −0.010044（CI[−0.022000,+0.000455]，14/31、sensor_acc 0.269）、rain −0.005687（CI[−0.026288,+0.015607]，3/8、sensor_acc 0.562）、snow −0.002041（CI[−0.005841,+0.001502]，43/65、sensor_acc 0.500）。
 
 `matched_cross`（四天气共同支持分层，76 eligible strata）宏平均：marginal_minus_weather = −0.006811、excess_over_null = +0.009351（本报告仅列出宏值，逐层 cells 见 relations.json）。
@@ -44,7 +51,7 @@
 
 ## full 分割主比较（blind−point 与 blind−v2b）
 
-F 为逐帧并集非空的类1..19 IoU 宏平均再对帧平均；差值×100 为百分点。宏平均按天气等权，CI 为跨天气序列配对 bootstrap。
+F 为逐帧并集非空的类1..19 IoU 宏平均再对帧平均；差值×100 为百分点。宏平均按天气等权，区间为按采集序列共享指数权重的 bootstrap **序列区间**（非逐帧 CI；此前运行报告表头『帧 CI』已按核查意见更正）。
 
 | 臂比较（macro） | ΔF | F_ci95 | Δglobal |
 |---|---:|---|---:|
@@ -62,7 +69,7 @@ blind−point 四天气等权 CI 跨零 → 未证明主候选优于冻结 Point
 | blind − blind_raw | −0.000089 | [−0.000255, +0.000081] |
 | blind − blind_marginal | −0.000139 | [−0.000309, +0.000004] |
 | blind − blind_prior | −0.000036 | [−0.000279, +0.000210] |
-| blind − blind_weather | +0.000102 | [−0.000010, +0.000222] |
+| blind − weather | +0.000102 | [−0.000010, +0.000222] |
 | blind − same_only | −0.000055 | [−0.000181, +0.000054] |
 | blind − cross_only | −0.000040 | [−0.000092, +0.000010] |
 | weather − point（已知天气） | −0.000171 | [−0.000374, +0.000004] |
@@ -89,3 +96,11 @@ blind−point 在12单元中6正6负、无一致方向；匹配阈值不用于�
 - 无运行中断、无失败天气/种子/帧；验包 PASS_V7_FULL，11 件齐全。
 - 结果整体为阴性（两条主判据均未支持预设），已如实报告；未解锁 test、未挑分支、未追阳性。
 - 本回执为根据产物字段补写；运行当时的完整控制台原始输出未逐行留存，起止时间以目录时间戳与文件 mtime 为准（如上）。
+
+
+## 与原回执的差异（2026-12-15 回传核查后补记）
+
+1. **新增核心 JSON 小包回传**：因整包超 GitHub 100 MB 上限且无 git-lfs，整包留在宿主机，上传从整包抽出的 5 份 JSON 小包（`v7_20261215_124715_core5json.zip`，提交 `199e962`）；此前回执只叙述整包、未说明平台限制。
+2. **科学主量口径明示**：主量采用 `cross.macro` 的 −0.006414 nat 与 excess_over_null +0.007311；matched_cross 的 −0.006811 / +0.009351 明确降级为分层诊断，不再作主结果摘要。
+3. **术语修正**：对照臂 `blind − blind_weather` 更正为 `blind − weather`（源码无 blind_weather 臂）；分割区间列名由『帧 CI』更正为『序列区间』。
+4. 以上均为文字与回传路径修正，**未改任何实验数值、未重跑、未开启 test、未训练**；原始 full 包字节数与 SHA-256 未变。
