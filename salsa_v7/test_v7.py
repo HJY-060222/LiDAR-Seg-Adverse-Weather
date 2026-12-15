@@ -256,7 +256,39 @@ class Integration(unittest.TestCase):
                 self.assertEqual(
                     main.verify(root / "result_observe.zip"), "PASS_V7_OBSERVE"
                 )
+                self.assertEqual(
+                    len(
+                        (out / "transitions.csv")
+                        .read_text(encoding="utf-8")
+                        .splitlines()
+                    ),
+                    5473,
+                )
+                compared = main.compare(
+                    root / "result_observe.zip", root / "joint.json"
+                )
+                self.assertEqual(compared["source_version"], "V7.1")
                 data = main.load(out / "observations.npz")
+                legacy = root / "legacy"
+                legacy.mkdir()
+                info = main.read(out / "manifest.json")
+                info["variant"] = "V7.0"
+                oldtab = study.folds(data, rel.fit)
+                ex.v.write(legacy / "manifest.json", info)
+                main.save(legacy / "observations.npz", data)
+                main.save(legacy / "tables.npz", oldtab)
+                study.transition_csv(legacy / "transitions.csv", data)
+                ex.v.write(
+                    legacy / "relations.json", main.relation_report(data, oldtab)
+                )
+                main.package(legacy, False, None)
+                back = main.compare(
+                    root / "legacy_observe.zip", root / "old-vs-joint.json"
+                )
+                main.same(compared["reports"], back["reports"])
+                self.assertFalse(back["segmentation_recomputed"])
+                with self.assertRaises(ValueError):
+                    main.compare(root / "legacy_observe.zip", root / "joint.json")
                 tab = main.load(out / "tables.npz")
                 row = ex.evaluate(
                     ex.datasets(root, args.raw_root),

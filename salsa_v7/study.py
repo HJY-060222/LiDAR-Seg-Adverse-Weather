@@ -15,7 +15,7 @@ def group_sum(values, keys, n):
     return result
 
 
-def folds(data):
+def folds(data, fitter=rel.fit):
     """One table per validation sequence. Never see held-out counts when fitting."""
     train = data["train"]
     val = ~train
@@ -37,8 +37,8 @@ def folds(data):
         sizes = np.bincount(w, minlength=4)
         if (sizes == 0).any():
             raise ValueError(f"No non-overlapping training scans for {label}: {sizes}")
-        fitted = rel.fit(group_sum(raw[use], w, 4))
-        null = rel.fit(group_sum(control[use], w, 4))
+        fitted = fitter(group_sum(raw[use], w, 4))
+        null = fitter(group_sum(control[use], w, 4))
         for k, item in zip(("shared", "marginal", "conditional"), fitted):
             result[k].append(item)
         result["anchors"].append(group_sum(data["anchors"][use], w, 4))

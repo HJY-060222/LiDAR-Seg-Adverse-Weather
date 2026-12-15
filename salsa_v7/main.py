@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import association
 import experiment as ex
 import numpy as np
 import relations as rel
@@ -174,7 +175,9 @@ def verify(path, original=None):
         d = load(temp / "observations.npz")
         validate_counts(d)
         tab = load(temp / "tables.npz")
-        rebuilt = study.folds(d)
+        version = info["variant"]
+        check(version in ("V7.0", "V7.1"), "Unknown estimator version")
+        rebuilt = study.folds(d, association.fit if version == "V7.1" else rel.fit)
         check(rebuilt.keys() == tab.keys(), "Bad table keys")
         for k, x in rebuilt.items():
             if x.dtype.kind == "f":
@@ -223,7 +226,14 @@ def package(out, full, original):
 def manifest(args, items):
     scripts = [
         ex.HERE / n
-        for n in ("relations.py", "study.py", "experiment.py", "main.py", "run_v7.ps1")
+        for n in (
+            "association.py",
+            "relations.py",
+            "study.py",
+            "experiment.py",
+            "main.py",
+            "run_v7.ps1",
+        )
     ]
     scripts += [
         ex.ROOT / "salsa_v6" / n
@@ -238,7 +248,9 @@ def manifest(args, items):
         for path in (Path(ds.files[i]), Path(ds.raw_dir) / (fid + ".bin")):
             digest.update(bytes.fromhex(sha(path)))
     return {
-        "variant": "V7.0",
+        "variant": "V7.1",
+        "joint_pseudocount": association.PSEUDO,
+        "joint_tolerance": association.TOL,
         "test_access": False,
         "split": ex.SPLIT,
         "source_sha": ex.SOURCE,
@@ -315,7 +327,7 @@ def run(args):
         d = load(out / "observations.npz")
     if "tables.npz" not in done:
         print("Sequence-excluded fits", flush=True)
-        tab = study.folds(d)
+        tab = study.folds(d, association.fit)
         save(out / "tables.npz", tab)
         study.transition_csv(out / "transitions.csv", d)
         ex.v.write(out / "relations.json", relation_report(d, tab))
@@ -346,6 +358,37 @@ def run(args):
     package(out, full, args.original if full else None)
 
 
+def compare(archive, destination):
+    """Re-estimate relation diagnostics only. Never re-label archived segmentation."""
+    check(not destination.exists(), "Choose a new audit path")
+    verification = verify(archive)
+    with ZipFile(archive) as z:
+        import io
+
+        d = load(io.BytesIO(z.read("observations.npz")))
+        source = json.loads(z.read("manifest.json"))
+        current = json.loads(z.read("relations.json"))
+    prior = source["variant"]
+    other = "V7.0" if prior == "V7.1" else "V7.1"
+    fitter = rel.fit if other == "V7.0" else association.fit
+    recomputed = relation_report(d, study.folds(d, fitter))
+    output = {
+        "archive_sha256": sha(archive),
+        "data_sha": source["data_sha"],
+        "source_version": prior,
+        "verified": verification,
+        "test_access": False,
+        "segmentation_recomputed": False,
+        "synthetic_population": association.population_check(),
+        "reports": {prior: current, other: recomputed},
+    }
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    with destination.open("x", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, allow_nan=False)
+    print("PASS_V71_COMPARISON", destination, sha(destination))
+    return output
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -360,8 +403,13 @@ if __name__ == "__main__":
     p = sub.add_parser("verify")
     p.add_argument("archive", type=Path)
     p.add_argument("--original", type=Path)
+    p = sub.add_parser("compare")
+    p.add_argument("archive", type=Path)
+    p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.action == "verify":
+    if args.action == "compare":
+        compare(args.archive, args.output)
+    elif args.action == "verify":
         print(verify(args.archive, args.original), sha(args.archive))
     else:
         run(args)
