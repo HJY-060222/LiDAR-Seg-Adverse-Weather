@@ -1,0 +1,19 @@
+{
+  "experiment": "reproduce_figure",
+  "prereg_sha": "f6ad9f6d221bcb0d81ab36ec3671c99a3352b34283ae81ad8f4616ac9ffa63a5",
+  "output": "E:\\大三\\论文\\Scratch_Experiment\\05_results\\final\\d3e\\repro_pack_out\\figure4_reproduced.png",
+  "reference_points": [
+    {
+      "name": "no rejection",
+      "value": 0.135639
+    },
+    {
+      "name": "learned gating",
+      "value": 0.140144
+    },
+    {
+      "name": "invalid oracle",
+      "value": 0.160699
+    }
+  ]
+}

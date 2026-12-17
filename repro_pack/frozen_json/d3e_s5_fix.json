@@ -1,0 +1,60 @@
+{
+  "experiment": "d3e_s5_fix",
+  "prereg_sha": "cfec49c60ef162a45f21b0e79f98ff9d7ce034890710b8d9db22c1dca2059fcb",
+  "bug_fix": "B1: y_multi=int64多类 vs y_inv=bool二分类分离;旧布尔版作废",
+  "n_points": 6900443,
+  "n_blocks": 24,
+  "tau": 0.5,
+  "base_pred": "seed42",
+  "aggregation": "三seed qhat按点平均后算一次",
+  "checkpoints": {
+    "no_reject": 0.13563882999412902,
+    "oracle": 0.16069949281712517,
+    "tau05": 0.14014400757370912,
+    "reproduce_s78": {
+      "no_reject": true,
+      "oracle": true,
+      "tau05": true
+    }
+  },
+  "hallucination_fp": {
+    "frozen": 938253,
+    "no_reject": 1569428
+  },
+  "B2_same_estimand": {
+    "no_rejection": {
+      "learned_pooled": 0.14014400757370912,
+      "comparator_pooled": 0.13563882999412902,
+      "point_diff": 0.004505177579580105,
+      "ci95": [
+        0.0024315633235343142,
+        0.0063336229763052325
+      ],
+      "point_in_ci": true
+    },
+    "oracle": {
+      "learned_pooled": 0.14014400757370912,
+      "comparator_pooled": 0.16069949281712517,
+      "point_diff": -0.02055548524341605,
+      "ci95": [
+        -0.02768310958324415,
+        -0.013769821336506867
+      ],
+      "point_in_ci": true
+    },
+    "density_proxy": {
+      "learned_pooled": 0.14014400757370912,
+      "comparator_pooled": 0.1316352542981004,
+      "point_diff": 0.00850875327560871,
+      "ci95": [
+        0.006643939407024308,
+        0.010254359054004555
+      ],
+      "point_in_ci": true
+    }
+  },
+  "note": "点估计与CI同为156帧/同点集/同tau/同base_pred/同pooled mIoUOF;S5 FPR工作点与tau0.5分开报",
+  "test_access": "s78_cache_recompute",
+  "zero_training": true,
+  "generated": "2026-12-16 19:21:32"
+}

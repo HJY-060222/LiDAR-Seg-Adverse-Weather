@@ -1,0 +1,7 @@
+{
+  "experiment": "compare_with_paper",
+  "n_fails": 0,
+  "fails": [],
+  "docx": "E:\\大三\\论文\\Learning Semantic Decidability in Snowy LiDAR Point Clouds with Explicit Invalid-Label Supervision.docx",
+  "tol": 0.0001
+}

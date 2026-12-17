@@ -1,0 +1,205 @@
+{
+  "branch": "experiment/repro-pack-20261217",
+  "chunk_bytes": 20971520,
+  "files": {
+    "test_points.npz": {
+      "source": "test_points.npz",
+      "n_parts": 22,
+      "total_bytes": 447975560,
+      "chunk_bytes": 20971520,
+      "parts": [
+        {
+          "part": 1,
+          "name": "repro_pack/raw/test_points.npz.part001of022",
+          "size": 20971520,
+          "sha256": "30ed2e0e356c0db908cc5d146bb23246c0ac1f56ed20240a8f0c6a03e79dfae1"
+        },
+        {
+          "part": 2,
+          "name": "repro_pack/raw/test_points.npz.part002of022",
+          "size": 20971520,
+          "sha256": "1ca3be7227d57878196d0af703f920821d7408fd48cd5ffbfa144bb1d4c4978c"
+        },
+        {
+          "part": 3,
+          "name": "repro_pack/raw/test_points.npz.part003of022",
+          "size": 20971520,
+          "sha256": "6c88dbbb9c2ac4aa5eb0d53b48aaba8e8c9327ccec74416ebb5f65480712a959"
+        },
+        {
+          "part": 4,
+          "name": "repro_pack/raw/test_points.npz.part004of022",
+          "size": 20971520,
+          "sha256": "b2d61a60771ea616a4583b50ada2e3f63e8071faf119125c559f666ede10479d"
+        },
+        {
+          "part": 5,
+          "name": "repro_pack/raw/test_points.npz.part005of022",
+          "size": 20971520,
+          "sha256": "3ba25d90ce9d5a88e2841ff802a69e374789abf5e31bdb149b45082f5d8adc93"
+        },
+        {
+          "part": 6,
+          "name": "repro_pack/raw/test_points.npz.part006of022",
+          "size": 20971520,
+          "sha256": "1e0378c338e18de28622ca2acae8344b64d842e2934acd24f0b9a3290309cd28"
+        },
+        {
+          "part": 7,
+          "name": "repro_pack/raw/test_points.npz.part007of022",
+          "size": 20971520,
+          "sha256": "1015fa17d43a522f17c1c101e3cdcc590ec2ebc9fcb8f323060859f39a8d8aa1"
+        },
+        {
+          "part": 8,
+          "name": "repro_pack/raw/test_points.npz.part008of022",
+          "size": 20971520,
+          "sha256": "482664ab21c2cda24bcce8da64bab8f39ef2b107272e2cea4bd492ffc5d7ac77"
+        },
+        {
+          "part": 9,
+          "name": "repro_pack/raw/test_points.npz.part009of022",
+          "size": 20971520,
+          "sha256": "92f9eb55dedf72f08052bfc86849998cd729f69d39be067d0687fba4c95209b3"
+        },
+        {
+          "part": 10,
+          "name": "repro_pack/raw/test_points.npz.part010of022",
+          "size": 20971520,
+          "sha256": "f2dff2a66634e2ddaa18c5671652248f2612357b3155b7fb500b605b8f9baa3b"
+        },
+        {
+          "part": 11,
+          "name": "repro_pack/raw/test_points.npz.part011of022",
+          "size": 20971520,
+          "sha256": "b2d27845c2e58c6cc42f9d09c1a6fa85ff2475a100ec682980bb47460e29969f"
+        },
+        {
+          "part": 12,
+          "name": "repro_pack/raw/test_points.npz.part012of022",
+          "size": 20971520,
+          "sha256": "ed4a6212cab6998063e91bd60fe89e74c42fb783c9da94bf4776adb4dcffe372"
+        },
+        {
+          "part": 13,
+          "name": "repro_pack/raw/test_points.npz.part013of022",
+          "size": 20971520,
+          "sha256": "cc7a52b085320f6f7d166999a9057f42740ba9a067c2b234c4bffc5f28f6bcbb"
+        },
+        {
+          "part": 14,
+          "name": "repro_pack/raw/test_points.npz.part014of022",
+          "size": 20971520,
+          "sha256": "bea6a3c47e157e202297e320f24badf146fb7a7f5739b92c6aa8731d732e10d6"
+        },
+        {
+          "part": 15,
+          "name": "repro_pack/raw/test_points.npz.part015of022",
+          "size": 20971520,
+          "sha256": "e9c446dd7f1e94afaea6c94c28fdd1238d5561f0d5465aed283dae164eabf5c9"
+        },
+        {
+          "part": 16,
+          "name": "repro_pack/raw/test_points.npz.part016of022",
+          "size": 20971520,
+          "sha256": "26a0a74c62e1b80d0c3d517b084ef13b6a5977e98e8813507b8a39ef3068266b"
+        },
+        {
+          "part": 17,
+          "name": "repro_pack/raw/test_points.npz.part017of022",
+          "size": 20971520,
+          "sha256": "79680bbe3b80993d1582d0e78d6de60eb327660e31765332d4c7e73a739b5bc7"
+        },
+        {
+          "part": 18,
+          "name": "repro_pack/raw/test_points.npz.part018of022",
+          "size": 20971520,
+          "sha256": "5c1d2452d738b729aeb2185b0c7420da7e2385eee462cb086e1a1cac5c69972e"
+        },
+        {
+          "part": 19,
+          "name": "repro_pack/raw/test_points.npz.part019of022",
+          "size": 20971520,
+          "sha256": "dc7915f1675ec70669bcbe85b8b434778173812e1b99d733f34c7c6f8162fb4e"
+        },
+        {
+          "part": 20,
+          "name": "repro_pack/raw/test_points.npz.part020of022",
+          "size": 20971520,
+          "sha256": "1573f9bfc8ceb6ce4dadfa69ffc8cf93e0b277fdf113740b6713e93a8bca8255"
+        },
+        {
+          "part": 21,
+          "name": "repro_pack/raw/test_points.npz.part021of022",
+          "size": 20971520,
+          "sha256": "9d3f9fb99fa4eb93d05edf9d93456f8b4df05353fd2132fef04119f10572503b"
+        },
+        {
+          "part": 22,
+          "name": "repro_pack/raw/test_points.npz.part022of022",
+          "size": 7573640,
+          "sha256": "a06d9cc130ba2d8f48dd8b21f930b077ab777ec78cc1a265f59ef5e670de1e18"
+        }
+      ],
+      "merge_command": "cat repro_pack/raw/test_points.npz.part* > test_points.npz"
+    },
+    "frozen_output_ledger.npz": {
+      "source": "frozen_output_ledger.npz",
+      "n_parts": 8,
+      "total_bytes": 148315398,
+      "chunk_bytes": 20971520,
+      "parts": [
+        {
+          "part": 1,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part001of008",
+          "size": 20971520,
+          "sha256": "d974246b6f10a71e386f28073203b36ed2491c60e74605578da5967a4ebf2164"
+        },
+        {
+          "part": 2,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part002of008",
+          "size": 20971520,
+          "sha256": "08271e79b9a723566b7f0fe01991d253128a51cef09d7ddcf8f5d8b85394e3a0"
+        },
+        {
+          "part": 3,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part003of008",
+          "size": 20971520,
+          "sha256": "c5cc55a3fb20670b932ee31c214bacd89dbbc0054a1f11615b60768ed19323d5"
+        },
+        {
+          "part": 4,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part004of008",
+          "size": 20971520,
+          "sha256": "fa9ae0d1abe4c2c91acd134fd0ef75083371f9ce1033994364c3a725108870cb"
+        },
+        {
+          "part": 5,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part005of008",
+          "size": 20971520,
+          "sha256": "f9f4f3f90fcc2e3c169e8dee35f42303d9c722dbf726730ba3ff3c9690cc221c"
+        },
+        {
+          "part": 6,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part006of008",
+          "size": 20971520,
+          "sha256": "4eed70db22818aa0cd82034886b2b8fcf99bc356cc8d80c32a37700ac64c7271"
+        },
+        {
+          "part": 7,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part007of008",
+          "size": 20971520,
+          "sha256": "69db723b7a21b4faa7ce78012977d6a3c32d7806d09e94438436164f8e9b6356"
+        },
+        {
+          "part": 8,
+          "name": "repro_pack/raw/frozen_output_ledger.npz.part008of008",
+          "size": 1514758,
+          "sha256": "5d7cfb209743b285eebf212ff7ae31873bb3544988443fbe895771049496a915"
+        }
+      ],
+      "merge_command": "cat repro_pack/raw/frozen_output_ledger.npz.part* > frozen_output_ledger.npz"
+    }
+  },
+  "note": "大文件已拆20MB分卷;下载后按merge_command用cat合并(Windows: copy /b 或用python),逐卷SHA256在parts中"
+}

@@ -1,0 +1,23 @@
+{
+  "experiment": "invariant_tests",
+  "prereg_sha": "2c5bd1b4b437a3bd708dcf0ca66eb2c239cba5c52f1cd6a3b9b6f019048213ac",
+  "results": [
+    {
+      "test": "T1",
+      "pass_": true
+    },
+    {
+      "test": "T2",
+      "pass_": true,
+      "hallucination_fp_synthetic": 1194597
+    },
+    {
+      "test": "T3",
+      "pass_": true
+    },
+    {
+      "test": "T4",
+      "pass_": true
+    }
+  ]
+}

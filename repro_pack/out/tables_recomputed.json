@@ -1,0 +1,219 @@
+{
+  "experiment": "recompute_tables",
+  "prereg_sha": "d6ec51b85499b4e32c517610672200b600252d586d4f6e4af413462097c7bdbc",
+  "prereg": {
+    "task": "recompute_tables",
+    "rules": [
+      "零训练:只读冻结JSON/NPZ重算Table3/4/5全部数值,不前向不重训",
+      "Table3三子AUPRC从ledger逐点现算;派生量(mean/SD/差/减少率)全部现算不抄成品",
+      "74序列区间取recompute_74seq*.json;误差>1e-4报错不掩盖",
+      "density proxy标protocol-inconsistent禁作阳性;DSOR/DROR用原协议值"
+    ],
+    "created": "2026-12-17T12:16:40",
+    "sha256": "d6ec51b85499b4e32c517610672200b600252d586d4f6e4af413462097c7bdbc"
+  },
+  "source_files": [
+    {
+      "path": "05_results\\final\\d3_enhanced\\s78_miouof_summary.json",
+      "exists": true,
+      "size": 2254,
+      "sha256": "ed613f0e65f209c12d08b948a0a874b3031469219fc464467057fddd4c7fa010"
+    },
+    {
+      "path": "05_results\\final\\d3_enhanced\\s79_zero_train_baselines.json",
+      "exists": true,
+      "size": 2641,
+      "sha256": "cd3e68f6e605a2fb83a0d60e3dccc27983e0e6c119f9ced2486d476114007475"
+    },
+    {
+      "path": "05_results\\final\\d3e\\d3e_s2_native_dsor_full156.json",
+      "exists": true,
+      "size": 1170,
+      "sha256": "391c8766b3a09d8f12e9611778f82088a2d822e48977871e2d464b1022f4902f"
+    },
+    {
+      "path": "05_results\\final\\d3e\\d3e_s1_pair_seed.json",
+      "exists": true,
+      "size": 916,
+      "sha256": "fae65251025599598a50304c5ddaa04daf74a401a77a73e984d64a6b86d4dfea"
+    },
+    {
+      "path": "05_results\\final\\d3e\\d3e_s6_eval.json",
+      "exists": true,
+      "size": 656,
+      "sha256": "cf9e2d4ce7921005030ee844c8be3d669a4a28c3ff2277f2d4bd09b796b12e23"
+    },
+    {
+      "path": "05_results\\final\\d3e\\d3e_e1.json",
+      "exists": true,
+      "size": 1338,
+      "sha256": "5284cc9fe115ee56858d2b4a226f32e77da085f7d9353726ed4551facf050890"
+    },
+    {
+      "path": "05_results\\final\\d3e\\recompute_74seq.json",
+      "exists": true,
+      "size": 1688,
+      "sha256": "84dedff2f195e4e872c89d5350cc118daf612cc396335df2d2dab55e1362bac6"
+    },
+    {
+      "path": "05_results\\final\\d3e\\recompute_74seq_fast.json",
+      "exists": true,
+      "size": 1700,
+      "sha256": "5aaaa26522a9d22e65b8e7d397116cc10f4cdfde528d09c057fe5546b1cfb162"
+    },
+    {
+      "path": "05_results\\final\\d3e\\reanalysis_seqmap_verify.json",
+      "exists": true,
+      "size": 431,
+      "sha256": "1a51f5b849f2a358f4659fc43ce47c23821305eea1f05bd3e1122e0b8799abdc"
+    },
+    {
+      "path": "05_results\\final\\d3e\\pointwise\\frozen_output_ledger.npz",
+      "exists": true,
+      "size": 148315398,
+      "sha256": "0e9cebfb04be264b97ad4e953176e1435bc1963e6f559bdb723b62d9aee9b151"
+    },
+    {
+      "path": "03_code（2）\\d3_enhanced_directions\\outputs\\s78\\test_points.npz",
+      "exists": true,
+      "size": 447975560,
+      "sha256": "3b6bb6106aaa951166e2e09d71f6c559f96bf6afcdb77b1c6be190c10ee5e11b"
+    }
+  ],
+  "tables": {
+    "Table3": {
+      "title": "Invalid-annotation ranking on the complete 156-frame snow test set",
+      "rows": [
+        {
+          "model": "B-mask, seed 42",
+          "auprc": 0.729052,
+          "aggregation": "globally pooled points"
+        },
+        {
+          "model": "B-mask, seed 123",
+          "auprc": 0.742893,
+          "aggregation": "globally pooled points"
+        },
+        {
+          "model": "B-mask, seed 2024",
+          "auprc": 0.743101,
+          "aggregation": "globally pooled points"
+        },
+        {
+          "model": "B-mask, three-seed summary",
+          "auprc": 0.7383,
+          "sd": 0.0081,
+          "aggregation": "mean +/- sample SD of seed-specific AUPRCs"
+        },
+        {
+          "model": "B-mask, point-wise three-seed ensemble",
+          "auprc": 0.766042,
+          "aggregation": "score averaging before pooled AUPRC"
+        },
+        {
+          "model": "Native 3D DSOR",
+          "auprc": 0.2804,
+          "aggregation": "continuous score on aligned points"
+        },
+        {
+          "model": "Native 3D fixed-radius inverse neighbor count",
+          "auprc": 0.1981,
+          "aggregation": "continuous score on aligned points"
+        }
+      ]
+    },
+    "Table4": {
+      "title": "Closed-loop results on all 156 snow-test frames",
+      "rows": [
+        {
+          "q": "mIoUOF, no rejection",
+          "value": 0.135639,
+          "ci95": [
+            0.126764,
+            0.144882
+          ]
+        },
+        {
+          "q": "mIoUOF, learned gating",
+          "value": 0.140144,
+          "ci95": [
+            0.130797,
+            0.149546
+          ]
+        },
+        {
+          "q": "mIoUOF, range-view density proxy",
+          "value": 0.135642,
+          "note": "protocol-inconsistent proxy; descriptive only, NOT evidence of benefit"
+        },
+        {
+          "q": "mIoUOF, invalid oracle",
+          "value": 0.160699,
+          "ci95": [
+            0.15019,
+            0.170302
+          ]
+        },
+        {
+          "q": "Hallucination false positives",
+          "before": 1569428,
+          "after": 938253,
+          "reduction_pct": 40.2
+        },
+        {
+          "q": "False-invalid rejections",
+          "value": 106317
+        },
+        {
+          "q": "Learned minus no rejection",
+          "value": 0.004505,
+          "ci95": [
+            0.00274,
+            0.006219
+          ]
+        },
+        {
+          "q": "Learned minus invalid oracle",
+          "value": -0.020555,
+          "ci95": [
+            -0.026054,
+            -0.01501
+          ]
+        }
+      ]
+    },
+    "Table5": {
+      "title": "Semantic-only and frozen-backbone controls across three seeds",
+      "rows": [
+        {
+          "seed": 42,
+          "b_sem": 0.178364,
+          "s_sem": 0.199952,
+          "b_minus_s": -0.0216,
+          "c_auprc": 0.622054,
+          "b_auprc": 0.729052,
+          "c_minus_b": -0.106998
+        },
+        {
+          "seed": 123,
+          "b_sem": 0.184535,
+          "s_sem": 0.200574,
+          "b_minus_s": -0.016,
+          "c_auprc": 0.68226,
+          "b_auprc": 0.742893,
+          "c_minus_b": -0.060634
+        },
+        {
+          "seed": 2024,
+          "b_sem": 0.186736,
+          "s_sem": 0.199416,
+          "b_minus_s": -0.0127,
+          "c_auprc": 0.663988,
+          "b_auprc": 0.743101,
+          "c_minus_b": -0.079113
+        }
+      ]
+    }
+  },
+  "note": "三子AUPRC从ledger逐点现算,可独立复核;Figure4由reproduce_figure.py出"
+}
