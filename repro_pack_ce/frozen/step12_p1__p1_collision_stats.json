@@ -1,0 +1,246 @@
+{
+  "experiment": "p1_collision",
+  "collision_rule": "最近回波amin,平局最小原始点序,未保留点丢弃",
+  "projection": "spherical 64x2048 (legacy/s02_project_lidar.py)",
+  "evaluation_population": "M=valid∪invalid 去重占用像素;损失/AUPRC/闭环均基于此",
+  "splits": {
+    "train": {
+      "aggregate": {
+        "raw": 24422426,
+        "fov_raw": 24422426,
+        "dropped_fov": 0,
+        "collision_dropped": 269347,
+        "kept_pixels": 24153079,
+        "rv_mask_pixels": 24153081,
+        "valid": 17596730,
+        "invalid": 2866362,
+        "ignore": 3689989,
+        "frames": 460,
+        "kept_ratio": 0.98897
+      },
+      "sample_frames": [
+        {
+          "fid": "2018-02-04_11-09-42_00400",
+          "raw": 110211,
+          "fov_raw": 110211,
+          "dropped_fov": 0,
+          "collision_dropped": 2788,
+          "kept_pixels": 107423,
+          "rv_mask_pixels": 107423,
+          "valid": 83864,
+          "invalid": 50,
+          "ignore": 23509
+        },
+        {
+          "fid": "2018-02-04_11-22-09_00100",
+          "raw": 110436,
+          "fov_raw": 110436,
+          "dropped_fov": 0,
+          "collision_dropped": 2649,
+          "kept_pixels": 107787,
+          "rv_mask_pixels": 107787,
+          "valid": 86236,
+          "invalid": 102,
+          "ignore": 21449
+        },
+        {
+          "fid": "2018-02-04_11-22-09_00200",
+          "raw": 110349,
+          "fov_raw": 110349,
+          "dropped_fov": 0,
+          "collision_dropped": 2753,
+          "kept_pixels": 107596,
+          "rv_mask_pixels": 107596,
+          "valid": 85298,
+          "invalid": 60,
+          "ignore": 22238
+        },
+        {
+          "fid": "2018-02-04_11-23-28_00000",
+          "raw": 110659,
+          "fov_raw": 110659,
+          "dropped_fov": 0,
+          "collision_dropped": 3138,
+          "kept_pixels": 107521,
+          "rv_mask_pixels": 107521,
+          "valid": 83200,
+          "invalid": 288,
+          "ignore": 24033
+        },
+        {
+          "fid": "2018-02-04_11-25-44_00100",
+          "raw": 110280,
+          "fov_raw": 110280,
+          "dropped_fov": 0,
+          "collision_dropped": 3776,
+          "kept_pixels": 106504,
+          "rv_mask_pixels": 106504,
+          "valid": 80702,
+          "invalid": 325,
+          "ignore": 25477
+        }
+      ]
+    },
+    "val": {
+      "aggregate": {
+        "raw": 4499762,
+        "fov_raw": 4499762,
+        "dropped_fov": 0,
+        "collision_dropped": 54719,
+        "kept_pixels": 4445043,
+        "rv_mask_pixels": 4445041,
+        "valid": 3110083,
+        "invalid": 496706,
+        "ignore": 838252,
+        "frames": 78,
+        "kept_ratio": 0.98784
+      },
+      "sample_frames": [
+        {
+          "fid": "2018-02-04_11-20-41_00000",
+          "raw": 111392,
+          "fov_raw": 111392,
+          "dropped_fov": 0,
+          "collision_dropped": 2574,
+          "kept_pixels": 108818,
+          "rv_mask_pixels": 108818,
+          "valid": 86888,
+          "invalid": 50,
+          "ignore": 21880
+        },
+        {
+          "fid": "2018-02-04_11-20-41_00100",
+          "raw": 110135,
+          "fov_raw": 110135,
+          "dropped_fov": 0,
+          "collision_dropped": 3848,
+          "kept_pixels": 106287,
+          "rv_mask_pixels": 106287,
+          "valid": 78243,
+          "invalid": 121,
+          "ignore": 27923
+        },
+        {
+          "fid": "2018-02-04_11-29-58_00200",
+          "raw": 109996,
+          "fov_raw": 109996,
+          "dropped_fov": 0,
+          "collision_dropped": 3504,
+          "kept_pixels": 106492,
+          "rv_mask_pixels": 106492,
+          "valid": 81555,
+          "invalid": 861,
+          "ignore": 24076
+        },
+        {
+          "fid": "2018-02-04_12-53-03_00100",
+          "raw": 111088,
+          "fov_raw": 111088,
+          "dropped_fov": 0,
+          "collision_dropped": 4639,
+          "kept_pixels": 106449,
+          "rv_mask_pixels": 106448,
+          "valid": 74675,
+          "invalid": 224,
+          "ignore": 31549
+        },
+        {
+          "fid": "2018-02-05_22-27-19_00100",
+          "raw": 55532,
+          "fov_raw": 55532,
+          "dropped_fov": 0,
+          "collision_dropped": 509,
+          "kept_pixels": 55023,
+          "rv_mask_pixels": 55024,
+          "valid": 43571,
+          "invalid": 1064,
+          "ignore": 10389
+        }
+      ]
+    },
+    "test": {
+      "aggregate": {
+        "raw": 8590990,
+        "fov_raw": 8590990,
+        "dropped_fov": 0,
+        "collision_dropped": 98949,
+        "kept_pixels": 8492041,
+        "rv_mask_pixels": 8492039,
+        "valid": 5331015,
+        "invalid": 1569428,
+        "ignore": 1591596,
+        "frames": 156,
+        "kept_ratio": 0.98848
+      },
+      "sample_frames": [
+        {
+          "fid": "2018-12-18_11-03-20_00000",
+          "raw": 54185,
+          "fov_raw": 54185,
+          "dropped_fov": 0,
+          "collision_dropped": 1086,
+          "kept_pixels": 53099,
+          "rv_mask_pixels": 53099,
+          "valid": 28344,
+          "invalid": 10362,
+          "ignore": 14393
+        },
+        {
+          "fid": "2018-12-18_11-12-00_02400",
+          "raw": 54303,
+          "fov_raw": 54303,
+          "dropped_fov": 0,
+          "collision_dropped": 678,
+          "kept_pixels": 53625,
+          "rv_mask_pixels": 53625,
+          "valid": 27285,
+          "invalid": 14330,
+          "ignore": 12010
+        },
+        {
+          "fid": "2018-12-18_11-27-57_00900",
+          "raw": 54449,
+          "fov_raw": 54449,
+          "dropped_fov": 0,
+          "collision_dropped": 415,
+          "kept_pixels": 54034,
+          "rv_mask_pixels": 54034,
+          "valid": 38271,
+          "invalid": 4851,
+          "ignore": 10912
+        },
+        {
+          "fid": "2018-12-18_11-32-02_00200",
+          "raw": 54980,
+          "fov_raw": 54980,
+          "dropped_fov": 0,
+          "collision_dropped": 641,
+          "kept_pixels": 54339,
+          "rv_mask_pixels": 54339,
+          "valid": 34295,
+          "invalid": 7736,
+          "ignore": 12308
+        },
+        {
+          "fid": "2018-12-18_11-33-15_01000",
+          "raw": 54987,
+          "fov_raw": 54987,
+          "dropped_fov": 0,
+          "collision_dropped": 709,
+          "kept_pixels": 54278,
+          "rv_mask_pixels": 54278,
+          "valid": 33814,
+          "invalid": 5925,
+          "ignore": 14539
+        }
+      ]
+    }
+  },
+  "assertions": {
+    "A1_pointidx_unique_backref": "PASS",
+    "A2_native3d_learned_same_M": "PASS (p1_01 强断言)",
+    "A3_test_denominator": "PASS"
+  },
+  "note": "每帧原始回波含视场外点；碰撞丢弃=视场内点数-唯一像素数；保留率抽样98-99%，碰撞量小但按清单必须报",
+  "generated": "2026-12-19 23:46:48"
+}

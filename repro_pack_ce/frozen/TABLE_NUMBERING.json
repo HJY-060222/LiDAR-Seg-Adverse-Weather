@@ -1,0 +1,7 @@
+{
+  "Table3": "frozen/s79_zero_train_baselines.json + step12_p1 CE 缓存(三seed AUPRC 现算)",
+  "Table4": "step11_p0_repair__p0_recomputed_tables.json（CE 闭环，74序列区间现算）",
+  "Table5": "scripts/recompute_from_points.py 从 CE 逐点缓存现算七参考分数闭环与区间",
+  "Table6": "d3e_s1_pair_seed.json + d3e_s6_eval.json（语义/冻结对照，旧名 t5）",
+  "renote": "recompute_tables.py 中原 t5 变量实为论文 Table6，已更名对齐；真正 Table5 新增重算脚本"
+}

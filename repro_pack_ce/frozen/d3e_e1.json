@@ -1,0 +1,48 @@
+{
+  "experiment": "E1",
+  "prereg_sha": "916c992dedace0dfb6e9f4cea981abc1f716b723b81ab34408849bbedb6a9f40",
+  "source": "s78 test_points.npz (existing cache, per-config closed-loop once)",
+  "baselines": {
+    "msp": {
+      "tau_frozen": 0.99,
+      "miou_of": 0.13563882999412902,
+      "fp_invalid": 1569428.0,
+      "fi": 0.0
+    },
+    "entropy": {
+      "tau_frozen": 0.9,
+      "miou_of": 0.13563855338204323,
+      "fp_invalid": 1569386.0,
+      "fi": 49.0
+    },
+    "maxlogit": {
+      "tau_frozen": 0.6,
+      "miou_of": 0.13563914223518517,
+      "fp_invalid": 1569428.0,
+      "fi": 5.0
+    },
+    "energy": {
+      "tau_frozen": 0.99,
+      "miou_of": 0.13563882999412902,
+      "fp_invalid": 1569428.0,
+      "fi": 0.0
+    },
+    "dsor": {
+      "tau_frozen": 0.7,
+      "miou_of": 0.13564207410004253,
+      "fp_invalid": 1569150.0,
+      "fi": 1196.0
+    }
+  },
+  "ours_miou_of": 0.140144,
+  "best_baseline": "dsor",
+  "delta_vs_best": 0.00450192589995746,
+  "delta_ci95": [
+    0.0005532983800016363,
+    0.0022226081901813534
+  ],
+  "ci_lower_gt_zero": true,
+  "note": "本文mIoU_OF点估计0.1401来自s78落盘;CI为本文score(τ=0.5)vs最优基线逐帧差按序列块10000次",
+  "test_access": "cached_points_per_config_once",
+  "generated": "2026-12-14 20:54:32"
+}

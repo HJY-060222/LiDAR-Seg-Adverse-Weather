@@ -1,0 +1,186 @@
+{
+  "experiment": "p1_seed_align",
+  "n_test": 6900443,
+  "n_sequences": 74,
+  "sets": {
+    "three_seed_aligned": {
+      "set": "three_seed_aligned",
+      "mode": "three_seed",
+      "base": "seed42",
+      "rows": [
+        {
+          "score": "learned",
+          "tau_frozen": 0.6,
+          "val_mIoUOF": 0.172205,
+          "test_mIoUOF": 0.14829137458986863,
+          "hallucination_fp": 865183,
+          "fi": 126457
+        },
+        {
+          "score": "msp",
+          "tau_frozen": 0.99,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235068839893783,
+          "hallucination_fp": 1569428,
+          "fi": 0,
+          "learned_minus_this": {
+            "mean": 0.00264,
+            "ci95": [
+              0.0015176499873778538,
+              0.0037211249220111633
+            ],
+            "n": 69
+          }
+        },
+        {
+          "score": "entropy",
+          "tau_frozen": 0.9,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235087807241598,
+          "hallucination_fp": 1569423,
+          "fi": 3,
+          "learned_minus_this": {
+            "mean": 0.00264,
+            "ci95": [
+              0.0015176010876872617,
+              0.0037210022929291763
+            ],
+            "n": 69
+          }
+        },
+        {
+          "score": "maxlogit",
+          "tau_frozen": 0.99,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235068839893783,
+          "hallucination_fp": 1569428,
+          "fi": 0,
+          "learned_minus_this": {
+            "mean": 0.00264,
+            "ci95": [
+              0.0015176499873778538,
+              0.0037211249220111633
+            ],
+            "n": 69
+          }
+        },
+        {
+          "score": "energy",
+          "tau_frozen": 0.99,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235068839893783,
+          "hallucination_fp": 1569428,
+          "fi": 0,
+          "learned_minus_this": {
+            "mean": 0.00264,
+            "ci95": [
+              0.0015176499873778538,
+              0.0037211249220111633
+            ],
+            "n": 69
+          }
+        }
+      ],
+      "winner": {
+        "score": "learned",
+        "miou_of": 0.14829137458986863,
+        "beats_learned": false
+      }
+    },
+    "seed42_aligned": {
+      "set": "seed42_aligned",
+      "mode": "seed42",
+      "base": "seed42",
+      "rows": [
+        {
+          "score": "learned",
+          "tau_frozen": 0.7,
+          "val_mIoUOF": 0.171456,
+          "test_mIoUOF": 0.14668510208198102,
+          "hallucination_fp": 980602,
+          "fi": 106216
+        },
+        {
+          "score": "msp",
+          "tau_frozen": 0.9,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235068839893783,
+          "hallucination_fp": 1569428,
+          "fi": 0,
+          "learned_minus_this": {
+            "mean": 0.001879,
+            "ci95": [
+              0.0009281231695942601,
+              0.0027976200169971157
+            ],
+            "n": 69
+          }
+        },
+        {
+          "score": "entropy",
+          "tau_frozen": 0.9,
+          "val_mIoUOF": 0.169201,
+          "test_mIoUOF": 0.14234705529642544,
+          "hallucination_fp": 1569364,
+          "fi": 93,
+          "learned_minus_this": {
+            "mean": 0.001881,
+            "ci95": [
+              0.0009272177985178022,
+              0.0028006973692378794
+            ],
+            "n": 69
+          }
+        },
+        {
+          "score": "maxlogit",
+          "tau_frozen": 0.3,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235088424462852,
+          "hallucination_fp": 1569427,
+          "fi": 9,
+          "learned_minus_this": {
+            "mean": 0.001879,
+            "ci95": [
+              0.0009281193933654877,
+              0.002797363261437122
+            ],
+            "n": 69
+          }
+        },
+        {
+          "score": "energy",
+          "tau_frozen": 0.99,
+          "val_mIoUOF": 0.1692,
+          "test_mIoUOF": 0.14235068839893783,
+          "hallucination_fp": 1569428,
+          "fi": 0,
+          "learned_minus_this": {
+            "mean": 0.001879,
+            "ci95": [
+              0.0009281231695942601,
+              0.0027976200169971157
+            ],
+            "n": 69
+          }
+        }
+      ],
+      "winner": {
+        "score": "learned",
+        "miou_of": 0.14668510208198102,
+        "beats_learned": false
+      }
+    }
+  },
+  "learned_seed42_single_row": {
+    "score": "learned seed42 single",
+    "tau_frozen": 0.7,
+    "val_mIoUOF": 0.171456,
+    "test_mIoUOF": 0.14668510208198102,
+    "fi": 106216,
+    "hallucination_fp": 980602,
+    "tau05_mIoUOF": 0.14674773123779153
+  },
+  "note": "learned seed42 单模型行供 Table5 新增;两套都放结果;CI 为固定模型/底图/阈值下的策略区间,非算法级区间",
+  "generated": "2026-12-19 23:51:15"
+}

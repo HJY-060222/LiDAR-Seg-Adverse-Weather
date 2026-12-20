@@ -1,0 +1,35 @@
+{
+  "experiment": "p1_export_ce",
+  "splits": {
+    "val": {
+      "split": "val",
+      "n_frames": 78,
+      "n_points": 3606789,
+      "seeds": [
+        42,
+        123,
+        2024
+      ],
+      "source_ce_b": "E:\\大三\\论文\\Scratch_Experiment\\04_runs\\decidability_ce_fix",
+      "source_ce_frz": "E:\\大三\\论文\\Scratch_Experiment\\04_runs\\frozen_head_ce",
+      "zt_baselines": "从CE重训seg logits导出: msp/entropy/maxlogit/energy",
+      "note": "learned q 与零训练基线均来自 CE 重训模型，训练评估一致；点序与旧缓存强断言一致"
+    },
+    "test": {
+      "split": "test",
+      "n_frames": 156,
+      "n_points": 6900443,
+      "seeds": [
+        42,
+        123,
+        2024
+      ],
+      "source_ce_b": "E:\\大三\\论文\\Scratch_Experiment\\04_runs\\decidability_ce_fix",
+      "source_ce_frz": "E:\\大三\\论文\\Scratch_Experiment\\04_runs\\frozen_head_ce",
+      "zt_baselines": "从CE重训seg logits导出: msp/entropy/maxlogit/energy",
+      "note": "learned q 与零训练基线均来自 CE 重训模型，训练评估一致；点序与旧缓存强断言一致"
+    }
+  },
+  "note": "P1 所有下游脚本统一读此 CE 缓存，不再读旧模型分数",
+  "generated": "2026-12-19 23:46:04"
+}

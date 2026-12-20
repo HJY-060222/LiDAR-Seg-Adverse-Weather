@@ -1,0 +1,21 @@
+{
+  "experiment": "p0_gain_decomposition",
+  "prereg_sha": "49625c7da83a47af8db0e75c2fd8dd650a9d1f29cdbaacbe0e91517a25177be2",
+  "tau": 0.5,
+  "n": 6900443,
+  "fi_total": 106317,
+  "fi_pred_correct": 44605,
+  "fi_pred_wrong": 61712,
+  "fi_correct_ratio": 0.419547,
+  "counterfactual": {
+    "no_rejection": 0.13563882999412902,
+    "only_suppress_invalid": 0.14319035995566443,
+    "only_false_reject_valid": 0.1331645765519729,
+    "actual_gated": 0.14014400757370912,
+    "invalid_oracle": 0.16069949281712517
+  },
+  "net_gain": 0.004505177579580105,
+  "suppress_benefit": 0.007551529961535408,
+  "false_reject_cost": 0.003046352381955303,
+  "note": "门控前pred=seed42闭集argmax;FI按pred==label拆分;反事实同一20类CM;只抑制invalid=仅拒门控命中且真invalid的点(非oracle);oracle=所有invalid全拒;净增益=抑制收益-误拒损失的非线性合并"
+}

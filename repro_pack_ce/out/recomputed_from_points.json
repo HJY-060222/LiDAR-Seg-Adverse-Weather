@@ -1,0 +1,157 @@
+{
+  "experiment": "recompute_from_points",
+  "n_test": 6900443,
+  "Table3": {
+    "42": 0.745829,
+    "123": 0.757504,
+    "2024": 0.749754,
+    "ensemble": 0.773649
+  },
+  "Table5": {
+    "learned": {
+      "tau": 0.6,
+      "miou_of": 0.148291,
+      "fp_invalid": 865183,
+      "fi": 126457,
+      "estimand": "same-protocol closed-loop at own validation-frozen threshold"
+    },
+    "msp": {
+      "tau": 0.99,
+      "miou_of": 0.142351,
+      "fp_invalid": 1569428,
+      "fi": 0,
+      "estimand": "same-protocol closed-loop at own validation-frozen threshold",
+      "learned_minus_macro": 0.00264,
+      "learned_minus_macro_ci95": [
+        0.001518,
+        0.003721
+      ]
+    },
+    "entropy": {
+      "tau": 0.9,
+      "miou_of": 0.142351,
+      "fp_invalid": 1569423,
+      "fi": 3,
+      "estimand": "same-protocol closed-loop at own validation-frozen threshold",
+      "learned_minus_macro": 0.00264,
+      "learned_minus_macro_ci95": [
+        0.001518,
+        0.003721
+      ]
+    },
+    "maxlogit": {
+      "tau": 0.99,
+      "miou_of": 0.142351,
+      "fp_invalid": 1569428,
+      "fi": 0,
+      "estimand": "same-protocol closed-loop at own validation-frozen threshold",
+      "learned_minus_macro": 0.00264,
+      "learned_minus_macro_ci95": [
+        0.001518,
+        0.003721
+      ]
+    },
+    "energy": {
+      "tau": 0.99,
+      "miou_of": 0.142351,
+      "fp_invalid": 1569428,
+      "fi": 0,
+      "estimand": "same-protocol closed-loop at own validation-frozen threshold",
+      "learned_minus_macro": 0.00264,
+      "learned_minus_macro_ci95": [
+        0.001518,
+        0.003721
+      ]
+    },
+    "range_view_density_proxy": {
+      "tau": 0.4,
+      "miou_of": 0.142344,
+      "fp_invalid": 1569416,
+      "fi": 673,
+      "cache_grid_tau": 0.35,
+      "learned_minus_macro": 0.002638,
+      "learned_minus_macro_ci95": [
+        0.001507,
+        0.003735
+      ],
+      "note": "论文报告阈值 τ=0.40；权威统计来自 final_numbers.json，cache-grid τ 仅作诊断"
+    },
+    "native_3d_DSOR": {
+      "tau": 0.09155791133642244,
+      "miou_of": 0.143489,
+      "fp_invalid": 1487353,
+      "fi": 18919,
+      "learned_minus_macro": 0.00171,
+      "learned_minus_macro_ci95": [
+        0.000646,
+        0.002743
+      ],
+      "estimand": "full-cloud native 3D, validation quantile threshold, sequence-macro paired interval"
+    },
+    "fixed_radius_inverse_neighbors": {
+      "tau": 1.0,
+      "miou_of": 0.140175,
+      "fp_invalid": 1468902,
+      "fi": 258463,
+      "learned_minus_macro": 0.00554,
+      "learned_minus_macro_ci95": [
+        0.004208,
+        0.006804
+      ],
+      "estimand": "full-cloud native 3D, validation quantile threshold, sequence-macro paired interval"
+    }
+  },
+  "Table6": {
+    "semantic_miou_B": [
+      0.179148,
+      0.181971,
+      0.17783
+    ],
+    "semantic_miou_S": [
+      0.187587,
+      0.188675,
+      0.187236
+    ],
+    "mean_sd_B": [
+      0.17965,
+      0.002116
+    ],
+    "mean_sd_S": [
+      0.187833,
+      0.000751
+    ],
+    "diff_mean_sd": [
+      -0.008183,
+      0.001369
+    ],
+    "estimand": "pooled 19-class confusion matrix over all valid test points (invalid/ignore excluded)",
+    "auprc": {
+      "B": {
+        "42": 0.7458289963334745,
+        "123": 0.7575040295511883,
+        "2024": 0.749754328486447
+      },
+      "C": {
+        "42": 0.6726974798308504,
+        "123": 0.6822719113231429,
+        "2024": 0.673541329195721
+      },
+      "B_ens": 0.7736489166841436
+    }
+  },
+  "pooled_pair_B_gated_minus_B_noreject": {
+    "pooled_point": 0.0059406861909307995,
+    "pooled_ci": [
+      0.003820274740710597,
+      0.007898869959222402
+    ],
+    "macro_mean": 0.002639731491711261,
+    "macro_ci": [
+      0.0015078850267894552,
+      0.0037341128401502683
+    ],
+    "n_sequences": 69,
+    "n_total": 74
+  },
+  "note": "Table3/5 从 CE 逐点缓存现算；proxy/native3D/fixed-radius 与 Table6 装配权威 JSON；Table4 pooled 点估计/CI 与 sequence-macro 差必须分开使用"
+}

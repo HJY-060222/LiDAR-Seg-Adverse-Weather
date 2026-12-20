@@ -1,0 +1,274 @@
+{
+  "experiment": "p1_operating",
+  "n_test": 6900443,
+  "n_valid": 5331015,
+  "n_invalid": 1569428,
+  "definitions": {
+    "primary_tau": "val pooled mIoU_OF 最大(TAU_GRID=[0.3..0.99],并列取大τ),每seed独立冻结",
+    "budget": "val 上 FI/valid≤预算 下 suppression 最大,并列取大τ;仅描述性,非正文主规则",
+    "unreachable": "若全网格无FI/valid≤预算点,记reachable=False并给最小可达值与bracketing τ",
+    "valid_coverage": "保留valid数/全部valid数 = 1 - FI/valid",
+    "invalid_retention": "保留为valid类的invalid数(HF FP)/全部invalid数",
+    "selective_risk": "保留集(非20且1<=y<=19)上错分率;与valid coverage同一保留总体",
+    "note": "coverage与selective risk不再解释为标准selective prediction共同总体;Figure6分报两率"
+  },
+  "primary_rule": {
+    "taus": {
+      "42": 0.7,
+      "123": 0.6,
+      "2024": 0.7
+    },
+    "per_seed": {
+      "42": {
+        "tau": 0.7,
+        "mIoUOF": 0.14668510208198102,
+        "fi": 106216,
+        "fi_over_valid": 0.019924,
+        "valid_coverage": 0.980076,
+        "invalid_retention": 0.624815,
+        "hallucination_fp": 980602,
+        "suppression": 0.375185,
+        "val_mIoUOF": 0.1714562748948963,
+        "tau05": {
+          "tau": 0.5,
+          "mIoUOF": 0.14674773123779153,
+          "fi": 258202,
+          "fi_over_valid": 0.048434,
+          "valid_coverage": 0.951566,
+          "invalid_retention": 0.454292,
+          "hallucination_fp": 712978,
+          "suppression": 0.545708
+        }
+      },
+      "123": {
+        "tau": 0.6,
+        "mIoUOF": 0.15001274146304588,
+        "fi": 145744,
+        "fi_over_valid": 0.027339,
+        "valid_coverage": 0.972661,
+        "invalid_retention": 0.545962,
+        "hallucination_fp": 856848,
+        "suppression": 0.454038,
+        "val_mIoUOF": 0.17655263561363815,
+        "tau05": {
+          "tau": 0.5,
+          "mIoUOF": 0.15031910155750156,
+          "fi": 218689,
+          "fi_over_valid": 0.041022,
+          "valid_coverage": 0.958978,
+          "invalid_retention": 0.461892,
+          "hallucination_fp": 724907,
+          "suppression": 0.538108
+        }
+      },
+      "2024": {
+        "tau": 0.7,
+        "mIoUOF": 0.14517598841112472,
+        "fi": 99256,
+        "fi_over_valid": 0.018619,
+        "valid_coverage": 0.981381,
+        "invalid_retention": 0.631954,
+        "hallucination_fp": 991806,
+        "suppression": 0.368046,
+        "val_mIoUOF": 0.17296170168289401,
+        "tau05": {
+          "tau": 0.5,
+          "mIoUOF": 0.14543811833190962,
+          "fi": 240863,
+          "fi_over_valid": 0.045181,
+          "valid_coverage": 0.954819,
+          "invalid_retention": 0.460526,
+          "hallucination_fp": 722763,
+          "suppression": 0.539474
+        }
+      }
+    },
+    "mIoUOF_across_seeds": {
+      "mean": 0.147291,
+      "min": 0.145176,
+      "max": 0.150013,
+      "seed_values": {
+        "42": 0.14668510208198102,
+        "123": 0.15001274146304588,
+        "2024": 0.14517598841112472
+      }
+    },
+    "fi_over_valid_across_seeds": {
+      "mean": 0.021961,
+      "min": 0.018619,
+      "max": 0.027339,
+      "seed_values": {
+        "42": 0.019924,
+        "123": 0.027339,
+        "2024": 0.018619
+      }
+    }
+  },
+  "ensemble": {
+    "tau": 0.6,
+    "mIoUOF": 0.14829137458986863,
+    "fi": 126457,
+    "fi_over_valid": 0.023721,
+    "valid_coverage": 0.976279,
+    "invalid_retention": 0.551273,
+    "hallucination_fp": 865183,
+    "suppression": 0.448727,
+    "val_mIoUOF": 0.1722045526848726
+  },
+  "fixed_budget": {
+    "1%": [
+      {
+        "tau": 0.9,
+        "mIoUOF": 0.14377100459509148,
+        "fi": 10994,
+        "fi_over_valid": 0.002062,
+        "valid_coverage": 0.997938,
+        "invalid_retention": 0.898713,
+        "hallucination_fp": 1410466,
+        "suppression": 0.101287,
+        "seed": 42,
+        "reachable": true
+      },
+      {
+        "tau": 0.8,
+        "mIoUOF": 0.14765684320755987,
+        "fi": 44523,
+        "fi_over_valid": 0.008352,
+        "valid_coverage": 0.991648,
+        "invalid_retention": 0.759082,
+        "hallucination_fp": 1191324,
+        "suppression": 0.240918,
+        "seed": 123,
+        "reachable": true
+      },
+      {
+        "tau": 0.9,
+        "mIoUOF": 0.142184921475264,
+        "fi": 13718,
+        "fi_over_valid": 0.002573,
+        "valid_coverage": 0.997427,
+        "invalid_retention": 0.885395,
+        "hallucination_fp": 1389563,
+        "suppression": 0.114605,
+        "seed": 2024,
+        "reachable": true
+      }
+    ],
+    "2%": [
+      {
+        "tau": 0.8,
+        "mIoUOF": 0.1456754626299805,
+        "fi": 49535,
+        "fi_over_valid": 0.009292,
+        "valid_coverage": 0.990708,
+        "invalid_retention": 0.743067,
+        "hallucination_fp": 1166190,
+        "suppression": 0.256933,
+        "seed": 42,
+        "reachable": true
+      },
+      {
+        "tau": 0.7,
+        "mIoUOF": 0.14913596244577199,
+        "fi": 89318,
+        "fi_over_valid": 0.016754,
+        "valid_coverage": 0.983246,
+        "invalid_retention": 0.641603,
+        "hallucination_fp": 1006949,
+        "suppression": 0.358397,
+        "seed": 123,
+        "reachable": true
+      },
+      {
+        "tau": 0.8,
+        "mIoUOF": 0.1441416327074154,
+        "fi": 50479,
+        "fi_over_valid": 0.009469,
+        "valid_coverage": 0.990531,
+        "invalid_retention": 0.740765,
+        "hallucination_fp": 1162578,
+        "suppression": 0.259235,
+        "seed": 2024,
+        "reachable": true
+      }
+    ],
+    "4%": [
+      {
+        "tau": 0.6,
+        "mIoUOF": 0.14693287201732944,
+        "fi": 174525,
+        "fi_over_valid": 0.032738,
+        "valid_coverage": 0.967262,
+        "invalid_retention": 0.533143,
+        "hallucination_fp": 836730,
+        "suppression": 0.466857,
+        "seed": 42,
+        "reachable": true
+      },
+      {
+        "tau": 0.6,
+        "mIoUOF": 0.15001274146304588,
+        "fi": 145744,
+        "fi_over_valid": 0.027339,
+        "valid_coverage": 0.972661,
+        "invalid_retention": 0.545962,
+        "hallucination_fp": 856848,
+        "suppression": 0.454038,
+        "seed": 123,
+        "reachable": true
+      },
+      {
+        "tau": 0.6,
+        "mIoUOF": 0.1455482410790747,
+        "fi": 161261,
+        "fi_over_valid": 0.03025,
+        "valid_coverage": 0.96975,
+        "invalid_retention": 0.541792,
+        "hallucination_fp": 850304,
+        "suppression": 0.458208,
+        "seed": 2024,
+        "reachable": true
+      }
+    ]
+  },
+  "matched_coverage": {
+    "target_valid_coverage": 0.951566,
+    "rows": [
+      {
+        "tau": 0.5,
+        "mIoUOF": 0.14674773123779153,
+        "fi": 258202,
+        "fi_over_valid": 0.048434,
+        "valid_coverage": 0.951566,
+        "invalid_retention": 0.454292,
+        "hallucination_fp": 712978,
+        "suppression": 0.545708,
+        "seed": 42
+      },
+      {
+        "tau": 0.5,
+        "mIoUOF": 0.15031910155750156,
+        "fi": 218689,
+        "fi_over_valid": 0.041022,
+        "valid_coverage": 0.958978,
+        "invalid_retention": 0.461892,
+        "hallucination_fp": 724907,
+        "suppression": 0.538108,
+        "seed": 123
+      },
+      {
+        "tau": 0.5,
+        "mIoUOF": 0.14543811833190962,
+        "fi": 240863,
+        "fi_over_valid": 0.045181,
+        "valid_coverage": 0.954819,
+        "invalid_retention": 0.460526,
+        "hallucination_fp": 722763,
+        "suppression": 0.539474,
+        "seed": 2024
+      }
+    ]
+  },
+  "note": "主阈值规则(budget/coverage)与敏感性分开陈述;三seed各自val冻结后test只评一次;interval=三seed range,非算法级区间",
+  "generated": "2026-12-19 23:50:55"
+}

@@ -1,0 +1,40 @@
+{
+  "experiment": "S2_native_dsor",
+  "run_tag": "full156",
+  "prereg_sha": "0607b8327b24e20f1bd0de3bfe420a493bed0f2fe7249b6e5caa4add03ce7778",
+  "cfg": {
+    "k": 16,
+    "gamma": 1.0,
+    "alpha": 1.0,
+    "radius": 0.35
+  },
+  "val_frozen": {
+    "mu_g": 0.3621168304401128,
+    "sd_g": 0.6094576468084077
+  },
+  "n_frames": 156,
+  "n_points": 6900443,
+  "native": {
+    "dsor_3d": {
+      "auprc": 0.2803755997018532,
+      "recall_at_fpr005": 0.125696750663299
+    },
+    "dror_3d": {
+      "auprc": 0.19806974509509898,
+      "recall_at_fpr005": 0.105295687345963
+    },
+    "learned_dec": {
+      "auprc": 0.7290518727430335,
+      "recall_at_fpr005": 0.5381412845954068
+    }
+  },
+  "learned_reference": {
+    "note": "learned_dec 为 s78 缓存按帧切出的同帧同点分数（零新前向）",
+    "delta_auprc_vs_dsor3d": 0.4486762730411803,
+    "delta_auprc_vs_dror3d": 0.5309821276479345
+  },
+  "filter_seconds": 45.9,
+  "test_access": "native_3d_dsor_once",
+  "note": "先导30帧;两类regime与mIoU_OF接入需全量帧+密度阈值,见后续;不与range-view近似混算",
+  "generated": "2026-12-15 10:46:08"
+}

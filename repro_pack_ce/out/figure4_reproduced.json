@@ -1,0 +1,48 @@
+{
+  "experiment": "reproduce_figure_ce",
+  "png": "E:\\大三\\论文\\Scratch_Experiment\\05_results\\final\\d3e\\step12_p1\\repro_pack_ce\\out\\figure4_reproduced.png",
+  "val_tau_scan": [
+    {
+      "tau": 0.3,
+      "miou_of": 0.168458
+    },
+    {
+      "tau": 0.4,
+      "miou_of": 0.170996
+    },
+    {
+      "tau": 0.5,
+      "miou_of": 0.172008
+    },
+    {
+      "tau": 0.6,
+      "miou_of": 0.172205
+    },
+    {
+      "tau": 0.7,
+      "miou_of": 0.172021
+    },
+    {
+      "tau": 0.8,
+      "miou_of": 0.171341
+    },
+    {
+      "tau": 0.9,
+      "miou_of": 0.169938
+    },
+    {
+      "tau": 0.95,
+      "miou_of": 0.169509
+    },
+    {
+      "tau": 0.99,
+      "miou_of": 0.169206
+    }
+  ],
+  "reference_points": {
+    "no_rejection": 0.142351,
+    "learned_gating": 0.148598,
+    "invalid_oracle": 0.169719
+  },
+  "note": "PR/扫描/参考点均从CE逐点缓存现算,不读预计算点"
+}

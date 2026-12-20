@@ -1,0 +1,20 @@
+{
+  "experiment": "S6_eval",
+  "per_seed": {
+    "42": {
+      "frozen_head_test_auprc": 0.6220537221008163,
+      "frozen_head_recall_at_fpr005": 0.3960277247506735
+    },
+    "123": {
+      "frozen_head_test_auprc": 0.6822596036312462,
+      "frozen_head_recall_at_fpr005": 0.4703586274744684
+    },
+    "2024": {
+      "frozen_head_test_auprc": 0.6639883043698172,
+      "frozen_head_recall_at_fpr005": 0.4548128362690101
+    }
+  },
+  "note": "B臂(联合双头)test AUPRC≈0.766来自s79 dec_learned缓存;A臂无判头;语义一致性自检见train",
+  "test_access": "frozen_head_test_once",
+  "generated": "2026-12-15 11:32:33"
+}

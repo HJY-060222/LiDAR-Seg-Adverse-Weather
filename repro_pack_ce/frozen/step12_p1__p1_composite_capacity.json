@@ -1,0 +1,72 @@
+{
+  "experiment": "p1_composite",
+  "n_val_groups": 65,
+  "n_test": 6900443,
+  "inputs": {
+    "base6": [
+      "density",
+      "rng",
+      "msp",
+      "entropy",
+      "maxlogit",
+      "energy"
+    ],
+    "normalization": "StandardScaler(fit on train fold)",
+    "cv": "GroupKFold(5) on 65 val sequences",
+    "score_direction": "AUPRC 越高越 invalid(分数方向统一)",
+    "regularization_grid": {
+      "C": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "gbdt_depth": [
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "variants": {
+    "all3_logistic_linear": {
+      "A_6feat": 0.4799688658021484,
+      "B_plus_dec": 0.7694113022319778,
+      "delta": 0.2894424364298294,
+      "learned_alone": 0.7736489166841436,
+      "C_grid": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "chosen_C_A": 0.01,
+      "chosen_C_B": 0.01,
+      "cv_auprc_A": 0.334526,
+      "cv_auprc_B": 0.639623
+    },
+    "all_three_seed_gbdt": {
+      "A_no_dec": 0.5829791499953333,
+      "learned_alone": 0.7736489166841436,
+      "depth_grid": [
+        2,
+        3,
+        4
+      ],
+      "chosen_depth": 4,
+      "cv_auprc": 0.422421
+    },
+    "seed42_logistic_linear": {
+      "A_no_dec": 0.4786792696390316,
+      "B_plus_dec": 0.7388052356673376,
+      "delta": 0.26012596602830595,
+      "learned_alone": 0.7458289963334745,
+      "chosen_C": 10.0,
+      "cv_auprc": 0.336684
+    }
+  },
+  "delta_main_matched": 0.2894424364298294,
+  "verdict": "dec 相对 6 特征线性复合增量 Δ=0.289442 仍显著，增量信息结论在匹配口径下稳健",
+  "note": "test 每配置评一次;全三seed平均为主推荐;GBDT 相近容量非线性对照",
+  "generated": "2026-12-19 23:56:15"
+}

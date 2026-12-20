@@ -1,0 +1,58 @@
+{
+  "experiment": "p1_native3d_full",
+  "frozen_mu_g": 0.3621168304401128,
+  "frozen_sd_g": 0.6094576468084077,
+  "cfg": {
+    "k": 16,
+    "gamma": 1.0,
+    "alpha": 1.0,
+    "radius": 0.35
+  },
+  "n_val": 3606789,
+  "n_test": 6900443,
+  "n_sequences": 74,
+  "rows": [
+    {
+      "score": "native_3d_DSOR",
+      "val_tau": 0.09155791133642244,
+      "val_grid_source": "val全点云3D分位数",
+      "test_miou_of": 0.14348872079761382,
+      "test_fp": 1487353,
+      "test_fi": 18919,
+      "learned_minus": 0.0017099161544110188,
+      "learned_minus_ci95": [
+        0.0006464629999449107,
+        0.00274347066373786
+      ]
+    },
+    {
+      "score": "fixed_radius_inverse_neighbors",
+      "val_tau": 1.0,
+      "val_grid_source": "val全点云3D分位数",
+      "test_miou_of": 0.14017504123581656,
+      "test_fp": 1468902,
+      "test_fi": 258463,
+      "learned_minus": 0.005539760936495324,
+      "learned_minus_ci95": [
+        0.004207803915494756,
+        0.006804112566257921
+      ]
+    }
+  ],
+  "deprecated_retained_only": {
+    "native_3d_DSOR": {
+      "tau": 0.4,
+      "miou_of": 0.135667,
+      "fp": 1567757,
+      "fi": 193
+    },
+    "fixed_radius": {
+      "tau": 0.4,
+      "miou_of": 0.131702,
+      "fp": 1404174,
+      "fi": 452531
+    }
+  },
+  "note": "全点云邻域(推荐口径);旧retained-only子集结果留痕作废;重算升降如实报告",
+  "generated": "2026-12-19 23:50:39"
+}

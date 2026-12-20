@@ -1,0 +1,7 @@
+{
+  "repository_url": "https://github.com/HJY-060222/LiDAR-Seg-Adverse-Weather/tree/experiment/repro-pack-ce-20261220/repro_pack_ce",
+  "branch": "experiment/repro-pack-ce-20261220",
+  "statement": "All point-wise scores required to recompute the reported metrics are provided in `frozen/ce_points_*.npz` (stored as 20 MB chunks; run REASSEMBLE.py to restore and verify). Tables 3-6 and Figures 4-6 are recomputed from these scores and the per-sequence sufficient statistics in `out/seq_sufficient_stats.json` using `scripts/`. Model checkpoints, training logs, and raw SemanticSTF scans are NOT included because redistribution is restricted by the SemanticSTF license; end-to-end training reproduction therefore requires access to the original dataset and is out of scope of this package.",
+  "includes": ["point-wise CE score caches (chunked)", "per-sequence sufficient statistics", "recomputation scripts", "P0/P1 result JSONs", "seqmap_fix.py", "snow_split.json", "frame-point ledger", "REASSEMBLE.py", "SHA256SUMS.txt"],
+  "excludes": ["checkpoint/*.pth", "training logs", "raw .bin/.label"]
+}

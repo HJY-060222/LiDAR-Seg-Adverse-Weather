@@ -1,0 +1,114 @@
+{
+ "version": "d3_enhanced_v1",
+ "date": "2026-12-11",
+ "note": "方向三强化 s78-s85 预注册参数唯一真源；写入 outputs/prereg 后冻结，改动须登记并重算。依据 D:\\BH0.11.0\\bohrium\\方向注册\\方向三强化-执行步骤.md。",
+ "exp_root": null,
+ "final_results_dir": "05_results/final/d3_enhanced",
+ "test_policy": {
+  "mode": "one_shot_closedloop",
+  "note": "本方向合法使用 snow test 做一次性闭环评测(步骤1)，但所有阈值(τ/拒识/密度/PDC组合)必须在开发集(val)冻结；每配置对 test 只前向一次；新增重训(s82/s83)只在 train/val 上选模，test 不参与任何调参。",
+  "dev_split": "val",
+  "test_split": "test"
+ },
+ "seeds": [42, 123, 2024],
+ "bootstrap": {"n": 10000, "seed": 20261210, "ci": [2.5, 97.5], "ddof": 1},
+ "holm_alpha": 0.05,
+ "image": {"H": 64, "W": 2048, "NC": 20},
+ "compute": {
+  "profile": "A",
+  "note": "预算A(先导冻结)：复用已训权重(s78-s80/s85只前向)；新增重训(s82/s83)2 epoch/≤32帧；跨主干(s84)挂头前向。预算B(50epoch全量终考)判据口径不变，本轮不执行。",
+  "max_train_frames": 32,
+  "max_val_frames": 64,
+  "batch": 4,
+  "epochs": 2,
+  "lr": 0.001,
+  "weight_decay": 0.0001
+ },
+ "weights": {
+  "decB": {
+   "42": {"path": "04_runs/ab_mask/B_s42/best.pth", "sha256": "afe99110cdf64a397d221b65cb87103c097be79caac00c20e9c3522fda917017"},
+   "123": {"path": "04_runs/ab_mask/B_s123/best.pth", "sha256": "52355e6643cc3ad1cdebb4caec5a0bea3322e6cbd5a36650fa5097a5661b9bb1"},
+   "2024": {"path": "04_runs/ab_mask/B_s2024/best.pth", "sha256": "6e8e33752bc0525a148c37c5d2ae6beb448a2a5631f4ef4aa5af3672e0249d37"}
+  },
+  "salfullB": {
+   "42": {"path": "04_runs/salsa_full_finalB/SASLA_B_s42/best.pth", "sha256": "fb4b94b748befb30b0996841d90b8e8c1afd51705727ebf2ed6564c7101fb596"},
+   "123": {"path": "04_runs/salsa_full_finalB/SASLA_B_s123/best.pth", "sha256": "46c0bdaa0500416f807087dc5ce995cd185a2f834f06a700be4dde71635036e4"},
+   "2024": {"path": "04_runs/salsa_full_finalB/SASLA_B_s2024/best.pth", "sha256": "d0a57fc14d8e3a4c775431a1b3b0822d4de353b528a49ed8e75773e03a4dc701"}
+  },
+  "b1snow": {
+   "42": {"path": "04_runs/B1snow_s42/best.pth", "sha256": "3670b76eb3b3f378821830b5dabcbc851807ccee0dc2e682d5db54e2b3308880"}
+  },
+  "v2b": {
+   "42": {"path": "03_code（2）/salsa_v2/outputs/v2b_seed42/best_full_lovasz_v2b_s42.pth", "sha256": "07d1c9bf5d57c5f0654a529568e734dad9c392c622ff0c421a36be7689b8ce65"}
+  }
+ },
+ "anchor": {
+  "snow_test_auprc_mean": 0.7505,
+  "snow_test_auprc_sd": 0.0083,
+  "recall_at_fpr005": 0.542,
+  "val_frozen_reject_threshold": 0.32217,
+  "source": "05_results/mask_diag/s55_B_three_seed.json, backbone_ledger.json",
+  "note": "锚点用于核对本次零重训复现是否一致；口径=全局像素池化。"
+ },
+ "miou_of": {
+  "tau_grid": [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99],
+  "tau_freeze": "开发集(val)全局池化 mIoU_OF 最大者；并列取较大τ(更保守)；test只评冻结τ一次",
+  "valid_classes": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "invalid_label": 20,
+  "n_states": 20,
+  "note": "M=valid∪invalid；20×20混淆矩阵行=真值(1..19,invalid=20)列=预测；ŷτ=invalid if q̂≥τ else argmax_{c∈1..19}p_c。"
+ },
+ "zero_train_baselines": {
+  "names": ["msp", "entropy", "maxlogit", "energy", "dsor"],
+  "entropy_norm": 19,
+  "energy_T": 1.0,
+  "dsor": {
+   "k": 16,
+   "gamma": 1.0,
+   "alpha": 1.0,
+   "note": "DSOR s=μ_k(p)/θ, θ=γ(μ_global+ασ_global)·r(p)。range view 有 point_idx 可回3D，但本实现用range view 5×5邻域有效回波密度近似3D kNN平均距离(无原始.bin)；阈值系数开发集(val)冻结。"
+  }
+ },
+ "invalid_subsets": {
+  "density_metric": "range view 5×5 邻域有效回波占空比",
+  "split_mode": "孤立散射(低密度) vs 稠密表面(高密度)",
+  "threshold_freeze": "val 上按 invalid 点占空比中位数冻结；两类各占约一半",
+  "min_fraction": 0.05,
+  "note": "若某类 invalid 占比 <5%，标'拆解支持不足'，不强行结论。"
+ },
+ "pdc": {
+  "window": 3,
+  "eps": 0.0001,
+  "channels": ["delta_r", "sigma_i", "rho_occ"],
+  "channel_combo": "all3",
+  "nan_policy": "空邻域设0",
+  "param_count": 0,
+  "latency_budget_ms": 0.2
+ },
+ "gated_head": {
+  "phi_psi_ch": 16,
+  "gate_kernel": 3,
+  "shallow_layer": "e1",
+  "shallow_ch": 32,
+  "beta": 1.0,
+  "new_params_min": 5000,
+  "new_params_max": 15000,
+  "loss": "CE(valid) + 0.5·present-only-Lovász(valid) + β·BCE-with-logits(dec, valid|invalid)"
+ },
+ "ablation": {
+  "groups": ["B_deep_only", "C_plus_shallow", "D_plus_pdc", "E_plus_gate"],
+  "primary_metric": "snow val AUPRC (valid|invalid)",
+  "note": "PDC 不设'必须提升'判据；如实报告各组件增量，持平或微降照写，不调参追分。"
+ },
+ "crossbackbone": {
+  "backbones": ["LiteUNet_decB", "Salsa-full", "CENet_substitute"],
+  "head": "同方向三最终B的dec头 Conv(22,64,1)->Conv(64,2,1)",
+  "note": "CENet 无独立权重，以 LiteUNet5(B1snow) 等价替代并标 NON_EQUIVALENT_SUBSTITUTE。"
+ },
+ "mcdropout_edl": {
+  "mc_forward_M": 5,
+  "dropout_p": 0.1,
+  "edl_alpha": "softplus(z)+1",
+  "note": "可选步骤(冲第一梯队)。记录MC时延膨胀；EDL vacuity u=19/Σα_c。"
+ }
+}

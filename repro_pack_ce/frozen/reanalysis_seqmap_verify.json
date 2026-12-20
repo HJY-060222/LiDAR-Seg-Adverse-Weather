@@ -1,0 +1,11 @@
+{
+  "experiment": "seqmap_fix",
+  "prereg_sha": "dbac65f980b4171ac64a2f80fb4a76707151aa6ed09fdba850756432c81bc1a8",
+  "n_frames": 156,
+  "n_points_per_seed": 6900443,
+  "n_sequences": 74,
+  "chunk_order_consistent": true,
+  "bug_source": "points.py:70 fids[fi] used inside per-frame loop fi=chunk index",
+  "note": "恢复的74序列为真实帧级序列,替换污染的24 seqname",
+  "generated": "2026-12-16 22:38:42"
+}

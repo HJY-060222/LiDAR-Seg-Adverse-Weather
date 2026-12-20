@@ -1,0 +1,34 @@
+{
+  "experiment": "p0_recompute_tables",
+  "prereg_sha": "97c3a1b37f23aab7728432d06371ba242e5d13eeff5609ad640d5e2aff555c49",
+  "per_seed_pooled_auprc": {
+    "42": 0.7458340518192251,
+    "123": 0.757510580448163,
+    "2024": 0.7497623591651321
+  },
+  "ensemble_auprc": 0.7736489138789163,
+  "tau_frozen": 0.6,
+  "val_miou_of": 0.1722045526848726,
+  "table4": {
+    "tau": 0.6,
+    "miou_of": 0.14829137458986863,
+    "fp_invalid": 865183,
+    "fi": 126457,
+    "rejected": 830702
+  },
+  "table4_tau05": {
+    "miou_of": 0.1485975359064101,
+    "fp_invalid": 719399,
+    "fi": 203786,
+    "rejected": 1053815
+  },
+  "paired_vs_noreject": {
+    "mean": 0.002639731491711261,
+    "ci95": [
+      0.0015176499873778538,
+      0.0037211249220111633
+    ],
+    "n": 69
+  },
+  "note": "路线A CE重训后重算;τ在新val冻结并列取大;test每配置评一次;q=softmax(dec)[1]训练评估一致"
+}

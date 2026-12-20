@@ -1,0 +1,70 @@
+{
+ "direction": "d3_enhanced",
+ "stage": "s79",
+ "baselines": [
+  {
+   "name": "msp",
+   "auprc": 0.39094915048873086,
+   "recall_at_fpr005": 0.13202580812882145,
+   "threshold_fpr005": 0.6401317119598389,
+   "n_points": 6900443
+  },
+  {
+   "name": "entropy",
+   "auprc": 0.4077535262706629,
+   "recall_at_fpr005": 0.12484612228149364,
+   "threshold_fpr005": 0.6286216974258423,
+   "n_points": 6900443
+  },
+  {
+   "name": "maxlogit",
+   "auprc": 0.38188110401667785,
+   "recall_at_fpr005": 0.09128739897593263,
+   "threshold_fpr005": -1.8490294218063354,
+   "n_points": 6900443
+  },
+  {
+   "name": "energy",
+   "auprc": 0.3629738781993506,
+   "recall_at_fpr005": 0.06952278154843676,
+   "threshold_fpr005": -2.8367090225219727,
+   "n_points": 6900443
+  },
+  {
+   "name": "dsor",
+   "auprc": 0.3276262341481793,
+   "recall_at_fpr005": 0.14273862834102616,
+   "threshold_fpr005": 0.20850005513853445,
+   "n_points": 6900443
+  },
+  {
+   "name": "dec_learned",
+   "auprc": 0.7660419527716544,
+   "recall_at_fpr005": 0.5875535545434387,
+   "threshold_fpr005": 0.3226252496242523,
+   "n_points": 6900443
+  }
+ ],
+ "dsor_formula": "s=mu_k/theta, theta=gamma*(mu_global+alpha*sigma_global)*r; mu_k=1/density_5x5",
+ "dsor_params": {
+  "k": 16,
+  "gamma": 1.0,
+  "alpha": 1.0,
+  "note": "DSOR s=μ_k(p)/θ, θ=γ(μ_global+ασ_global)·r(p)。range view 有 point_idx 可回3D，但本实现用range view 5×5邻域有效回波密度近似3D kNN平均距离(无原始.bin)；阈值系数开发集(val)冻结。"
+ },
+ "dsor_global_stats_source": "val (frozen), 非test transductive",
+ "anchor_check": {
+  "dec_learned_auprc": 0.7660419527716544,
+  "expected_0_7505": 0.7505,
+  "per_seed_mean_auprc_recomputed": {
+   "mean": 0.7383488930774761,
+   "sd": 0.008052126376034165,
+   "n": 3
+  },
+  "note": "dec_learned用qhat三seed按点平均(规格口径)=0.766;各seed test AUPRC均值≈0.738;两者差+0.028来自按点平均。锚点0.7505来自s55_B_three_seed.json(n_frames=143帧集),与本轮snow_split test(156帧)帧集不同,故0.766与0.7505的差异混合了'按点平均口径'与'143vs156帧集'两个因素,不能全部归因于平均方式。"
+ },
+ "threshold_posthoc": "test负例95分位阈值≈0.3226与val冻结拒识阈值0.32217高度一致，仅为事后一致性核对，不参与任何选择。",
+ "holm_statement": "本步骤为零训练基线的描述性评测，无假设检验，故未做Holm校正（config的holm_alpha不适用）。",
+ "note": "val口径(阈值)冻结；test每配置评一次;预算A先导。",
+ "test_access": "one_shot_closedloop"
+}

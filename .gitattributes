@@ -1,0 +1,6 @@
+# Disable all line-ending / binary conversion so that SHA256SUMS.txt
+# verifies byte-for-byte after clone on any platform.
+* -text -diff
+*.npz binary
+*.png binary
+*.part* binary

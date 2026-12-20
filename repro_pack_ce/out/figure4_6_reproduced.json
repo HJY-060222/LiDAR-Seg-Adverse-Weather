@@ -1,0 +1,9 @@
+{
+  "experiment": "reproduce_figure_4_5_6",
+  "tau": 0.6,
+  "files": {
+    "image4": "E:\\大三\\论文\\Scratch_Experiment\\05_results\\final\\d3e\\step12_p1\\repro_pack_ce\\out\\image4.png",
+    "image5": "E:\\大三\\论文\\Scratch_Experiment\\05_results\\final\\d3e\\step12_p1\\repro_pack_ce\\out\\image5.png",
+    "image6": "E:\\大三\\论文\\Scratch_Experiment\\05_results\\final\\d3e\\step12_p1\\repro_pack_ce\\out\\image6.png"
+  }
+}

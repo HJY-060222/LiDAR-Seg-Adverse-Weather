@@ -1,0 +1,25 @@
+{
+  "experiment": "S1_pair_seed",
+  "prereg_sha": "87d0ce91c5f3bcebd3b7b4f3eddc68e6954d390ea4b932836a5ff01e05325351",
+  "dual_valid_semantic_miou": {
+    "42": 0.17836369918000522,
+    "123": 0.18453464833045852,
+    "2024": 0.18673580729272649
+  },
+  "semantic_only_valid_semantic_miou": {
+    "42": 0.19995168033295718,
+    "123": 0.20057393289913855,
+    "2024": 0.1994161749125016
+  },
+  "paired_diff": {
+    "42": -0.021587981152951963,
+    "123": -0.016039284568680034,
+    "2024": -0.012680367619775118
+  },
+  "paired_mean": -0.016769211113802373,
+  "paired_sd": 0.004498442984529702,
+  "causality_boundary": "历史best.pth仅val AUPRC选模,无semantic-mIoU选模checkpoint;'换选模差距是否消失'无法核查,需P2重训;本结果只报观察差异,不归因联合损失",
+  "seconds": 10.6,
+  "test_access": "three_seed_test_once_each",
+  "generated": "2026-12-15 10:44:29"
+}

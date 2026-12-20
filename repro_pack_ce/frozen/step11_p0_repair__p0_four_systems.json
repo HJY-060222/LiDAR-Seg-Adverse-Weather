@@ -1,0 +1,87 @@
+{
+  "experiment": "p0_four_systems",
+  "prereg_sha": "69457f43559c9265aa8fab73b66ac2811d0ff1afd82e206ee9595743f62b8b43",
+  "n_points": 6900443,
+  "n_sequences": 74,
+  "result": {
+    "S_semantic_only_no_reject": {
+      "miou_of": 0.1483294088974511,
+      "fp_invalid": 1569428,
+      "fi": 0,
+      "tau": null
+    },
+    "B_joint_no_reject": {
+      "miou_of": 0.14235068839893783,
+      "fp_invalid": 1569428,
+      "fi": 0,
+      "tau": null
+    },
+    "B_joint_gated": {
+      "miou_of": 0.14829137458986863,
+      "fp_invalid": 865183,
+      "fi": 126457,
+      "tau": 0.6,
+      "val_miou": 0.1722045526848726,
+      "paired_vs_own_noreject": {
+        "mean": 0.002639731491711261,
+        "ci95": [
+          0.0015176499873778538,
+          0.0037211249220111633
+        ],
+        "n": 69
+      },
+      "paired_vs_semantic_noreject": {
+        "mean": -0.0020454261551957147,
+        "ci95": [
+          -0.0038679069958731187,
+          -0.0002284654234365681
+        ],
+        "n": 69
+      }
+    },
+    "C_frozen_gated": {
+      "miou_of": 0.15170529889563228,
+      "fp_invalid": 1156002,
+      "fi": 72996,
+      "tau": 0.6,
+      "val_miou": 0.18127680880715658,
+      "paired_vs_own_noreject": {
+        "mean": 0.0012164248379945993,
+        "ci95": [
+          0.000595277345351794,
+          0.0018010982365050051
+        ],
+        "n": 69
+      },
+      "paired_vs_semantic_noreject": {
+        "mean": 0.0012164248379945993,
+        "ci95": [
+          0.000595277345351794,
+          0.0018010982365050051
+        ],
+        "n": 69
+      }
+    }
+  },
+  "ranking": [
+    [
+      "C_frozen_gated",
+      0.15170529889563228
+    ],
+    [
+      "S_semantic_only_no_reject",
+      0.1483294088974511
+    ],
+    [
+      "B_joint_gated",
+      0.14829137458986863
+    ],
+    [
+      "B_joint_no_reject",
+      0.14235068839893783
+    ]
+  ],
+  "best_system": "C_frozen_gated",
+  "verdict": "四系统中 C_frozen_gated 的 test mIoU_OF 最高; learned gating 不称净语义收益，主结论限定为 invalid ranking + evaluation protocol",
+  "note": "同点集同CM同74序列;B系统(q与seed42底图)用CE重训decidability_ce_fix模型,与重算主表一致;semantic-only pred从checkpoint前向;C-frozen用P1 CE缓存qC_s*三seed平均并在CE val上冻结τ;不再使用frozen_output_ledger.npz的旧dec_C;test评一次;内部对比非独立确认"
+}

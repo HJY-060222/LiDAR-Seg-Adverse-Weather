@@ -1,0 +1,19 @@
+{
+  "experiment": "bootstrap_recompute",
+  "method": "74序列成块有放回bootstrap(10000次,seed20261215),从逐序列mIoU_OF差现算",
+  "tau_frozen": 0.6,
+  "estimand": "sequence-macro paired difference (69 evaluable sequences)",
+  "n_sequences": 69,
+  "paired_diff_mean": 0.00264,
+  "ci95": [
+    0.0015176499873778538,
+    0.0037211249220111633
+  ],
+  "point_from_sufficient_stats": true,
+  "pooled_point": 0.0059406861909307995,
+  "pooled_ci95": [
+    0.003820274740710597,
+    0.007898869959222402
+  ],
+  "note": "此处的 paired_diff_mean/CI 是 sequence-macro 口径；Table4 主表 pooled 点估计与 pooled CI 另列于 pooled_point/pooled_ci95，不得混用"
+}
