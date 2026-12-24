@@ -1,0 +1,173 @@
+{
+  "experiment": "u04_recalib",
+  "prereg_sha": "4720b3f502084d09dc8b33fe5d16522e58e846f420770582188c054cda0d873d",
+  "positioning": "无标注跨天气阈值重校准方法协议；非外部语义可判定性验证",
+  "source": {
+    "tau_frozen": 0.6,
+    "r_src": 0.08249803356947134,
+    "source": "snow val 主CE缓存 ce_points_val.npz"
+  },
+  "method": "分位数分布匹配:目标val上P(q>=tau)=r_src,只用无标注分数,不读val标签",
+  "weather": {
+    "dense_fog": {
+      "tau_source": 0.6,
+      "tau_target_matched": 0.6578026116888689,
+      "r_source": 0.08249803356947134,
+      "arms": {
+        "source": {
+          "tau": 0.6,
+          "miou_of": 0.10583359892929856,
+          "fi_rate": 0.050064935306177796,
+          "valid_coverage": 0.9499350646938222,
+          "invalid_suppression": 0.3414206082656964,
+          "recall_at_fpr005": 0.3411378160276145,
+          "precision_at_matched_tau": 0.3829965366464665,
+          "precision_detail": {
+            "tp": 117110,
+            "predicted": 305773,
+            "positives": 343008
+          },
+          "rejected": 305773,
+          "n_invalid": 343008,
+          "n_valid": 3768366
+        },
+        "target": {
+          "tau": 0.6578026116888689,
+          "miou_of": 0.10614857216749761,
+          "fi_rate": 0.03747380164240947,
+          "valid_coverage": 0.9625261983575906,
+          "invalid_suppression": 0.2854160835898871,
+          "recall_at_fpr005": 0.3411378160276145,
+          "precision_at_matched_tau": 0.40942642661480877,
+          "precision_detail": {
+            "tp": 97900,
+            "predicted": 239115,
+            "positives": 343008
+          },
+          "rejected": 239115,
+          "n_invalid": 343008,
+          "n_valid": 3768366
+        }
+      },
+      "mIoU_OF_target_minus_source": {
+        "mean": 0.0004858714520737926,
+        "ci95": [
+          3.4950953086684636e-05,
+          0.0010463525194984835
+        ],
+        "n": 16
+      },
+      "n_seq_test": 17,
+      "caution": null
+    },
+    "light_fog": {
+      "tau_source": 0.6,
+      "tau_target_matched": 0.4849709633499861,
+      "r_source": 0.08249803356947134,
+      "arms": {
+        "source": {
+          "tau": 0.6,
+          "miou_of": 0.17248490422164087,
+          "fi_rate": 0.016050980390860243,
+          "valid_coverage": 0.9839490196091397,
+          "invalid_suppression": 0.3282643473144181,
+          "recall_at_fpr005": 0.5095618115955354,
+          "precision_at_matched_tau": 0.2688655446364697,
+          "precision_detail": {
+            "tp": 35704,
+            "predicted": 132795,
+            "positives": 108766
+          },
+          "rejected": 132795,
+          "n_invalid": 108766,
+          "n_valid": 6048914
+        },
+        "target": {
+          "tau": 0.4849709633499861,
+          "miou_of": 0.17009548513900538,
+          "fi_rate": 0.02985974011202672,
+          "valid_coverage": 0.9701402598879733,
+          "invalid_suppression": 0.42376294062482767,
+          "recall_at_fpr005": 0.5095618115955354,
+          "precision_at_matched_tau": 0.20330378015967535,
+          "precision_detail": {
+            "tp": 46091,
+            "predicted": 226710,
+            "positives": 108766
+          },
+          "rejected": 226710,
+          "n_invalid": 108766,
+          "n_valid": 6048914
+        }
+      },
+      "mIoU_OF_target_minus_source": {
+        "mean": -0.0009935913457031517,
+        "ci95": [
+          -0.0017543888705065,
+          -0.00018280566378483785
+        ],
+        "n": 23
+      },
+      "n_seq_test": 43,
+      "caution": null
+    },
+    "rain": {
+      "tau_source": 0.6,
+      "tau_target_matched": 0.3542456759290406,
+      "r_source": 0.08249803356947134,
+      "arms": {
+        "source": {
+          "tau": 0.6,
+          "miou_of": 0.12860037475219072,
+          "fi_rate": 0.014292488934151932,
+          "valid_coverage": 0.9857075110658481,
+          "invalid_suppression": 0.0,
+          "recall_at_fpr005": 0.0,
+          "precision_at_matched_tau": 0.0,
+          "precision_detail": {
+            "tp": 0,
+            "predicted": 20223,
+            "positives": 20
+          },
+          "rejected": 20223,
+          "n_invalid": 20,
+          "n_valid": 1414939
+        },
+        "target": {
+          "tau": 0.3542456759290406,
+          "miou_of": 0.12427376163083546,
+          "fi_rate": 0.047412644644044724,
+          "valid_coverage": 0.9525873553559553,
+          "invalid_suppression": 0.0,
+          "recall_at_fpr005": 0.0,
+          "precision_at_matched_tau": 0.0,
+          "precision_detail": {
+            "tp": 0,
+            "predicted": 67086,
+            "positives": 20
+          },
+          "rejected": 67086,
+          "n_invalid": 20,
+          "n_valid": 1414939
+        }
+      },
+      "mIoU_OF_target_minus_source": {
+        "mean": -0.003169027087837624,
+        "ci95": [
+          -0.004167307701957501,
+          -0.0021707464737177468
+        ],
+        "n": 2
+      },
+      "n_seq_test": 3,
+      "caution": "rain test invalid 点极少，序列级 CI 不可靠，结论须收窄"
+    }
+  },
+  "summary": {
+    "n_weather": 3,
+    "n_seq_sign_positive": 1,
+    "verdict": "重校准至少在部分天气获序列级支持"
+  },
+  "test_access": "each_weather_test_once",
+  "generated": "2026-12-20 22:15:52"
+}
