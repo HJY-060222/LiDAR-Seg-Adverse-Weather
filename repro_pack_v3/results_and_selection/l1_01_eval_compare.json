@@ -1,0 +1,94 @@
+{
+  "experiment": "L1_strong_backbone_eval",
+  "prereg_sha": "b907d9c6d3da5d3f312bf113fa44c4989c67a31e91896c4473272d4956008f97",
+  "gpu": {
+    "device": "cuda",
+    "torch": "2.7.1+cu118",
+    "cuda": "11.8",
+    "available": true,
+    "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "capability": "8.9",
+    "vram_gb": 8.0,
+    "tf32": true,
+    "cudnn_benchmark": true,
+    "amp_dtype": "bfloat16",
+    "grad_scaler": false
+  },
+  "n_test_frames": 156,
+  "n_seq": 74,
+  "seconds": 109.1,
+  "pooled_miou": {
+    "old_S": 0.1877074839242133,
+    "new_S": 0.32419350184393214,
+    "new_Spre": 0.35807898557267887,
+    "old_B": 0.18498535251955983,
+    "new_B": 0.2971006054351628
+  },
+  "paired_delta_miou": {
+    "new_S_minus_old_S": {
+      "mean": 0.06984944879315194,
+      "ci95": [
+        0.06160641416103618,
+        0.07825900657723148
+      ],
+      "n_seq": 74,
+      "n_pos": 72,
+      "evidence": "CI lower>0"
+    },
+    "new_Spre_minus_old_S": {
+      "mean": 0.10547813423515687,
+      "ci95": [
+        0.09733670248531376,
+        0.11353328818413554
+      ],
+      "n_seq": 74,
+      "n_pos": 74,
+      "evidence": "CI lower>0"
+    },
+    "new_Spre_minus_new_S": {
+      "mean": 0.035628685442004926,
+      "ci95": [
+        0.029272561885177288,
+        0.04190974583616199
+      ],
+      "n_seq": 74,
+      "n_pos": 67,
+      "evidence": "CI lower>0"
+    },
+    "new_B_minus_old_B": {
+      "mean": 0.05970504774136889,
+      "ci95": [
+        0.0525373541603525,
+        0.06686079883732417
+      ],
+      "n_seq": 74,
+      "n_pos": 71,
+      "evidence": "CI lower>0"
+    }
+  },
+  "dec_metrics": {
+    "old_B_auprc": 0.7410511550406591,
+    "new_B_auprc": 0.8035948240134752,
+    "old_B_miou_of": 0.15137946901084445,
+    "new_B_miou_of": 0.2556184744549022,
+    "old_B_recall05": 0.5538395729739327,
+    "new_B_recall05": 0.6546837446509174
+  },
+  "val_selected_tau": {
+    "42": {
+      "old": 0.16424816846847534,
+      "new": 0.24944724142551422
+    },
+    "123": {
+      "old": 0.4561675190925598,
+      "new": 0.8423450589179993
+    },
+    "2024": {
+      "old": 0.36658975481987,
+      "new": 0.4814538359642029
+    }
+  },
+  "boundary": "5-channel range-view cannot reach 3D SOTA 45-55 mIoU; report honest absolute values; CI spanning 0 => insufficient evidence; no seed cherry-picking",
+  "test_access": "each_config_once_on_snow_test",
+  "generated": "2026-12-23 13:28:32"
+}

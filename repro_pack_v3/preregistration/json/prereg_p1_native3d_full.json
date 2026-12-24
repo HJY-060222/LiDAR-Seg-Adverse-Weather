@@ -1,0 +1,10 @@
+{
+  "task": "p1_native3d_full",
+  "rules": [
+    "完整.bin点云上建KD-tree算DSOR/固定半径邻居,再按point_idx取保留点",
+    "与CE learned同一M点集、逐点label强断言；val分位数网格冻结阈值,test评一次",
+    "重算Table5 native_3d_DSOR/fixed_radius 两行;升降如实报告"
+  ],
+  "created": "2026-12-20T12:58:46",
+  "sha256": "ea657865719edfaf244818e42921e9280926bfd937f09beded2d58afc339d825"
+}

@@ -1,0 +1,156 @@
+{
+  "validation_no_rejection_miou_of": 0.16919959183563155,
+  "original_grid": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "quantile_grid_rejection_fractions": [
+    0.001,
+    0.002,
+    0.003,
+    0.004,
+    0.005,
+    0.006,
+    0.007,
+    0.008,
+    0.009,
+    0.01,
+    0.015,
+    0.02,
+    0.025,
+    0.03,
+    0.035,
+    0.04,
+    0.045,
+    0.05,
+    0.06,
+    0.07,
+    0.08,
+    0.09,
+    0.1,
+    0.11,
+    0.12,
+    0.13,
+    0.14,
+    0.15,
+    0.16,
+    0.17,
+    0.18,
+    0.19,
+    0.2,
+    0.21,
+    0.22,
+    0.23,
+    0.24,
+    0.25,
+    0.26,
+    0.27,
+    0.28,
+    0.29,
+    0.3,
+    0.31,
+    0.32,
+    0.33,
+    0.34,
+    0.35,
+    0.36,
+    0.37,
+    0.38,
+    0.39,
+    0.4
+  ],
+  "scores": {
+    "learned_q": {
+      "val_min": 2.4166079432082672e-05,
+      "val_max": 0.9967305858929952,
+      "val_mean": 0.1513457343991679,
+      "candidates_rejecting_zero_points_in_original_grid": 0,
+      "original_grid_best": {
+        "miou_of": 0.17220448150077325,
+        "tau": 0.6,
+        "rejected_points": 297553
+      },
+      "quantile_grid_best": {
+        "miou_of": 0.17221548221264765,
+        "tau": 0.5678505122661591,
+        "rejected_points": 324611
+      },
+      "quantile_grid_beats_no_rejection": true
+    },
+    "msp": {
+      "val_min": 0.0020159482955932617,
+      "val_max": 0.8771306872367859,
+      "val_mean": 0.34636067542990856,
+      "candidates_rejecting_zero_points_in_original_grid": 3,
+      "original_grid_best": {
+        "miou_of": 0.16919959183563155,
+        "tau": 0.99,
+        "rejected_points": 0
+      },
+      "quantile_grid_best": {
+        "miou_of": 0.1691881007561753,
+        "tau": 0.7844202203750608,
+        "rejected_points": 3607
+      },
+      "quantile_grid_beats_no_rejection": false
+    },
+    "entropy": {
+      "val_min": 0.00548398494720459,
+      "val_max": 0.9249666333198547,
+      "val_mean": 0.3568295067632441,
+      "candidates_rejecting_zero_points_in_original_grid": 2,
+      "original_grid_best": {
+        "miou_of": 0.1691997059108851,
+        "tau": 0.9,
+        "rejected_points": 2
+      },
+      "quantile_grid_best": {
+        "miou_of": 0.16916118634824298,
+        "tau": 0.7895671695073436,
+        "rejected_points": 3607
+      },
+      "quantile_grid_beats_no_rejection": false
+    },
+    "maxlogit": {
+      "val_min": -10.200520833333334,
+      "val_max": 0.11625162760416667,
+      "val_mean": -4.039475655362038,
+      "candidates_rejecting_zero_points_in_original_grid": 9,
+      "original_grid_best": {
+        "miou_of": 0.16919959183563155,
+        "tau": 0.99,
+        "rejected_points": 0
+      },
+      "quantile_grid_best": {
+        "miou_of": 0.16904437928152607,
+        "tau": -0.8998838704427404,
+        "rejected_points": 3607
+      },
+      "quantile_grid_beats_no_rejection": false
+    },
+    "energy": {
+      "val_min": -10.214491526285807,
+      "val_max": -1.355860670407613,
+      "val_mean": -4.528419854406612,
+      "candidates_rejecting_zero_points_in_original_grid": 9,
+      "original_grid_best": {
+        "miou_of": 0.16919959183563155,
+        "tau": 0.99,
+        "rejected_points": 0
+      },
+      "quantile_grid_best": {
+        "miou_of": 0.16898626325188834,
+        "tau": -2.213298102696738,
+        "rejected_points": 3607
+      },
+      "quantile_grid_beats_no_rejection": false
+    }
+  }
+}

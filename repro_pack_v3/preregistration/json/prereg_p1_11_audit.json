@@ -1,0 +1,11 @@
+{
+  "task": "p1_11_audit",
+  "rules": [
+    "四天气 invalid/valid/ignore 计数与论文 Table 1 锚定值强断言一致",
+    "npz 键集合与 label 值域(⊆0..20)四天气一致；协议硬不一致即失败，不强行合并",
+    "按日期_时分审计 split 序列交叠；矩阵B用全snow test(断言与train+val不相交)、",
+    "矩阵C用全w test(训练与冻结零使用w数据，w侧交叠不构成泄漏)，均如实记录"
+  ],
+  "created": "2026-12-20T13:35:27",
+  "sha256": "58f9c89662f72d1a2de3f3da089df5542715980bf31822cb67b8d785f0b7f768"
+}

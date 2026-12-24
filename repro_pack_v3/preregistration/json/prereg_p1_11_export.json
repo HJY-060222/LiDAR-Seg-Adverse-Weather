@@ -1,0 +1,10 @@
+{
+  "task": "p1_11_export",
+  "rules": [
+    "矩阵B/C 全部 12 组合逐点 CE 缓存导出，零训练只前向",
+    "点序=split帧序×M栅格序；w→snow 与主 CE 缓存逐点 label 强断言",
+    "三 seed 逐点标签相等强断言；test 含 seq/frame_id（序列成块 bootstrap 用）"
+  ],
+  "created": "2026-12-20T14:17:59",
+  "sha256": "09e13c9e5a14db68d96d4cb11b2f4f7f62334833d79dc2187e48d9af03a5658b"
+}

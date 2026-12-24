@@ -1,0 +1,299 @@
+{
+  "experiment": "L2_C2_snowyscenes_external_validity",
+  "prereg_sha": "980b5b82b64b6510e978333482f5d294c07d3d8161d83550680409aeb2a894b3",
+  "gpu": {
+    "device": "cuda",
+    "torch": "2.7.1+cu118",
+    "available": true,
+    "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "vram_gb": 8.0,
+    "amp_dtype": "bfloat16"
+  },
+  "n_val_frames": 1004,
+  "n_test_frames": 1006,
+  "seconds": 406.0,
+  "semantic_miou": {
+    "S_pre_pooled": 0.10089466154064312,
+    "B_pooled": 0.08489204720732996,
+    "S_pre_frame_boot": {
+      "mean": 0.10499205941557332,
+      "ci95": [
+        0.10377824031368654,
+        0.10615166597574491
+      ],
+      "n": 1006,
+      "evidence": "CI lower>0"
+    },
+    "B_frame_boot": {
+      "mean": 0.089805327315113,
+      "ci95": [
+        0.08871374419244916,
+        0.09091698623591932
+      ],
+      "n": 1006,
+      "evidence": "CI lower>0"
+    },
+    "delta_S_pre_minus_B": {
+      "mean": 0.015186732100460334,
+      "ci95": [
+        0.01413394422528269,
+        0.016195208575718333
+      ],
+      "n": 1006,
+      "evidence": "CI lower>0"
+    },
+    "by_scene": {
+      "accumulated": {
+        "n_frames": 198,
+        "semantic_miou_Spre_mean": 0.10010110670045702,
+        "semantic_miou_B_mean": 0.08816453918014658
+      },
+      "falling": {
+        "n_frames": 607,
+        "semantic_miou_Spre_mean": 0.10137741713246765,
+        "semantic_miou_B_mean": 0.09017953477898896
+      },
+      "highway": {
+        "n_frames": 201,
+        "semantic_miou_Spre_mean": 0.12072587286551449,
+        "semantic_miou_B_mean": 0.09029155676859875
+      }
+    }
+  },
+  "snow_ground_truth_decision": {
+    "positive": "28:snow (falling-snowflake point-level GT)",
+    "dec_score_definition": "softmax(dec, dim=1)[:, 1] on (B,2,H,W); consistent with main paper; self-contained (does NOT call l1_trainlib.eval_model dec metrics)",
+    "learned_dec_auprc": 0.30330901011634936,
+    "learned_dec_recall05": 0.6759357234149874,
+    "closedloop_miou_of": 0.07194740484262856,
+    "n_fp_invalid": 197607.0,
+    "n_fi": 2884069.0,
+    "tau_val_frozen": {
+      "42": 0.9810945987701416,
+      "123": 0.9843363761901855,
+      "2024": 0.08284562826156616
+    },
+    "geometric_baseline": {
+      "learned_dec": {
+        "auprc": 0.30330901011634936,
+        "auprc_sd": 0.14772197067009674,
+        "recall05": 0.6759357234149874
+      },
+      "dsor_rv_rel": {
+        "auprc": 0.22385825796466433,
+        "auprc_sd": 3.3993498887762956e-17,
+        "recall05": 0.6298759664974636
+      },
+      "dror_rv_density": {
+        "auprc": 0.015819806169584026,
+        "auprc_sd": 0.0,
+        "recall05": 0.05513485047225703
+      },
+      "learned_minus_dsor_rv_rel": 0.07945075215168504,
+      "learned_minus_dror_rv": 0.28748920394676536
+    }
+  },
+  "label_mapping_appendix": {
+    "0": {
+      "name": "unlabeled",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "1": {
+      "name": "outlier",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "2": {
+      "name": "car",
+      "paper_class": 1,
+      "paper_name": "car"
+    },
+    "3": {
+      "name": "bus",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "4": {
+      "name": "on-rails",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "5": {
+      "name": "truck",
+      "paper_class": 4,
+      "paper_name": "truck"
+    },
+    "6": {
+      "name": "other-vehicle",
+      "paper_class": 5,
+      "paper_name": "other-vehicle"
+    },
+    "7": {
+      "name": "person",
+      "paper_class": 6,
+      "paper_name": "person"
+    },
+    "8": {
+      "name": "bicyclist",
+      "paper_class": 7,
+      "paper_name": "bicyclist"
+    },
+    "9": {
+      "name": "road",
+      "paper_class": 9,
+      "paper_name": "road"
+    },
+    "10": {
+      "name": "parking",
+      "paper_class": 10,
+      "paper_name": "parking"
+    },
+    "11": {
+      "name": "sidewalk",
+      "paper_class": 11,
+      "paper_name": "sidewalk"
+    },
+    "12": {
+      "name": "other-ground",
+      "paper_class": 12,
+      "paper_name": "other-ground"
+    },
+    "13": {
+      "name": "building",
+      "paper_class": 13,
+      "paper_name": "building"
+    },
+    "14": {
+      "name": "fence",
+      "paper_class": 14,
+      "paper_name": "fence"
+    },
+    "15": {
+      "name": "other-structure",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "16": {
+      "name": "vegetation",
+      "paper_class": 15,
+      "paper_name": "vegetation"
+    },
+    "17": {
+      "name": "terrain",
+      "paper_class": 17,
+      "paper_name": "terrain"
+    },
+    "18": {
+      "name": "pole",
+      "paper_class": 18,
+      "paper_name": "pole"
+    },
+    "19": {
+      "name": "traffic-sign",
+      "paper_class": 19,
+      "paper_name": "traffic-sign"
+    },
+    "20": {
+      "name": "other-object",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "21": {
+      "name": "moving-car",
+      "paper_class": 1,
+      "paper_name": "car"
+    },
+    "22": {
+      "name": "moving-bicyclist",
+      "paper_class": 7,
+      "paper_name": "bicyclist"
+    },
+    "23": {
+      "name": "moving-person",
+      "paper_class": 6,
+      "paper_name": "person"
+    },
+    "24": {
+      "name": "moving-on-rails",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "25": {
+      "name": "moving-bus",
+      "paper_class": 0,
+      "paper_name": "ignore"
+    },
+    "26": {
+      "name": "moving-truck",
+      "paper_class": 4,
+      "paper_name": "truck"
+    },
+    "27": {
+      "name": "moving-other-vehicle",
+      "paper_class": 5,
+      "paper_name": "other-vehicle"
+    },
+    "28": {
+      "name": "snow",
+      "paper_class": 20,
+      "paper_name": "snow(invalid)"
+    }
+  },
+  "paper_classes_without_gt": [
+    "bicycle",
+    "motorcycle",
+    "motorcyclist",
+    "trunk"
+  ],
+  "projection": {
+    "val": {
+      "split": "val",
+      "total": 1005,
+      "projected": 1004,
+      "skipped": 1,
+      "skipped_frames": [
+        {
+          "frame": "highway_004998",
+          "velodyne_bytes": 4296016,
+          "label_bytes": 537445,
+          "reason": "velodyne 4ch float32 / label uint8 1:1 check failed (e.g. dual-return)"
+        }
+      ],
+      "dropped_fov_ratio_mean": 0.2395532410377448,
+      "dropped_fov_ratio_max": 0.27008326581536973,
+      "seconds": 92.7,
+      "config": {
+        "H": 64,
+        "W": 2048,
+        "fov_up": 3.0,
+        "fov_down": -25.0,
+        "intensity_scale": 255.0,
+        "label_map": "SS29_TO_PAPER",
+        "nearest_return": true
+      }
+    },
+    "test": {
+      "split": "test",
+      "total": 1006,
+      "projected": 1006,
+      "skipped": 0,
+      "skipped_frames": [],
+      "dropped_fov_ratio_mean": 0.23902090619323582,
+      "dropped_fov_ratio_max": 0.26942165655250216,
+      "seconds": 164.4,
+      "config": {
+        "H": 64,
+        "W": 2048,
+        "fov_up": 3.0,
+        "fov_down": -25.0,
+        "intensity_scale": 255.0,
+        "label_map": "SS29_TO_PAPER",
+        "nearest_return": true
+      }
+    }
+  },
+  "boundary": "Snowy Scenes 28:snow is dataset authors' falling-snowflake annotation; related to but NOT identical to the paper's semantic-indecision invalid label; used as external-validity evidence only, never conflated; 4 paper classes have no GT; FOV(3,-25) drops out-of-FOV points as reported; range-view geometric baseline is approximate, not native 3D DSOR; CI spanning 0 => insufficient evidence; no seed cherry-picking",
+  "test_access": "snowyscenes_test_final_eval_only; tau frozen on val only; single deterministic forward per model (all metrics from same pass), no selection/tuning on test",
+  "generated": "2026-12-23 12:46:13"
+}

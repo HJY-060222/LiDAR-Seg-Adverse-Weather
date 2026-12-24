@@ -1,0 +1,10 @@
+{
+  "task": "p1_11_train",
+  "rules": [
+    "dense_fog/light_fog/rain 三天气 B-mask CE 重训，协议与 P0 主实验逐项相同",
+    "唯一变量=训练天气；dec 掩码 valid|invalid、CE(dec,invalid)、val AUPRC 选模",
+    "独立目录 04_runs/crossweather_ce，已有日志跳过不覆盖；前置 p1_11a_audit 必须通过"
+  ],
+  "created": "2026-12-20T13:35:41",
+  "sha256": "e0439838700fb62c6de76a2c749c2f6e3ecce0fa1bf448fdf3db9cb1951d3c2c"
+}

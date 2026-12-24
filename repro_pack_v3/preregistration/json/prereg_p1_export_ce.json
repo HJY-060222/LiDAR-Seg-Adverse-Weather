@@ -1,0 +1,10 @@
+{
+  "task": "p1_export_ce",
+  "rules": [
+    "B-mask CE 三seed导出 q=softmax(dec)[1] + seg派生零训练基线 + base_pred",
+    "C-frozen CE 三seed导出 qC + semantic-only sem_pred（底图未改）",
+    "点序/label 与旧缓存逐点强断言；test 74 序列用 seqmap_fix 恢复"
+  ],
+  "created": "2026-12-20T12:54:06",
+  "sha256": "3dacb5f4e6b558c78bdb4afa236f94de6826d74ca0eb13e094530ebf560613de"
+}

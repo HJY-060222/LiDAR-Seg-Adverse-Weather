@@ -1,0 +1,449 @@
+{
+  "experiment": "e4_perclass_latency",
+  "question": "pooled 增益的类别结构是什么？辅助 head 的真实部署开销是多少？",
+  "perclass": [
+    {
+      "pair": "B_gated-B_no_reject",
+      "per_class": [
+        {
+          "class_id": 1,
+          "name": "car",
+          "support": 262405,
+          "iou_before": 0.3003602277316727,
+          "iou_after": 0.33247466000190007,
+          "delta": 0.03211443227022737,
+          "fi_after": 7201,
+          "fp_invalid_reduction": 58960
+        },
+        {
+          "class_id": 2,
+          "name": "bicycle",
+          "support": 6287,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 25,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 3,
+          "name": "motorcycle",
+          "support": 0,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 0,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 4,
+          "name": "truck",
+          "support": 22027,
+          "iou_before": 0.00015136035115601468,
+          "iou_after": 0.00015136035115601468,
+          "delta": 0.0,
+          "fi_after": 95,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 5,
+          "name": "other-vehicle",
+          "support": 45147,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 313,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 6,
+          "name": "person",
+          "support": 62017,
+          "iou_before": 0.1129182156133829,
+          "iou_after": 0.11291990826100642,
+          "delta": 1.6926476235218368e-06,
+          "fi_after": 463,
+          "fp_invalid_reduction": 1
+        },
+        {
+          "class_id": 7,
+          "name": "bicyclist",
+          "support": 1182,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 0,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 8,
+          "name": "motorcyclist",
+          "support": 21,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 0,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 9,
+          "name": "road",
+          "support": 1601414,
+          "iou_before": 0.661325832282131,
+          "iou_after": 0.6717104083391662,
+          "delta": 0.010384576057035133,
+          "fi_after": 6154,
+          "fp_invalid_reduction": 31284
+        },
+        {
+          "class_id": 10,
+          "name": "parking",
+          "support": 78833,
+          "iou_before": 0.015239199911156081,
+          "iou_after": 0.015239199911156081,
+          "delta": 0.0,
+          "fi_after": 952,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 11,
+          "name": "sidewalk",
+          "support": 610588,
+          "iou_before": 0.278027749167771,
+          "iou_after": 0.29463953373770546,
+          "delta": 0.01661178456993445,
+          "fi_after": 19258,
+          "fp_invalid_reduction": 81763
+        },
+        {
+          "class_id": 12,
+          "name": "other-ground",
+          "support": 38889,
+          "iou_before": 0.005991002442825719,
+          "iou_after": 0.007197437480703921,
+          "delta": 0.001206435037878202,
+          "fi_after": 417,
+          "fp_invalid_reduction": 33794
+        },
+        {
+          "class_id": 13,
+          "name": "building",
+          "support": 1289888,
+          "iou_before": 0.5115910905882667,
+          "iou_after": 0.5180320980830283,
+          "delta": 0.006441007494761619,
+          "fi_after": 8083,
+          "fp_invalid_reduction": 24442
+        },
+        {
+          "class_id": 14,
+          "name": "fence",
+          "support": 243926,
+          "iou_before": 0.11354039907000044,
+          "iou_after": 0.11311492176047455,
+          "delta": -0.0004254773095258846,
+          "fi_after": 28773,
+          "fp_invalid_reduction": 95012
+        },
+        {
+          "class_id": 15,
+          "name": "vegetation",
+          "support": 436437,
+          "iou_before": 0.2002415531147796,
+          "iou_after": 0.21420289517870922,
+          "delta": 0.013961342063929627,
+          "fi_after": 5606,
+          "fp_invalid_reduction": 59125
+        },
+        {
+          "class_id": 16,
+          "name": "trunk",
+          "support": 60455,
+          "iou_before": 0.15195745239032185,
+          "iou_after": 0.1523278625771568,
+          "delta": 0.00037041018683495186,
+          "fi_after": 508,
+          "fp_invalid_reduction": 209
+        },
+        {
+          "class_id": 17,
+          "name": "terrain",
+          "support": 492736,
+          "iou_before": 0.17547756692467908,
+          "iou_after": 0.2074406112346375,
+          "delta": 0.031963044309958416,
+          "fi_after": 45873,
+          "fp_invalid_reduction": 318915
+        },
+        {
+          "class_id": 18,
+          "name": "pole",
+          "support": 52330,
+          "iou_before": 0.12497088825748753,
+          "iou_after": 0.12532419560194283,
+          "delta": 0.00035330734445529477,
+          "fi_after": 2066,
+          "fp_invalid_reduction": 677
+        },
+        {
+          "class_id": 19,
+          "name": "traffic-sign",
+          "support": 26433,
+          "iou_before": 0.05287089279787587,
+          "iou_after": 0.052761144377910844,
+          "delta": -0.00010974841996502782,
+          "fi_after": 670,
+          "fp_invalid_reduction": 62
+        }
+      ],
+      "top_gains": [
+        "car",
+        "terrain",
+        "sidewalk"
+      ],
+      "top_losses": [
+        "fence",
+        "traffic-sign"
+      ],
+      "n_improved": 10,
+      "n_hurt": 2
+    },
+    {
+      "pair": "C_gated-S_no_reject",
+      "per_class": [
+        {
+          "class_id": 1,
+          "name": "car",
+          "support": 262405,
+          "iou_before": 0.30467962635191714,
+          "iou_after": 0.320102723910982,
+          "delta": 0.015423097559064847,
+          "fi_after": 2769,
+          "fp_invalid_reduction": 28338
+        },
+        {
+          "class_id": 2,
+          "name": "bicycle",
+          "support": 6287,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 15,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 3,
+          "name": "motorcycle",
+          "support": 0,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 0,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 4,
+          "name": "truck",
+          "support": 22027,
+          "iou_before": 0.0002688500549920567,
+          "iou_after": 0.00026886319751668177,
+          "delta": 1.314252462506502e-08,
+          "fi_after": 14,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 5,
+          "name": "other-vehicle",
+          "support": 45147,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 159,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 6,
+          "name": "person",
+          "support": 62017,
+          "iou_before": 0.16847050588266968,
+          "iou_after": 0.1684841141626279,
+          "delta": 1.3608279958221559e-05,
+          "fi_after": 166,
+          "fp_invalid_reduction": 5
+        },
+        {
+          "class_id": 7,
+          "name": "bicyclist",
+          "support": 1182,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 0,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 8,
+          "name": "motorcyclist",
+          "support": 21,
+          "iou_before": 0.0,
+          "iou_after": 0.0,
+          "delta": 0.0,
+          "fi_after": 0,
+          "fp_invalid_reduction": 0
+        },
+        {
+          "class_id": 9,
+          "name": "road",
+          "support": 1601414,
+          "iou_before": 0.6646767223116685,
+          "iou_after": 0.6658342174371854,
+          "delta": 0.001157495125516883,
+          "fi_after": 2567,
+          "fp_invalid_reduction": 3114
+        },
+        {
+          "class_id": 10,
+          "name": "parking",
+          "support": 78833,
+          "iou_before": 0.022284324755924945,
+          "iou_after": 0.02228486395586581,
+          "delta": 5.391999408632664e-07,
+          "fi_after": 397,
+          "fp_invalid_reduction": 1
+        },
+        {
+          "class_id": 11,
+          "name": "sidewalk",
+          "support": 610588,
+          "iou_before": 0.27063870040629534,
+          "iou_after": 0.27788845332068246,
+          "delta": 0.00724975291438712,
+          "fi_after": 9719,
+          "fp_invalid_reduction": 35339
+        },
+        {
+          "class_id": 12,
+          "name": "other-ground",
+          "support": 38889,
+          "iou_before": 0.010807787850017557,
+          "iou_after": 0.013260458888909268,
+          "delta": 0.002452671038891711,
+          "fi_after": 234,
+          "fp_invalid_reduction": 19746
+        },
+        {
+          "class_id": 13,
+          "name": "building",
+          "support": 1289888,
+          "iou_before": 0.5128947558525075,
+          "iou_after": 0.5175310751873394,
+          "delta": 0.004636319334831884,
+          "fi_after": 4118,
+          "fp_invalid_reduction": 17128
+        },
+        {
+          "class_id": 14,
+          "name": "fence",
+          "support": 243926,
+          "iou_before": 0.12459735074635457,
+          "iou_after": 0.12979959170763966,
+          "delta": 0.00520224096128509,
+          "fi_after": 17940,
+          "fp_invalid_reduction": 79660
+        },
+        {
+          "class_id": 15,
+          "name": "vegetation",
+          "support": 436437,
+          "iou_before": 0.2091428839458817,
+          "iou_after": 0.2184044341963293,
+          "delta": 0.009261550250447587,
+          "fi_after": 2305,
+          "fp_invalid_reduction": 34539
+        },
+        {
+          "class_id": 16,
+          "name": "trunk",
+          "support": 60455,
+          "iou_before": 0.1531414200386222,
+          "iou_after": 0.15367531003382187,
+          "delta": 0.0005338899951996823,
+          "fi_after": 461,
+          "fp_invalid_reduction": 287
+        },
+        {
+          "class_id": 17,
+          "name": "terrain",
+          "support": 492736,
+          "iou_before": 0.17617635816897073,
+          "iou_after": 0.19429082444372636,
+          "delta": 0.01811446627475563,
+          "fi_after": 29564,
+          "fp_invalid_reduction": 194661
+        },
+        {
+          "class_id": 18,
+          "name": "pole",
+          "support": 52330,
+          "iou_before": 0.13004911220249338,
+          "iou_after": 0.13005899300315543,
+          "delta": 9.880800662054323e-06,
+          "fi_after": 2151,
+          "fp_invalid_reduction": 513
+        },
+        {
+          "class_id": 19,
+          "name": "traffic-sign",
+          "support": 26433,
+          "iou_before": 0.07042742597386199,
+          "iou_after": 0.0705136334812936,
+          "delta": 8.620750743160155e-05,
+          "fi_after": 417,
+          "fp_invalid_reduction": 95
+        }
+      ],
+      "top_gains": [
+        "terrain",
+        "car",
+        "vegetation"
+      ],
+      "top_losses": [],
+      "n_improved": 14,
+      "n_hurt": 0
+    }
+  ],
+  "deployment": {
+    "device": "cuda",
+    "input_frame": "snow val 第1帧（真实 range-view，batch=1）",
+    "joint_dual_head": {
+      "latency": {
+        "ms_mean": 3.7435199999890756,
+        "ms_sd": 0.23915369848522716,
+        "ms_median": 3.6702500001410954,
+        "iters": 50,
+        "warmup": 10,
+        "batch": 1
+      },
+      "params": 119494,
+      "peak_mem_mib": 158.44140625
+    },
+    "semantic_only": {
+      "latency": {
+        "ms_mean": 2.9704420002235565,
+        "ms_sd": 0.12010918525859597,
+        "ms_median": 2.962049999041483,
+        "iters": 50,
+        "warmup": 10,
+        "batch": 1
+      },
+      "params": 117892,
+      "peak_mem_mib": 158.44140625
+    },
+    "dec_head_params": 1602,
+    "latency_overhead_ms": 0.773077999765519,
+    "latency_overhead_pct": 26.025689096347847,
+    "param_overhead_pct": 1.3588708309300037,
+    "ensemble_cost_note": "三 seed ensemble 为零训练基线的 3× 前向成本（解析值，未重复实测）"
+  },
+  "generated": "2026-12-20 15:29:46"
+}

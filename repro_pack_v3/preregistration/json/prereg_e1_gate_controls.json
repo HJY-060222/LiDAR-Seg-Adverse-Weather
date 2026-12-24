@@ -1,0 +1,11 @@
+{
+  "task": "e1_gate_controls",
+  "rules": [
+    "随机拒绝与 learned 拒绝点数完全匹配，R=20，rng seed=20261220",
+    "零训练门控=seed-42 msp/entropy/maxlogit/energy，先按val范围min-max归一化(论文3.4同协议)，τ 各自 val 冻结，test 只评一次",
+    "配对差口径：74 序列中含 invalid 的 69 序列，成块 bootstrap seed=20261215",
+    "learned 参照硬锚定 p1_11 矩阵A（mIoU_OF 与 pooled AUPRC，容差1e-9），失败即非零退出"
+  ],
+  "created": "2026-12-20T15:28:36",
+  "sha256": "e3fb7d79c53c7fb61c4b9e903f41a1465871efea90c1f74580a8e2af0686c9c2"
+}

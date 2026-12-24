@@ -1,0 +1,90 @@
+{
+  "experiment": "P2_causal_2x2",
+  "prereg_sha": "9a88061cc8840e73b49b36a72328371b41f71b656e5ea7cd5e130dc172ce67a8",
+  "gpu": {
+    "device": "cuda",
+    "torch": "2.7.1+cu118",
+    "cuda": "11.8",
+    "available": true,
+    "name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "capability": "8.9",
+    "vram_gb": 8.0,
+    "tf32": true,
+    "cudnn_benchmark": true,
+    "amp_dtype": "bfloat16",
+    "grad_scaler": false
+  },
+  "n_test_frames": 156,
+  "n_seq": 74,
+  "seconds": 121.3,
+  "cell_pooled_miou": {
+    "B_auprc": 0.18660832060046711,
+    "B_miou": 0.1808514109729121,
+    "S_auprc": 0.17235097941783556,
+    "S_miou": 0.18874759413319406
+  },
+  "cell_selected_epoch": {
+    "B_auprc": {
+      "42": 38,
+      "123": 40,
+      "2024": 36
+    },
+    "B_miou": {
+      "42": 35,
+      "123": 39,
+      "2024": 10
+    },
+    "S_auprc": {
+      "42": 13,
+      "123": 18,
+      "2024": 13
+    },
+    "S_miou": {
+      "42": 44,
+      "123": 48,
+      "2024": 45
+    }
+  },
+  "effects": {
+    "select_effect_B": {
+      "mean": 0.0060400636064709,
+      "ci95": [
+        0.004430491231226627,
+        0.007734015965954044
+      ],
+      "n_seq": 74,
+      "n_pos": 59
+    },
+    "select_effect_S_proxy": {
+      "mean": -0.016760818868449545,
+      "ci95": [
+        -0.019571253199488197,
+        -0.014008385822885725
+      ],
+      "n_seq": 74,
+      "n_pos": 7
+    },
+    "joint_loss_effect_same_miou_rule": {
+      "mean": -0.007714603135851006,
+      "ci95": [
+        -0.010023921988008602,
+        -0.005401805275970275
+      ],
+      "n_seq": 74,
+      "n_pos": 11
+    },
+    "joint_loss_effect_same_auprc_rule": {
+      "mean": 0.015086279339069439,
+      "ci95": [
+        0.011952637669769537,
+        0.018172255164859562
+      ],
+      "n_seq": 74,
+      "n_pos": 66
+    }
+  },
+  "interpretation_hint": "joint_loss_effect=B−S(同规则): 负且CI下界<0→语义代价来自联合损失; 接近0或CI跨零→代价可由选模规则解释; S臂AUPRC为MSP代理,该列结论为压力测试,不作learned判定主张",
+  "test_access": "each_arm_rule_seed_once",
+  "notes": "valid semantic mIoU 19类,invalid=20与ignore=0不计; S无dec头,AUPRC列仅MSP代理",
+  "generated": "2026-12-20 23:18:57"
+}

@@ -1,0 +1,10 @@
+{
+  "task": "p1_make_figures",
+  "rules": [
+    "Figure4/5/6从CE逐点缓存与p1_08_final_numbers.json重绘,不读pre-CE旧图",
+    "Figure5 validation τ扫描突出frozen τ=0.60;Figure6突出同一操作点",
+    "输出image4/image5/image6供P2按媒体文件名精确替换docx图片"
+  ],
+  "created": "2026-12-19T23:58:25",
+  "sha256": "cf71cd358060c0762aa7d2690c742e54cdba92af1f72b06337870a5da7c4a541"
+}

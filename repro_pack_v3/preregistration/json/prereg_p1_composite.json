@@ -1,0 +1,10 @@
+{
+  "task": "p1_composite",
+  "rules": [
+    "同输入相近容量对照:6特征线性logistic + 6特征GBDT + target-aligned(logistic)",
+    "内层序列GroupKFold(5)选C/树深;StandardScaler标准化;test各评一次AUPRC",
+    "报告learned dec相对线性复合的增量;若增量小收窄beyond措辞为条件增量"
+  ],
+  "created": "2026-12-20T13:06:31",
+  "sha256": "23b3da61a6e8429e8219cd46ce4edd724d2051f344bcaa0e6c7236d1a7d94117"
+}

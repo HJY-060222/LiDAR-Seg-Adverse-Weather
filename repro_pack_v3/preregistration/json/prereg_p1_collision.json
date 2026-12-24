@@ -1,0 +1,10 @@
+{
+  "task": "p1_collision",
+  "rules": [
+    "统计 snow train/val/test 每帧原始回波/视场外丢弃/碰撞丢弃/保留像素/valid-invalid-ignore",
+    "point_idx 占用像素无重复且回指 .bin 标签相等；原生3D与learned同一M点集",
+    "test 评估总体(valid+invalid) 6,900,443 = 5,331,015 valid + 1,569,428 invalid，不含ignore"
+  ],
+  "created": "2026-12-20T12:56:49",
+  "sha256": "75298a68a6eb2ab5976afbdb7e437c59319a8c1863193a7be85ac3ed330d35d5"
+}

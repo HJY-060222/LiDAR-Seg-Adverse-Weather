@@ -1,0 +1,9 @@
+{
+  "task": "p0_diagnose_logit",
+  "rules": [
+    "零训练只前向;同帧导出z1/q/σ(z1)算AUPRC/Spearman/穿越率/闭环差",
+    "判定门 Spearman>=0.99 且 |ΔAUPRC|<=0.005 且闭环结论不变→路线B,否则路线A"
+  ],
+  "created": "2026-12-20T12:50:36",
+  "sha256": "8fdb6034a7e2ba196aeed6e8da2a49eabe801f8bc0f4a48ca75d2a25b916167e"
+}

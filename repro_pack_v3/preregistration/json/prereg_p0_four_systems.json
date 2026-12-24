@@ -1,0 +1,10 @@
+{
+  "task": "p0_four_systems",
+  "rules": [
+    "四系统同点集同CM同74序列;各自val冻结τ,test评一次",
+    "semantic-only的pred从checkpoint前向;C-frozen分数用P1 CE缓存qC_s*三seed平均",
+    "C-frozen τ在CE val缓存上以semantic-only seed42 base冻结;若胜出如实报告并收窄主结论"
+  ],
+  "created": "2026-12-20T13:13:51",
+  "sha256": "c6a70efe5b845c2abd2123d6591ef602f297ffc28bb2829bb66d8b8d870918b8"
+}

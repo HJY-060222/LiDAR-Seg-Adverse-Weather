@@ -1,0 +1,9 @@
+{
+  "task": "p0_recompute_tables",
+  "rules": [
+    "路线A CE重训后,在新val冻结τ,test评一次重算Table3/4",
+    "组合基线复检dec增量;74序列配对区间;零训练只前向"
+  ],
+  "created": "2026-12-20T12:52:05",
+  "sha256": "d1739d5b5315d26ef6702d61c5eab8e040bb170da0590337550403931dadbfde"
+}

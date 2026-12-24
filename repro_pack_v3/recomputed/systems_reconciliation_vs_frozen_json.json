@@ -1,0 +1,125 @@
+{
+  "note": "All 8 Table-4/closed-loop systems recomputed from public ce_points_test.npz (Dec 20, 2026 export) for direct reproducibility comparison with the frozen Dec 19 p1_08_final_numbers.json.",
+  "frozen_json_utc_created": "2026-12-19 23:58:11",
+  "taus": {
+    "tauB": 0.6,
+    "tauC": 0.6,
+    "tauP": 0.35
+  },
+  "systems_recomputed_from_public_npz": {
+    "S_noreject": {
+      "miou": 0.14832925392327248,
+      "fp": 1569428,
+      "fi": 0,
+      "fn": 1916355,
+      "valid_total": 5331015
+    },
+    "B_noreject": {
+      "miou": 0.14235070687597404,
+      "fp": 1569428,
+      "fi": 0,
+      "fn": 1949639,
+      "valid_total": 5331015
+    },
+    "B_gated": {
+      "miou": 0.1482913808892976,
+      "fp": 865184,
+      "fi": 126457,
+      "fn": 1882503,
+      "valid_total": 5331015
+    },
+    "C_gated": {
+      "miou": 0.1517051345751092,
+      "fp": 1156002,
+      "fi": 72996,
+      "fn": 1877468,
+      "valid_total": 5331015
+    },
+    "C_gated_tau04": {
+      "miou": 0.1512499191819323,
+      "fp": 766781,
+      "fi": 278267,
+      "fn": 1766351,
+      "valid_total": 5331015
+    },
+    "C_gated_tau05": {
+      "miou": 0.15213077789315205,
+      "fp": 957374,
+      "fi": 152750,
+      "fn": 1835323,
+      "valid_total": 5331015
+    },
+    "proxy": {
+      "miou": 0.1423439106704114,
+      "fp": 1569416,
+      "fi": 673,
+      "fn": 1948997,
+      "valid_total": 5331015
+    },
+    "oracle": {
+      "miou": 0.16971940869096708,
+      "fp": 0,
+      "fi": 0,
+      "fn": 1949639,
+      "valid_total": 5331015
+    }
+  },
+  "systems_in_frozen_dec19_json": {
+    "S_noreject": {
+      "miou": 0.1483294088974511,
+      "fp": 1569428,
+      "fi": 0,
+      "fn": 1916353,
+      "fnc": 5331015
+    },
+    "B_noreject": {
+      "miou": 0.14235068839893783,
+      "fp": 1569428,
+      "fi": 0,
+      "fn": 1949639,
+      "fnc": 5331015
+    },
+    "B_gated": {
+      "miou": 0.14829137458986863,
+      "fp": 865183,
+      "fi": 126457,
+      "fn": 1882503,
+      "fnc": 5331015
+    },
+    "C_gated": {
+      "miou": 0.15170529889563228,
+      "fp": 1156002,
+      "fi": 72996,
+      "fn": 1877466,
+      "fnc": 5331015
+    },
+    "C_gated_tau04": {
+      "miou": 0.15125011622887746,
+      "fp": 766781,
+      "fi": 278268,
+      "fn": 1766348,
+      "fnc": 5331015
+    },
+    "C_gated_tau05": {
+      "miou": 0.15213093913340936,
+      "fp": 957375,
+      "fi": 152750,
+      "fn": 1835321,
+      "fnc": 5331015
+    },
+    "proxy": {
+      "miou": 0.14234389218607524,
+      "fp": 1569416,
+      "fi": 673,
+      "fn": 1948997,
+      "fnc": 5331015
+    },
+    "oracle": {
+      "miou": 0.16971940869096708,
+      "fp": 0,
+      "fi": 0,
+      "fn": 1949639,
+      "fnc": 5331015
+    }
+  }
+}

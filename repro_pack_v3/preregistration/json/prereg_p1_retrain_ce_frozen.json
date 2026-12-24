@@ -1,0 +1,10 @@
+{
+  "task": "p1_retrain_ce_frozen",
+  "rules": [
+    "补齐 P0-1 路线A CE 重训：frozen 组 seed 2024",
+    "唯一改动 BCEWithLogits(dec[:,1]) -> CE(dec,invalid)，协议不变",
+    "独立目录、已有日志跳过、不覆盖旧 run"
+  ],
+  "created": "2026-12-20T12:54:01",
+  "sha256": "9f9dddc67b06452b9c7f78e95bc98b91e353558d4bbfddfb83621d46faa2d713"
+}

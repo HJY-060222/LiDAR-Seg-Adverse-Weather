@@ -1,0 +1,10 @@
+{
+  "task": "e3_ranking",
+  "rules": [
+    "四系统同点集同 CM 构造；masked=valid-only 19类 pooled IoU 宏均值（并集0跳过）",
+    "B_gated 硬锚定矩阵A（经 learned_reference），其余系统对论文值仅软核对不阻断",
+    "masked 与 mIoU_OF 排名反转按系统对显式枚举"
+  ],
+  "created": "2026-12-20T15:29:29",
+  "sha256": "f1a0904ccbd1d4faa8a1005fbecbd650d6dc678b765dfed92cdc8f15f3cf0949"
+}

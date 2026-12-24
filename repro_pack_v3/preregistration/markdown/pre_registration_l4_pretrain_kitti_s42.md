@@ -1,0 +1,7 @@
+# 预注册 L4 pretrain_kitti_s42
+
+- L4第4级-step1 SemanticKITTI源域预训练(真3D稀疏卷积spconv-cu118,替代不兼容torch2.7的MinkowskiEngine)
+- 协议: voxel0.05m, COORS_RANGE裁剪, 每体素多数投票标签, 21类头(0ignore/1..19有效/20invalid), 3D稀疏UNet base32
+- 预训练seg_only: CE on 1..19(KITTI无invalid), ignore=0; 预算train4000/val800帧, 8ep/batch2/lr1e-3/AdamW wd1e-4
+- 仅KITTI val(序列08)逐点19类valid semantic mIoU选模; snow test不参与预训练/选模; 预注册先冻结
+- 目标mIoU45-55为期望非承诺; 实现差异(spconv vs MinkowskiEngine)在论文方法节如实披露

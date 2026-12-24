@@ -1,0 +1,47 @@
+{
+  "experiment": "u02_confirm",
+  "prereg_sha": "2043615a0e6572640dba464830655faf1bd3ee6a8207538a45e19ae24a86978c",
+  "lock": "u01_confirm_lock.json",
+  "boundary": "WADS active-snow110 外部标签映射压力测试，非 STF invalid20 语义可判定性终测",
+  "n_points_total": 34370189,
+  "n_cal": 12005646,
+  "n_conf": 22364543,
+  "n_conf_positive": 5084642,
+  "n_conf_seq": 12,
+  "tau_frozen_on_calibration": 0.6027239630619686,
+  "best_zt_calibration": "dsor",
+  "calibration_auprc": {
+    "msp": 0.22801080232487314,
+    "entropy": 0.2058178911848259,
+    "dsor": 0.31233436463435277
+  },
+  "main_endpoint": {
+    "learned_auprc": 0.7837250779674013,
+    "best_zt_auprc": 0.3960696904217147,
+    "delta_auprc": 0.3876553875456866,
+    "paired_seq": {
+      "mean": 0.34482182704802405,
+      "ci95": [
+        0.31260742110407574,
+        0.3766370170396502
+      ],
+      "n": 12
+    },
+    "recall_at_fpr005": 0.6104396337047918,
+    "precision_at_fpr005": 0.7822515545521607,
+    "best_zt_recall_at_fpr005": 0.09752092674371175
+  },
+  "accumulated_recall_separate": 0.0073053495738757135,
+  "decision": {
+    "grade": "stat_and_engineering",
+    "rule": "CI下界>0且Δ>=0.05→stat_and_engineering;CI下界>0→stat_only;否则negative",
+    "ci95": [
+      0.31260742110407574,
+      0.3766370170396502
+    ],
+    "delta": 0.3876553875456866
+  },
+  "interpretation": "独立确认支持排序增益",
+  "test_access": "confirmation_once_only",
+  "generated": "2026-12-20 22:13:15"
+}

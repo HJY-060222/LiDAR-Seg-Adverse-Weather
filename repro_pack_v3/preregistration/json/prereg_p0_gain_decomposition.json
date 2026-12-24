@@ -1,0 +1,9 @@
+{
+  "task": "p0_gain_decomposition",
+  "rules": [
+    "106317 FI按门控前pred==label正确/错误拆分",
+    "反事实mIoU_OF:只抑制invalid/只误拒valid/实际/invalid oracle;同20类CM"
+  ],
+  "created": "2026-12-20T13:15:34",
+  "sha256": "e9f32f52023dd19041b1a2e71ebb950f3f04365d7979e1f4491e5aadc0356b5d"
+}

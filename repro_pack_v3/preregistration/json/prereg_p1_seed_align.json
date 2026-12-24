@@ -1,0 +1,10 @@
+{
+  "task": "p1_seed_align",
+  "rules": [
+    "两套seed对齐:三seed全平均版 + seed42全对齐版,base统一seed42",
+    "learned与四个零训练基线各自val冻结τ,test评一次,74序列配对区间",
+    "新增learned seed42单模型行;若基线反超如实报告并收窄措辞"
+  ],
+  "created": "2026-12-20T13:05:53",
+  "sha256": "5921b73285569d7c6121ee283e49f7e05dbbbe5470d8f50e804ca4c16eece979"
+}

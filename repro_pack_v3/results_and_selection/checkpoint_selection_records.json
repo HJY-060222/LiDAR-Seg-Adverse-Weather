@@ -1,0 +1,122 @@
+{
+  "factorial_2x2_cell_selected_epoch": {
+    "B_auprc": {
+      "42": 38,
+      "123": 40,
+      "2024": 36
+    },
+    "B_miou": {
+      "42": 35,
+      "123": 39,
+      "2024": 10
+    },
+    "S_auprc": {
+      "42": 13,
+      "123": 18,
+      "2024": 13
+    },
+    "S_miou": {
+      "42": 44,
+      "123": 48,
+      "2024": 45
+    }
+  },
+  "factorial_2x2_prereg_sha256": "9a88061cc8840e73b49b36a72328371b41f71b656e5ea7cd5e130dc172ce67a8",
+  "factorial_2x2_generated": "2026-12-20 23:18:57",
+  "factorial_2x2_note": "Selected on snow validation only; test forward-evaluated once per arm x rule x seed. B_auprc/B_miou reuse step5 B-mask checkpoints; S_auprc/S_miou from newly retrained S arms.",
+  "L1_val_selected_tau": {
+    "42": {
+      "old": 0.16424816846847534,
+      "new": 0.24944724142551422
+    },
+    "123": {
+      "old": 0.4561675190925598,
+      "new": 0.8423450589179993
+    },
+    "2024": {
+      "old": 0.36658975481987,
+      "new": 0.4814538359642029
+    }
+  },
+  "L1_checkpoint_files": {
+    "old_B": "best.pth selected by validation AUPRC (B arm) or validation semantic mIoU (S and S_pre arms)",
+    "new_B": "best.pth selected by validation AUPRC (B arm) or validation semantic mIoU (S and S_pre arms)",
+    "new_S": "best.pth selected by validation AUPRC (B arm) or validation semantic mIoU (S and S_pre arms)",
+    "new_Spre": "best.pth selected by validation AUPRC (B arm) or validation semantic mIoU (S and S_pre arms)"
+  },
+  "L1_best_epoch_from_training_log": {
+    "B_s123": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 44,
+      "metric_value": 0.604407,
+      "log_rows": 50
+    },
+    "B_s2024": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 10,
+      "metric_value": 0.412686,
+      "log_rows": 21
+    },
+    "B_s42": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 41,
+      "metric_value": 0.617405,
+      "log_rows": 50
+    },
+    "S_pre_s123": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 0,
+      "metric_value": NaN,
+      "log_rows": 38
+    },
+    "S_pre_s2024": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 0,
+      "metric_value": NaN,
+      "log_rows": 35
+    },
+    "S_pre_s42": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 0,
+      "metric_value": NaN,
+      "log_rows": 19
+    },
+    "S_s123": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 0,
+      "metric_value": NaN,
+      "log_rows": 50
+    },
+    "S_s2024": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 0,
+      "metric_value": NaN,
+      "log_rows": 49
+    },
+    "S_s42": {
+      "selection_metric": "val_auprc",
+      "best_epoch_in_log": 0,
+      "metric_value": NaN,
+      "log_rows": 48
+    },
+    "pretrain_s123": {
+      "selection_metric": "val_miou",
+      "best_epoch_in_log": 14,
+      "metric_value": 0.514837,
+      "log_rows": 20
+    },
+    "pretrain_s2024": {
+      "selection_metric": "val_miou",
+      "best_epoch_in_log": 17,
+      "metric_value": 0.501389,
+      "log_rows": 20
+    },
+    "pretrain_s42": {
+      "selection_metric": "val_miou",
+      "best_epoch_in_log": 10,
+      "metric_value": 0.51467,
+      "log_rows": 17
+    }
+  },
+  "L1_epoch_resolution_method": "argmax over log.csv rows of val_auprc (B arms) or validation semantic mIoU (S / S_pre arms), matching best.pth checkpoint written by the training script"
+}

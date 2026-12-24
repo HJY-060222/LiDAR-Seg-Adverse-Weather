@@ -1,0 +1,484 @@
+[
+  {
+    "file": "preregistration/json/prereg_e1_gate_controls.json",
+    "file_mtime_local": "2026-12-20T15:28:36",
+    "sha256_of_file": "629a0ce4512a71f62f7d8b8b8a7984c7bc2c60594be6c0164d14e63608d12b71",
+    "declared_created": "2026-12-20T15:28:36",
+    "declared_sha256": "e3fb7d79c53c7fb61c4b9e903f41a1465871efea90c1f74580a8e2af0686c9c2"
+  },
+  {
+    "file": "preregistration/json/prereg_e2_ensemble.json",
+    "file_mtime_local": "2026-12-20T15:29:11",
+    "sha256_of_file": "ed6e2573b044fcbae2ca50c55b114d23e7cf206717bb5261a01e144fda131f4f",
+    "declared_created": "2026-12-20T15:29:11",
+    "declared_sha256": "7a44735e58b490c5989f2ddf19dac693cadf3d0842172995f02c3451cda0fc2b"
+  },
+  {
+    "file": "preregistration/json/prereg_e3_ranking.json",
+    "file_mtime_local": "2026-12-20T15:29:29",
+    "sha256_of_file": "2cad3f82de2f805a3487673595e8ba31be37e804a9e7e42413e686c5f8235082",
+    "declared_created": "2026-12-20T15:29:29",
+    "declared_sha256": "f1a0904ccbd1d4faa8a1005fbecbd650d6dc678b765dfed92cdc8f15f3cf0949"
+  },
+  {
+    "file": "preregistration/json/prereg_e4_perclass_latency.json",
+    "file_mtime_local": "2026-12-20T15:29:39",
+    "sha256_of_file": "66346e2a50bdc0d38c07a859912c472f67392ae6af6e1f07c340b0aafeb5a46e",
+    "declared_created": "2026-12-20T15:29:39",
+    "declared_sha256": "331ba79dd5e729461ad10e7c662d5d9a591718028f7fff042938883c30414001"
+  },
+  {
+    "file": "preregistration/json/prereg_p0_diagnose_logit.json",
+    "file_mtime_local": "2026-12-20T12:50:37",
+    "sha256_of_file": "de49fae8501b8649d8b4a3385d90afc5a458e1ad89c5bb8835110c3e7390c84d",
+    "declared_created": "2026-12-20T12:50:36",
+    "declared_sha256": "8fdb6034a7e2ba196aeed6e8da2a49eabe801f8bc0f4a48ca75d2a25b916167e"
+  },
+  {
+    "file": "preregistration/json/prereg_p0_four_systems.json",
+    "file_mtime_local": "2026-12-20T13:13:51",
+    "sha256_of_file": "8c53d8242fe135610aeedcaff59249f88806c7555c4b79cd035610ce0b2c18aa",
+    "declared_created": "2026-12-20T13:13:51",
+    "declared_sha256": "c6a70efe5b845c2abd2123d6591ef602f297ffc28bb2829bb66d8b8d870918b8"
+  },
+  {
+    "file": "preregistration/json/prereg_p0_gain_decomposition.json",
+    "file_mtime_local": "2026-12-20T13:15:34",
+    "sha256_of_file": "56165a350b1ce3fe3ba445fb9523346a267be64163bb91722fce33bd1f2449d8",
+    "declared_created": "2026-12-20T13:15:34",
+    "declared_sha256": "e9f32f52023dd19041b1a2e71ebb950f3f04365d7979e1f4491e5aadc0356b5d"
+  },
+  {
+    "file": "preregistration/json/prereg_p0_recompute_tables.json",
+    "file_mtime_local": "2026-12-20T12:52:05",
+    "sha256_of_file": "7ea8f177128adeb2ae98057f8cc4eb719dc417889aca06dc4a923204e615aaff",
+    "declared_created": "2026-12-20T12:52:05",
+    "declared_sha256": "d1739d5b5315d26ef6702d61c5eab8e040bb170da0590337550403931dadbfde"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_11_audit.json",
+    "file_mtime_local": "2026-12-20T13:35:27",
+    "sha256_of_file": "6c95c5f3c76b3662522ec9b0f3eabb0ef0d49c3fbfb63084602a09db6f49cbb1",
+    "declared_created": "2026-12-20T13:35:27",
+    "declared_sha256": "58f9c89662f72d1a2de3f3da089df5542715980bf31822cb67b8d785f0b7f768"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_11_cross_weather.json",
+    "file_mtime_local": "2026-12-20T14:23:48",
+    "sha256_of_file": "848a46258cfaf6575e28cdfc9c4690130536e2a134b72274c1b6cacbef0d629e",
+    "declared_created": "2026-12-20T14:23:48",
+    "declared_sha256": "9f8da777c10810ba4d5ad301408dbdea39b7d0833f11060738a51f93b067ec2c"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_11_export.json",
+    "file_mtime_local": "2026-12-20T14:17:59",
+    "sha256_of_file": "1d1d3e073ba989bcdf46ddb7d0c1ac03eaa04ce3bdcb56ab0bf274591db04261",
+    "declared_created": "2026-12-20T14:17:59",
+    "declared_sha256": "09e13c9e5a14db68d96d4cb11b2f4f7f62334833d79dc2187e48d9af03a5658b"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_11_train.json",
+    "file_mtime_local": "2026-12-20T13:35:41",
+    "sha256_of_file": "7c36800b0ac31c9382c3604369d03538384609925d809dfa306ae520e9ad6c4e",
+    "declared_created": "2026-12-20T13:35:41",
+    "declared_sha256": "e0439838700fb62c6de76a2c749c2f6e3ecce0fa1bf448fdf3db9cb1951d3c2c"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_collision.json",
+    "file_mtime_local": "2026-12-20T12:56:49",
+    "sha256_of_file": "5d33c923bae3f7100ef7cf9d46e355295ecd4eda61612d77795aa6aa8e60e716",
+    "declared_created": "2026-12-20T12:56:49",
+    "declared_sha256": "75298a68a6eb2ab5976afbdb7e437c59319a8c1863193a7be85ac3ed330d35d5"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_composite.json",
+    "file_mtime_local": "2026-12-20T13:06:31",
+    "sha256_of_file": "3e423d39cb197872958cf7648a2cc2ce8ee3b86cfd0b323b6ba7f2b100145893",
+    "declared_created": "2026-12-20T13:06:31",
+    "declared_sha256": "23b3da61a6e8429e8219cd46ce4edd724d2051f344bcaa0e6c7236d1a7d94117"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_export_ce.json",
+    "file_mtime_local": "2026-12-20T12:54:06",
+    "sha256_of_file": "7155df5e979b48f27a297c71fa8eef403c1c117fe450a8430cce9168674e83dc",
+    "declared_created": "2026-12-20T12:54:06",
+    "declared_sha256": "3dacb5f4e6b558c78bdb4afa236f94de6826d74ca0eb13e094530ebf560613de"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_final_numbers.json",
+    "file_mtime_local": "2026-12-19T23:57:28",
+    "sha256_of_file": "5d708cd7383f3e2fcc07b6a1f05559dd0ebbc65fa0d0fad0a8b29058ddb28ae5",
+    "declared_created": "2026-12-19T23:57:28",
+    "declared_sha256": "5ff5bca0d71ca53a302b2ca1f8ef4c2596024e6765eaabdbf93190ac12f89d20"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_make_figures.json",
+    "file_mtime_local": "2026-12-19T23:58:25",
+    "sha256_of_file": "b58369bf5d36a0c061db31f8f9d8ba7afe494f8aaa01f04cfbd82a5921e3dc70",
+    "declared_created": "2026-12-19T23:58:25",
+    "declared_sha256": "cf71cd358060c0762aa7d2690c742e54cdba92af1f72b06337870a5da7c4a541"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_native3d_full.json",
+    "file_mtime_local": "2026-12-20T12:58:46",
+    "sha256_of_file": "6663bb74564ff31b05b4c55dcee6d8181c1141e3fb168e923d0c93d08419993b",
+    "declared_created": "2026-12-20T12:58:46",
+    "declared_sha256": "ea657865719edfaf244818e42921e9280926bfd937f09beded2d58afc339d825"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_operating.json",
+    "file_mtime_local": "2026-12-20T13:05:25",
+    "sha256_of_file": "43acceb25709020adeacb8f61fc8991163dbc3ebd1e2efd2f851ea4a357e8b7b",
+    "declared_created": "2026-12-20T13:05:25",
+    "declared_sha256": "49f08d3320c8e8ae1b48fae7a4179559c88759f6c2556e8f2eb9a1817ae1b143"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_repro_pack.json",
+    "file_mtime_local": "2026-12-19T23:58:35",
+    "sha256_of_file": "5abee65b16c65482c990f76f1ea943a51083b49aac35a35def996a88f16ba688",
+    "declared_created": "2026-12-19T23:58:35",
+    "declared_sha256": "94173e137ff7f9e2677b7f783c6bc9047c91346548f8ed99d4b3b755fef7fa9d"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_retrain_ce_frozen.json",
+    "file_mtime_local": "2026-12-20T12:54:01",
+    "sha256_of_file": "3d980a96182c687246ff757849aac9014a91d1a8e6afcd974c3eb028b8bf2626",
+    "declared_created": "2026-12-20T12:54:01",
+    "declared_sha256": "9f9dddc67b06452b9c7f78e95bc98b91e353558d4bbfddfb83621d46faa2d713"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_retrain_ce_selection.json",
+    "file_mtime_local": "2026-12-20T12:53:47",
+    "sha256_of_file": "20c538e98c3a033056e495d00d773b68f2dd1d293d0f0615c0876cb2cb02c172",
+    "declared_created": "2026-12-20T12:53:47",
+    "declared_sha256": "7d7176cdd59ecfee646027bfc05b4edb3409d6953927b7b1ea9fbe8d244e3d84"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_retrain_ce_seqsplit.json",
+    "file_mtime_local": "2026-12-20T12:53:32",
+    "sha256_of_file": "b29dfee152d8f909b0220348ae9cadd0b6673e0324804167322db505831454a1",
+    "declared_created": "2026-12-20T12:53:32",
+    "declared_sha256": "0ab14e3d7ed86b4fc2d66c82f3f713e166dbcfe5e0ffda74fc0920dbcebee43c"
+  },
+  {
+    "file": "preregistration/json/prereg_p1_seed_align.json",
+    "file_mtime_local": "2026-12-20T13:05:53",
+    "sha256_of_file": "37b91afd80bd44008c601c2f6ec7de9d046ec3264bf9bf79b1e47c9ef1257e47",
+    "declared_created": "2026-12-20T13:05:53",
+    "declared_sha256": "5921b73285569d7c6121ee283e49f7e05dbbbe5470d8f50e804ca4c16eece979"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_d3e_s1_semantic_only.md",
+    "file_mtime_local": "2026-12-15T01:05:58",
+    "sha256_of_file": "6fbe0e960aa8f50d0899ab7c0b1e5c45db48b314d83e63d948cec15714cba138",
+    "declared_sha256": "39705bf6c7c6fb2486509626af6333d75a81d637d8a1e9aa6ac2502aa2a3cc7a",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_eval_snow_compare.md",
+    "file_mtime_local": "2026-12-23T04:32:03",
+    "sha256_of_file": "244675745adda9d8491839cfb8982b1f07c5f3cb3ded1995fee7cdb5ec28ca29",
+    "declared_sha256": "b907d9c6d3da5d3f312bf113fa44c4989c67a31e91896c4473272d4956008f97",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_kitti_pretrain_seed123.md",
+    "file_mtime_local": "2026-12-21T23:13:26",
+    "sha256_of_file": "21eb18483f3dda4b61ff92840424ab997aba1db0cac827665ac01820870d059e",
+    "declared_sha256": "ba3ab4c979dc68d65e3cf279561024b84dd85dd6e9939254939f9f1bf9804a0e",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_kitti_pretrain_seed2024.md",
+    "file_mtime_local": "2026-12-22T11:02:30",
+    "sha256_of_file": "6fea56550a2e104e0aa47485972161dd285b23883c729c247ef8a15ebd74deec",
+    "declared_sha256": "d050ff27bbc05ae492717fa014afa0f3ff3406fbc40f1aa695b37f5b97c61ce8",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_kitti_pretrain_seed42.md",
+    "file_mtime_local": "2026-12-21T12:39:26",
+    "sha256_of_file": "05e8ed6bd54cc218aa268929bcf25d4cec323aa304978e5cae885e87a607a347",
+    "declared_sha256": "89057fa06011f60a10727eeaa7638bb73c34ecc5fe332f0ec0a70d16e854f4f8",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_B_seed123.md",
+    "file_mtime_local": "2026-12-23T03:29:27",
+    "sha256_of_file": "7db664d93975a6cdf0b30ac4a7bde8e3b52e1b6ea1f6b3adad7ddcc109fc2ef0",
+    "declared_sha256": "4e3bd04365f9972d7bdd618e9487948d79c68dc714d3c84e8eb9a7caedb16654",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_B_seed2024.md",
+    "file_mtime_local": "2026-12-23T04:13:34",
+    "sha256_of_file": "1cc1302ec148750b9b774a8ca2f7700ad6679cc463d7a98cd3fc1d852decb8d8",
+    "declared_sha256": "d5265e27ba6f631099e412f3c6b2ee64110af38b07d708f04de33e6adc636a8b",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_B_seed42.md",
+    "file_mtime_local": "2026-12-23T02:45:36",
+    "sha256_of_file": "143958dc0cbbacbcc451b5ce30e7236a725770b4c17a2891aa73a0c9293fef23",
+    "declared_sha256": "068c785eb3e37a47bbfb1393579aa20d6ddbb0057f3eab137a7f49fa2a3502c7",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_S_pre_seed123.md",
+    "file_mtime_local": "2026-12-23T01:43:41",
+    "sha256_of_file": "55cb757cc8b310c3cd7d053135d4a33e257b4e299b67f5452503bde2f8b8f5d9",
+    "declared_sha256": "154cc9e0a511fca8e1fd0d5a20cbd10d674d9e4997832899bc28283b284ef70d",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_S_pre_seed2024.md",
+    "file_mtime_local": "2026-12-23T02:15:55",
+    "sha256_of_file": "6c57bcebab6547607e30a50f9e05623d9a47b02e9798dffacf7653f93921d55b",
+    "declared_sha256": "e89ac296a89b261d1806b2b9cb8db8c39aee53fc223a03675f7da31ef603721e",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_S_pre_seed42.md",
+    "file_mtime_local": "2026-12-23T01:27:21",
+    "sha256_of_file": "75f744cc09f05bb1358538ff1c380e99abcafdc0d0c53b4b7bf2d5186200c22e",
+    "declared_sha256": "718c885e6a49ed4b678714327f0b976519eb6be46d1d0b917baa2008a8bf6131",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_S_seed123.md",
+    "file_mtime_local": "2026-12-23T00:01:08",
+    "sha256_of_file": "cc3c1a16f140bc98c6de240a118a8a10719644f08c79210ba44f8f72b82cc43a",
+    "declared_sha256": "2cd162a3b8522fa1d630935c21709f91faa8c4e246446c168b4d138bb03efffb",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_S_seed2024.md",
+    "file_mtime_local": "2026-12-23T00:43:26",
+    "sha256_of_file": "ab8b9005a5d2541aba95f1b3435972e1685b7816ff1a3d6b10e79847c422679f",
+    "declared_sha256": "cdcb9340d691adaaf205ff366b69e664241532cf85be84ade61949d9f4cca41e",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l1u_snow_finetune_S_seed42.md",
+    "file_mtime_local": "2026-12-22T23:19:56",
+    "sha256_of_file": "bf5857da273e0c63f6cdd361a358b89cc6c22e8eb6e53b73d6776647e243e094",
+    "declared_sha256": "60cf086c97078481cae83c074803b658b4d4131f6bcd8949cb470de6b7fc6b51",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l2u_c1_a3_verify.md",
+    "file_mtime_local": "2026-12-23T12:15:47",
+    "sha256_of_file": "401b6ee0b63500c53723e5dfd75557f86161624938acd81518ed31e8e1884e5e"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l2u_c2_snowyscenes_eval.md",
+    "file_mtime_local": "2026-12-23T12:18:44",
+    "sha256_of_file": "5e903ee2e6fca22a0b545156976afead32e8bba4d941916bcba526efbfed4725",
+    "declared_sha256": "980b5b82b64b6510e978333482f5d294c07d3d8161d83550680409aeb2a894b3",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_evaluate.md",
+    "file_mtime_local": "2026-12-23T15:34:58",
+    "sha256_of_file": "f273eb93182b8c0559ba10e3fdeec7f85309ddfe89671b04cbd94aa5473b75a8",
+    "declared_sha256": "4439e56a1835eca1015103d08d3b0cb8cefb9a882ddaa7a774974000e5924ffa",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_graddrop_seed123.md",
+    "file_mtime_local": "2026-12-23T14:43:20",
+    "sha256_of_file": "60ed1c5f1e2c0653adc322c98a5e11239254d88c099b2fb4386294f982492918",
+    "declared_sha256": "f03cfab0352856e21e457dc0c227bb8e75644a14991b7c7f852235439c2e9b2a",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_graddrop_seed2024.md",
+    "file_mtime_local": "2026-12-23T14:53:59",
+    "sha256_of_file": "cb3c0d10930f472eaf56616cccb4d7995f5a85ee249b3c1a3a474f1cffec05c5",
+    "declared_sha256": "00cf667ef8bf5bf804a939a8560d6abe9da77b3b1eeb6ab4ae717f5854e843c0",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_graddrop_seed42.md",
+    "file_mtime_local": "2026-12-23T14:35:01",
+    "sha256_of_file": "cc47dc4a19f8fb66fdc6523bd1d21a29d1477a3abd22f16116d30e371a9c86ea",
+    "declared_sha256": "356f733047a147cd883eebd444883f9411d2f8ab166030af1551799883b8776f",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_joint_seed123.md",
+    "file_mtime_local": "2026-12-23T13:44:18",
+    "sha256_of_file": "fd856f1ec615f819696c6c7b8f4bee327928ae5b1cc77836318f107cab48de7c",
+    "declared_sha256": "9bf0acebf51f41b33f0ba81b602c32e07249eca7bec61030b6ff8edfe960e5ce",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_joint_seed2024.md",
+    "file_mtime_local": "2026-12-23T13:54:39",
+    "sha256_of_file": "82307dad0dc70113a316e799722637c084bc04a25cb8cfb1aa4bb44a5b949c06",
+    "declared_sha256": "d1fdfbc3b740a120db8e4988209578d23159e9dce08d742ef616952172ea54f6",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_joint_seed42.md",
+    "file_mtime_local": "2026-12-23T13:37:10",
+    "sha256_of_file": "7b98b91d1a7b94002208dcf0b86890d677506354505e5b0539d7ddc5677acb52",
+    "declared_sha256": "547e8c1ebe0c3058b8ceadd1527481ba220d974145f5eb31888a70e2211f81b7",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_pcgrad_seed123.md",
+    "file_mtime_local": "2026-12-23T14:12:43",
+    "sha256_of_file": "d358118bd2e8aeeb44f2892b72a38100f9e6b52808dd7ec912e7457ec49530e3",
+    "declared_sha256": "97aa54f27153129bac71380be9f26e928aafedea0d15156f737beb4635d68eb3",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_pcgrad_seed2024.md",
+    "file_mtime_local": "2026-12-23T14:24:04",
+    "sha256_of_file": "43528ef4c4de768e58d83d24f1ed90ba8bf69a9e478fbf880b753b7b33e7414e",
+    "declared_sha256": "7f964db14c417d467c58904fbdfb611bedff30fc48a3d5f69f97daf343d77891",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_pcgrad_seed42.md",
+    "file_mtime_local": "2026-12-23T14:04:26",
+    "sha256_of_file": "6b99e856490306cbf2e85a1bb6b098f1ffa27d0812eda1e8e30bb24912946ea8",
+    "declared_sha256": "d26d0f0fced751ab4a92f12d2d7e11bb5e06eb87b5add4c42d4f9ec90fe2ea1b",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_stopgrad_seed123.md",
+    "file_mtime_local": "2026-12-23T15:14:49",
+    "sha256_of_file": "9e58d76230ff49cac5dc6f17b47cb30de3d9c2319f6842d4c7dbdd2268dc26aa",
+    "declared_sha256": "8c9c18cddc5a0001839bb0692bab10c90a8902018c7f8ee2fd218ec0832cf2fc",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_stopgrad_seed2024.md",
+    "file_mtime_local": "2026-12-23T15:24:55",
+    "sha256_of_file": "0376c734e05f2759a3beb74ecb09932e9be5975d100a41fecee17e7294b9d378",
+    "declared_sha256": "d10397cbf6a90d681c936b3d06d2202e4cbb9a8198b4278b7352fe306c349a7b",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l3_train_stopgrad_seed42.md",
+    "file_mtime_local": "2026-12-23T15:04:24",
+    "sha256_of_file": "afe7c71b9eed80b13acbdefc2ce24d471e1349f079ace3963ac6b1f4efc60d05",
+    "declared_sha256": "debcf99d9a367c1909665c3ab13d003e4c98e9075ee5428700cca66d4fa3ea4c",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_evaluate_v2.md",
+    "file_mtime_local": "2026-12-23T23:09:40",
+    "sha256_of_file": "fbddf462c153319bb7e0536e701ec168a7756f3600da912b0d308f8187eafaee",
+    "declared_sha256": "9a0f9f182b45ba6a2d2cb07ed28262c9106c3773d205d1432159c6daacdd401c",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_finetune_snow_s123_v2.md",
+    "file_mtime_local": "2026-12-23T22:17:03",
+    "sha256_of_file": "ae3fe6ad6cdc0a6233d0f85c85c67e1622a95cf5542c291414f664fab56546e5",
+    "declared_sha256": "236e6207b71cb899020582bb5609d324e49581500f21553815c152d40d449ba2",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_finetune_snow_s2024_v2.md",
+    "file_mtime_local": "2026-12-23T22:44:33",
+    "sha256_of_file": "8145baa3f4dd9a784f72d07e39df352c9c6ef2a5a9d40e7a925a56b0b3a3b962",
+    "declared_sha256": "99eb9e7889becacd27e861311b55fe18613dfc2bf86932e67a66e242561c34fd",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_finetune_snow_s42_v2.md",
+    "file_mtime_local": "2026-12-23T21:47:15",
+    "sha256_of_file": "1a2fb8028d4d0e4cdba89ab2915cf5ee67b2846ae4a4e7c2d7b8429669282697",
+    "declared_sha256": "ef3d6371e65a51d57f7055d143c0950d45e7db5af9ace85c74cdab23b6b60ebd",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_pretrain_kitti_s123_v2.md",
+    "file_mtime_local": "2026-12-23T20:38:54",
+    "sha256_of_file": "1d94c326792dbea6b26d338d3ec2f56c67925c04ad059a5d4de9a9ec3829b5f7",
+    "declared_sha256": "1899c1f8635af401d76df17e3bfe88ed5d766739b83ed8e363a97130b98e5d56",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_pretrain_kitti_s2024_v2.md",
+    "file_mtime_local": "2026-12-23T21:11:00",
+    "sha256_of_file": "5381f0ac1349ad8122931b3669de2a4690e178ff3a72674b74102b545ecb26bb",
+    "declared_sha256": "c9640868d6c4c697f3d81a580bb390a111f3a2b044e5f4be6cad22a3088f19f2",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_pretrain_kitti_s42.md",
+    "file_mtime_local": "2026-12-23T16:40:51",
+    "sha256_of_file": "b87395ac59aa6c6cf8c6b1caf6bccf08f02de334bb24c0a25a9ae1e3d5217eb4"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_l4_pretrain_kitti_s42_v2.md",
+    "file_mtime_local": "2026-12-23T19:59:50",
+    "sha256_of_file": "cf85fe4f5a0f8dda0bfccec7fb29ba3e0c81b758a64ecda6aa506aa48cfd9627",
+    "declared_sha256": "6de420af274951f3c73f317908cfb07edae3c305be9b78f48693cd0678f57888",
+    "sha256_of_body_matches_declared": false
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_p2u_p2_causal_eval.md",
+    "file_mtime_local": "2026-12-20T23:16:56",
+    "sha256_of_file": "0fe9ea7e4741166261e9fb628a7ca99398802ec7c8730f47de34e718fe5f55b1",
+    "declared_sha256": "9a88061cc8840e73b49b36a72328371b41f71b656e5ea7cd5e130dc172ce67a8",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_p2u_p2_s_train_seed123.md",
+    "file_mtime_local": "2026-12-20T23:02:58",
+    "sha256_of_file": "2c832bcbb58e7e62a933967ed04f8e24fed7965fa0b2eee14277ced87e2421db",
+    "declared_sha256": "b10bce011459e93c8df02c4fbcb25c7211f6c832a473a28fac86800289ed73f3",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_p2u_p2_s_train_seed2024.md",
+    "file_mtime_local": "2026-12-20T23:09:47",
+    "sha256_of_file": "471d1dbde0caf31ee9396dcfacf39fdcc68b4f831aba3a707d9c3c18648d7124",
+    "declared_sha256": "04043041808da1c4451296957968166e297754ebbed7d68b7a488cfce9ee9258",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  },
+  {
+    "file": "preregistration/markdown/pre_registration_p2u_p2_s_train_seed42.md",
+    "file_mtime_local": "2026-12-20T22:55:50",
+    "sha256_of_file": "d31123cd0d83b25c9c3a60f2984d10840cf30f46667417fddbec771487d55df7",
+    "declared_sha256": "c24cae19df721e78f3b11d444d72046403c1c7d69578f0a18a29541a143c5f3f",
+    "sha256_of_body_matches_declared": true,
+    "hash_rule_matched": "exact_prefix_before_separator_newline"
+  }
+]

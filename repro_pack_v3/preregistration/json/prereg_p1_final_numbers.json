@@ -1,0 +1,10 @@
+{
+  "task": "p1_final_numbers",
+  "rules": [
+    "从CE逐点缓存现算final_numbers;τ在validation上冻结;test每配置评一次",
+    "Table4 pooled点估计配pooled序列bootstrap;sequence-macro差单列",
+    "Table6采用全部valid点pooled19类混淆矩阵;额外口径从seqsplit CE数组复核"
+  ],
+  "created": "2026-12-19T23:57:28",
+  "sha256": "5ff5bca0d71ca53a302b2ca1f8ef4c2596024e6765eaabdbf93190ac12f89d20"
+}

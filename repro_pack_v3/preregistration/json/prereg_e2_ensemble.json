@@ -1,0 +1,11 @@
+{
+  "task": "e2_ensemble",
+  "rules": [
+    "ensemble=三 seed 零训练分数按点平均（与 learned 主口径同一聚合方式）；零训练分数按val范围归一化后冻结τ，learned q 不归一化",
+    "learned 单模型 q_s42 一并评估，保证 ensemble/single 两侧可比",
+    "τ 各自 val 冻结；test 每配置只评一次；配对 CI 用 69 可评序列",
+    "learned 参照硬锚定 p1_11 矩阵A，失败即非零退出"
+  ],
+  "created": "2026-12-20T15:29:11",
+  "sha256": "7a44735e58b490c5989f2ddf19dac693cadf3d0842172995f02c3451cda0fc2b"
+}

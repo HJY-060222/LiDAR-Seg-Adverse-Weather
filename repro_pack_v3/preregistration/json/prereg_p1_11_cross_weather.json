@@ -1,0 +1,11 @@
+{
+  "task": "p1_11_cross_weather",
+  "rules": [
+    "矩阵A 用主 CE 缓存取参照基线；矩阵B τ 在 w模型×snow val 冻结；矩阵C τ=主协议冻结值",
+    "test 每配置只评一次；序列成块 bootstrap seed=20261215 与主协议一致",
+    "停止规则：任一跨天气三seed平均 pooled AUPRC<0.60 → narrowing=True，结论收窄",
+    "配对差只在同测试集内有意义：矩阵B 对 A 报配对 CI；矩阵C 各天气独立成表"
+  ],
+  "created": "2026-12-20T14:23:48",
+  "sha256": "9f8da777c10810ba4d5ad301408dbdea39b7d0833f11060738a51f93b067ec2c"
+}

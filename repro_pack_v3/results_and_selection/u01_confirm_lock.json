@@ -1,0 +1,79 @@
+{
+  "experiment": "u01_confirm_lock",
+  "prereg_sha": "2043615a0e6572640dba464830655faf1bd3ee6a8207538a45e19ae24a86978c",
+  "prereg": {
+    "task": "u01_confirm",
+    "rules": [
+      "P1-C 独立确认：WADS active-snow(110) 外部标签映射压力测试，非 STF invalid20 语义可判定性终测",
+      "序列级互斥：WADS 可用序列 seed=20260242 洗牌，前40% calibration(冻结tau/选基线)，后60% confirmation(只评一次)",
+      "主终点 confirmation learned 三seed(q)平均 AUPRC；次要 recall@FPR5%(tau 在 calibration 冻结)",
+      "三seed=42/123/2024；序列块 bootstrap seed=20261215；confirmation 每配置只评一次",
+      "三档判定: CI下界>0且ΔAUPRC>=0.05→统计+工程; CI下界>0但<0.05→仅统计(小效应); CI跨零/点估计不利→阴性(收窄,不追增益)",
+      "best 零训练基线在 calibration 预选,confirmation 不重挑;accumulated(111) 单独报召回,不混入主终点",
+      "确认集为空则拒跑,不用 dev 冒充;阴性如实报"
+    ],
+    "sha256": "2043615a0e6572640dba464830655faf1bd3ee6a8207538a45e19ae24a86978c",
+    "path": "E:\\大三\\论文\\Scratch_Experiment\\06_archive\\pre_registration_p1u_u01_confirm.md",
+    "created": "2026-12-20T22:12:48"
+  },
+  "split_seed": 20260242,
+  "n_seq_total": 20,
+  "calibration_seqs": [
+    4,
+    7,
+    8,
+    13,
+    15,
+    16,
+    18,
+    19
+  ],
+  "confirmation_seqs": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    9,
+    10,
+    11,
+    12,
+    14,
+    17
+  ],
+  "calibration_names": [
+    "wads_15",
+    "wads_18",
+    "wads_20",
+    "wads_28",
+    "wads_34",
+    "wads_35",
+    "wads_37",
+    "wads_76"
+  ],
+  "confirmation_names": [
+    "wads_11",
+    "wads_12",
+    "wads_13",
+    "wads_14",
+    "wads_16",
+    "wads_17",
+    "wads_22",
+    "wads_23",
+    "wads_24",
+    "wads_26",
+    "wads_30",
+    "wads_36"
+  ],
+  "rule": "seed=20260242 洗牌;前40% calibration,后60% confirmation;序列级互斥",
+  "main_endpoint": "confirmation active-snow110 learned(三seed avg q) pooled AUPRC",
+  "secondary": "recall@FPR5% (tau 在 calibration 负例95分位冻结);序列块 bootstrap CI(seed=20261215)",
+  "decision_rules": {
+    "stat_and_engineering": "CI下界>0 且 ΔAUPRC>=0.05",
+    "stat_only": "CI下界>0 但 ΔAUPRC<0.05（写小效应）",
+    "negative": "CI跨零或点估计不利（收窄结论，不追增益）"
+  },
+  "boundary": "WADS active-snow110 != STF invalid20;外部标签映射压力测试,非语义可判定性终测",
+  "generated": "2026-12-20 22:12:48"
+}

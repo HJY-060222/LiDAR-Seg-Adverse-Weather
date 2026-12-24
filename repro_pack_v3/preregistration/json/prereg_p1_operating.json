@@ -1,0 +1,10 @@
+{
+  "task": "p1_operating",
+  "rules": [
+    "三seed各自val冻结阈值,test评一次,报mean±range与逐seed操作点表",
+    "主阈值=val mIoUOF最大(TAU_GRID并列取大);budget1/2/4%与matched-coverage仅描述性",
+    "valid coverage与invalid retention分报,同一保留总体;不可达预算记bracketing"
+  ],
+  "created": "2026-12-20T13:05:25",
+  "sha256": "49f08d3320c8e8ae1b48fae7a4179559c88759f6c2556e8f2eb9a1817ae1b143"
+}

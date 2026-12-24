@@ -1,0 +1,10 @@
+{
+  "task": "p1_retrain_ce_seqsplit",
+  "rules": [
+    "补齐 P0-1 路线A CE 重训：seqsplit 组 seed 2024",
+    "唯一改动 BCEWithLogits(dec[:,1]) -> CE(dec,invalid)，协议不变",
+    "独立目录、已有日志跳过、不覆盖旧 run"
+  ],
+  "created": "2026-12-20T12:53:32",
+  "sha256": "0ab14e3d7ed86b4fc2d66c82f3f713e166dbcfe5e0ffda74fc0920dbcebee43c"
+}

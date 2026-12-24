@@ -1,0 +1,10 @@
+{
+  "task": "e4_perclass_latency",
+  "rules": [
+    "逐类分解：B_gated−B_no_reject 与 C_gated−S_no_reject，同一 CM 构造",
+    "延迟：seed-42 checkpoint，snow val 真实帧 batch=1，warmup=10，实测50次取 mean±sd",
+    "B_gated 硬锚定矩阵A（经 learned_reference）"
+  ],
+  "created": "2026-12-20T15:29:39",
+  "sha256": "331ba79dd5e729461ad10e7c662d5d9a591718028f7fff042938883c30414001"
+}

@@ -1,0 +1,72 @@
+{
+  "source_npz_file": "ce_points_test.npz",
+  "n_points": 6900443,
+  "n_sequences_total": 74,
+  "n_sequences_evaluable": 69,
+  "frozen_threshold": 0.6,
+  "no_rejection": {
+    "miou": 0.14235070687597404,
+    "fp": 1569428,
+    "fi": 0,
+    "fn": 1949639,
+    "valid_total": 5331015
+  },
+  "learned_gated": {
+    "miou": 0.1482913808892976,
+    "fp": 865184,
+    "fi": 126457,
+    "fn": 1882503,
+    "valid_total": 5331015
+  },
+  "remaining_hallucination_fp": 865184,
+  "hallucination_fp_reduction": 704244,
+  "hallucination_fp_reduction_pct": 44.872654240908155,
+  "false_invalid_rejections": 126457,
+  "valid_retention_pct": 97.62790012783682,
+  "pooled_paired_difference": 0.005940674013323571,
+  "pooled_paired_ci95_74_blocks": [
+    0.0038202769303977368,
+    0.007898869668723447
+  ],
+  "sequence_macro_diff": 0.002639730324527656,
+  "sequence_macro_ci95_69_resampled": [
+    0.0015176500172985607,
+    0.0037211249227522797
+  ],
+  "per_semantic_base_seed": [
+    {
+      "semantic_base_seed": 42,
+      "no_reject_miou_of": 0.14235070687597404,
+      "gated_miou_of": 0.1482913808892976,
+      "pooled_paired_diff": 0.005940674013323571,
+      "sequence_macro_diff_69": 0.002639730324527656,
+      "ci95_macro_69": [
+        0.0015176500172985607,
+        0.0037211249227522797
+      ]
+    },
+    {
+      "semantic_base_seed": 123,
+      "no_reject_miou_of": 0.14381856506864807,
+      "gated_miou_of": 0.1499709347294624,
+      "pooled_paired_diff": 0.0061523696608143386,
+      "sequence_macro_diff_69": 0.003032262557458316,
+      "ci95_macro_69": [
+        0.0018511227702078805,
+        0.004217219292939656
+      ]
+    },
+    {
+      "semantic_base_seed": 2024,
+      "no_reject_miou_of": 0.14010511895855096,
+      "gated_miou_of": 0.14647081411129814,
+      "pooled_paired_diff": 0.0063656951527471806,
+      "sequence_macro_diff_69": 0.003013638931701459,
+      "ci95_macro_69": [
+        0.001810219416100596,
+        0.004212919899464238
+      ]
+    }
+  ],
+  "runtime_seconds": 11.648
+}

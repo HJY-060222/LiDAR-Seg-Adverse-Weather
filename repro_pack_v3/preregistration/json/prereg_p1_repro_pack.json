@@ -1,0 +1,10 @@
+{
+  "task": "p1_repro_pack",
+  "rules": [
+    "包内相对路径;补P0/P1权威JSON;表号t5→Table6,真正Table5从逐点现算",
+    "bootstrap从逐序列充分统计量现算;seqmap_fix/snow_split/帧点数/CE缓存入包",
+    "Figure从CE逐点现算;Data Availability区分指标重算与端到端训练复现"
+  ],
+  "created": "2026-12-19T23:58:35",
+  "sha256": "94173e137ff7f9e2677b7f783c6bc9047c91346548f8ed99d4b3b755fef7fa9d"
+}
