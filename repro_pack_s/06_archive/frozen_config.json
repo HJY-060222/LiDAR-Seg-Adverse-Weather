@@ -1,0 +1,90 @@
+{
+ "resolution": [
+  64,
+  2048
+ ],
+ "batch": 4,
+ "amp": true,
+ "max_params_M": 5,
+ "optimizer": "AdamW",
+ "lr": 0.001,
+ "weight_decay": 0.0001,
+ "scheduler": "cosine",
+ "epochs": 50,
+ "patience": 10,
+ "seeds": [
+  42,
+  123,
+  2024
+ ],
+ "train_weather": "dense_fog",
+ "test_weathers": [
+  "snow",
+  "rain",
+  "light_fog"
+ ],
+ "use_uncertainty_head": true,
+ "use_denoise_head": false,
+ "wads_ratio": 0.6666666666666666,
+ "wads_ratio_name": "2:1",
+ "lambda1": 0.5,
+ "pseudo_audit_accuracy": 0.356,
+ "pseudo_audit_threshold": 0.8,
+ "sanity_ref_miou": 0.07512348404889534,
+ "pilot_grid": [
+  {
+   "ratio": "1:2",
+   "wads_ratio": 0.3333333333333333,
+   "lambda1": 0.5,
+   "val_miou": 0.08381223126007864
+  },
+  {
+   "ratio": "1:2",
+   "wads_ratio": 0.3333333333333333,
+   "lambda1": 1.0,
+   "val_miou": 0.07901215302018696
+  },
+  {
+   "ratio": "1:2",
+   "wads_ratio": 0.3333333333333333,
+   "lambda1": 2.0,
+   "val_miou": 0.07056767270497893
+  },
+  {
+   "ratio": "1:1",
+   "wads_ratio": 0.5,
+   "lambda1": 0.5,
+   "val_miou": 0.10337469652875315
+  },
+  {
+   "ratio": "1:1",
+   "wads_ratio": 0.5,
+   "lambda1": 1.0,
+   "val_miou": 0.10534780067879779
+  },
+  {
+   "ratio": "1:1",
+   "wads_ratio": 0.5,
+   "lambda1": 2.0,
+   "val_miou": 0.09453600829926573
+  },
+  {
+   "ratio": "2:1",
+   "wads_ratio": 0.6666666666666666,
+   "lambda1": 0.5,
+   "val_miou": 0.11491714260573921
+  },
+  {
+   "ratio": "2:1",
+   "wads_ratio": 0.6666666666666666,
+   "lambda1": 1.0,
+   "val_miou": 0.11443657302944248
+  },
+  {
+   "ratio": "2:1",
+   "wads_ratio": 0.6666666666666666,
+   "lambda1": 2.0,
+   "val_miou": 0.10913817136370267
+  }
+ ]
+}

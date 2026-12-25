@@ -1,0 +1,70 @@
+{
+  "tasks": {
+    "D-invalid": "invalid（label=20）为 1",
+    "D-correctness": "B1 预测正确为 1（注意：正类是“正确”，不是“误分”）",
+    "invalid20": "第 20 类（invalid）为 1，其余 19 类为 0"
+  },
+  "rows": [
+    {
+      "head": "D-correctness",
+      "seed": "123",
+      "epochs": 20,
+      "best_val_auprc": 0.8984,
+      "best_epoch": 9,
+      "final_val_auprc": 0.8963,
+      "pos_definition": "B1 预测正确为 1（注意：正类是“正确”，不是“误分”）",
+      "note": "best 按验证集 AUPRC 选；测试集未参与选择。"
+    },
+    {
+      "head": "D-correctness",
+      "seed": "42",
+      "epochs": 13,
+      "best_val_auprc": 0.8989,
+      "best_epoch": 2,
+      "final_val_auprc": 0.8966,
+      "pos_definition": "B1 预测正确为 1（注意：正类是“正确”，不是“误分”）",
+      "note": "best 按验证集 AUPRC 选；测试集未参与选择。"
+    },
+    {
+      "head": "D-invalid",
+      "seed": "123",
+      "epochs": 21,
+      "best_val_auprc": 0.3598,
+      "best_epoch": 10,
+      "final_val_auprc": 0.3473,
+      "pos_definition": "invalid（label=20）为 1",
+      "note": "best 按验证集 AUPRC 选；测试集未参与选择。"
+    },
+    {
+      "head": "D-invalid",
+      "seed": "42",
+      "epochs": 15,
+      "best_val_auprc": 0.1897,
+      "best_epoch": 4,
+      "final_val_auprc": 0.1896,
+      "pos_definition": "invalid（label=20）为 1",
+      "note": "best 按验证集 AUPRC 选；测试集未参与选择。"
+    },
+    {
+      "head": "invalid20",
+      "seed": "123",
+      "epochs": 50,
+      "best_val_auprc": 0.2556,
+      "best_epoch": 42,
+      "final_val_auprc": 0.252,
+      "pos_definition": "第 20 类（invalid）为 1，其余 19 类为 0",
+      "note": "best 按验证集 AUPRC 选；测试集未参与选择。"
+    },
+    {
+      "head": "invalid20",
+      "seed": "42",
+      "epochs": 11,
+      "best_val_auprc": 0.2109,
+      "best_epoch": 0,
+      "final_val_auprc": 0.1937,
+      "pos_definition": "第 20 类（invalid）为 1，其余 19 类为 0",
+      "note": "best 按验证集 AUPRC 选；测试集未参与选择。"
+    }
+  ],
+  "caution": "D-invalid 与 D-correctness 的正类方向/比例不同，AUPRC 不可跨任务直接比较。"
+}

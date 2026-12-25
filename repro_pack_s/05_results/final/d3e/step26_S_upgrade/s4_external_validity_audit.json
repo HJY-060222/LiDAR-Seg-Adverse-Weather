@@ -1,0 +1,147 @@
+{
+  "experiment": "s4_external_validity_audit",
+  "prereg_sha": "eb193ca39ef1dfb6c688f6f1a7a9cce621b2370b2f2374cc91efea8a3739106a",
+  "rules": [
+    "建议4 外部效度审计: 零训练零调参, 不重训任何 head; 目标域重训属独立 domain-adaptation 新任务",
+    "Gate D 点身份: wads_T1_points.npz 与 wads_points.npz 逐点 y_active/y_accum/seq/frame/n/seq_names 全等",
+    "用 lock 独立复算 calibration/confirmation 点数/正例数/序列数, 新 confirmation 与旧12序列零交集",
+    "效度阶梯4层显式标注标签等价性/是否训练/是否调阈值/结论边界; 非等价物理雪压力测试≠semantic-decidability外部验证",
+    "主权方法: learned 0.7483 vs native3D DSOR 0.7281 写互补; Snowy Scenes T1 0.1646 更低如实保留; 承认 UIoU/AUIoU 先行",
+    "阴性/CI 跨零如实报; 不合并不同 WADS 实验为单一外部 AUPRC; 不声称公开预注册时间戳"
+  ],
+  "point_identity": {
+    "aligned_fields": {
+      "y_active": true,
+      "y_accum": true,
+      "seq": true,
+      "frame": true,
+      "n": true,
+      "n_seq": true,
+      "seq_names": true
+    },
+    "n_points": 34370189,
+    "n_active_110": 6817570,
+    "active_prevalence": 0.19835707042518735,
+    "n_accum_111": 6149696,
+    "accum_prevalence": 0.17892528900553908,
+    "calibration": {
+      "names": [
+        "wads_20",
+        "wads_34",
+        "wads_76"
+      ],
+      "n_points": 2235025,
+      "n_active": 300804,
+      "prevalence": 0.13458641402221452
+    },
+    "confirmation": {
+      "names": [
+        "wads_15",
+        "wads_18",
+        "wads_28",
+        "wads_35",
+        "wads_37"
+      ],
+      "n_points": 9770621,
+      "n_active": 1432124,
+      "prevalence": 0.14657451148703854,
+      "n_seq": 5,
+      "overlap_with_old_confirmation": 0
+    },
+    "lock_sha256": "aef00af7b8ea565446ccee9bb63b435886fc64b9ffafda635c3d6dec117d2a93",
+    "lock_created": "2026-12-24T21:03:39",
+    "note": "local hash lock, not a publicly timestamped preregistration"
+  },
+  "validity_ladder": [
+    {
+      "level": "L0-internal",
+      "target": "SemanticSTF snow (invalid=label 20)",
+      "label_equivalence": "target task (dataset-defined invalid state)",
+      "target_domain_training": "yes (snow train/fine-tune)",
+      "threshold": "frozen on snow val",
+      "auprc": "LiteUNet B-mask 0.7510±0.0059 (ens 0.7736); T1 0.6610±0.0488 (ens 0.7347)",
+      "boundary": "primary closed-loop evidence under mIoU_OF; not a cross-dataset claim"
+    },
+    {
+      "level": "L1-WADS-zero-shot",
+      "target": "WADS falling snow (class 110)",
+      "label_equivalence": "non-equivalent physical snow ≠ semantic invalid",
+      "target_domain_training": "no (zero-shot)",
+      "threshold": "frozen on snow val (0.3223)",
+      "auprc": "LiteUNet learned 0.7483 vs native 3D DSOR 0.7281 (Δ +0.0202)",
+      "boundary": "complementary/close to physical filter, not uniform superiority; label-mapping stress test"
+    },
+    {
+      "level": "L2-WADS-confirm",
+      "target": "WADS falling snow (disjoint sequences)",
+      "label_equivalence": "non-equivalent physical snow ≠ semantic invalid",
+      "target_domain_training": "no",
+      "threshold": "best baseline + τ frozen on disjoint calibration",
+      "auprc": "LiteUNet 0.7837 vs best zero-training 0.3961 (12 seq); T1 0.727661 vs energy 0.534842 (5 seq, ΔAUPRC +0.192819)",
+      "boundary": "sequence-exclusive confirmation of ranking contrast under non-equivalent labels; T1 split lock is local hash lock"
+    },
+    {
+      "level": "L3-SnowyScenes",
+      "target": "Snowy Scenes class-28 physical snow",
+      "label_equivalence": "non-equivalent physical snow ≠ semantic invalid",
+      "target_domain_training": "no",
+      "threshold": "T1 threshold-free (tau=null)",
+      "auprc": "LiteUNet 0.3033 vs range-view DSOR 0.2239; T1 0.164625 (lower, kept honestly)",
+      "boundary": "weak/negative for T1; 4 classes without ground truth; supports transfer relative to geometric filter only for LiteUNet"
+    },
+    {
+      "level": "L4-cross-weather",
+      "target": "SemanticSTF fog / rain",
+      "label_equivalence": "same invalid=label 20 semantics, different degradation",
+      "target_domain_training": "no (snow-trained)",
+      "threshold": "frozen on snow val",
+      "auprc": "LiteUNet matrix C 0.3043 / 0.2432 / 0.00003; T1 0.399166 / 0.161675 / 0.0000125 (rain n_inv=20)",
+      "boundary": "failure to transfer across weather; 5/6 cells <0.60 pre-specified threshold"
+    }
+  ],
+  "sovereignty": {
+    "calibration_auprc": {
+      "msp": 0.1788914950140708,
+      "entropy": 0.20106011354383516,
+      "maxlogit": 0.41693754842403313,
+      "energy": 0.48986799210701304,
+      "dsor": 0.2560927600031773
+    },
+    "calibration_selected_baseline": "energy",
+    "new_confirmation": {
+      "learned_auprc": 0.7276606194190863,
+      "best_zt_auprc": 0.5348416439017515,
+      "delta_auprc": 0.19281897551733485,
+      "learned_recall_at_cal_frozen_tau": 0.6608100974496621,
+      "energy_recall_at_cal_frozen_tau": 0.44369202666808183
+    },
+    "wads47_vs_native3d_dsor": {
+      "learned": 0.7483,
+      "native3d_dsor": 0.7281,
+      "delta": 0.0202,
+      "wording": "complementary / close, not uniform superiority"
+    },
+    "snowy_scenes": {
+      "LiteUNet": 0.3033,
+      "rv_dsor": 0.2239,
+      "T1": 0.16462483408508785,
+      "note": "T1 lower than both LiteUNet and range-view DSOR; retained honestly"
+    },
+    "priority": {
+      "UIoU_AUIoU": "Sakaridis et al. (ACDC, Dark Zurich) antecedent acknowledged; no claim of first proposing rejection; mIoU_OF is a LiDAR point-level, validation-frozen-threshold, oracle-mask-free adaptation"
+    },
+    "note": "do not merge distinct WADS experiments into a single external AUPRC; cross-weather and accumulated-snow failures retained"
+  },
+  "domain_adaptation_boundary": {
+    "performed": false,
+    "reason": "Training a head on WADS physical-snow labels changes the task to physical-snow classification, not SemanticSTF invalid-state prediction; cannot be called external validation of the original task.",
+    "if_ever_run_protocol": [
+      "train/calibration/confirmation sequences fully disjoint",
+      "target threshold frozen on target validation only",
+      "confirmation evaluated exactly once",
+      "report as a separate domain-adaptation study / new task"
+    ],
+    "note": "advisor point 4 'retrain' addressed by protocol discipline and boundary clarification rather than un-controlled extra training"
+  },
+  "generated": "2026-12-25 09:16:29"
+}

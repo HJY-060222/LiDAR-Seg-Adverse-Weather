@@ -1,0 +1,476 @@
+{
+ "B1_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B1_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B1_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B2c_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B2c_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B2c_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B3_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B3_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B3_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B5_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B5_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B5_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "O1_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "O1_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "O1_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A8_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A8_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A8_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "M01_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "M01_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "M01_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A1_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A1_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A1_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A2_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A2_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A2_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A3_s42": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A3_s123": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "A3_s2024": {
+  "train_weathers": [
+   "dense_fog"
+  ],
+  "test_weathers": [
+   "dense_fog",
+   "snow",
+   "rain",
+   "light_fog"
+  ]
+ },
+ "B1snow_s42": {
+  "train_weathers": [
+   "snow"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1snow_s123": {
+  "train_weathers": [
+   "snow"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1snow_s2024": {
+  "train_weathers": [
+   "snow"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1snow_s42": {
+  "train_weathers": [
+   "snow"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1snow_s123": {
+  "train_weathers": [
+   "snow"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1snow_s2024": {
+  "train_weathers": [
+   "snow"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1rain_s42": {
+  "train_weathers": [
+   "rain"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1rain_s123": {
+  "train_weathers": [
+   "rain"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1rain_s2024": {
+  "train_weathers": [
+   "rain"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1rain_s42": {
+  "train_weathers": [
+   "rain"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1rain_s123": {
+  "train_weathers": [
+   "rain"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1rain_s2024": {
+  "train_weathers": [
+   "rain"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1light_fog_s42": {
+  "train_weathers": [
+   "light_fog"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1light_fog_s123": {
+  "train_weathers": [
+   "light_fog"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "B1light_fog_s2024": {
+  "train_weathers": [
+   "light_fog"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1light_fog_s42": {
+  "train_weathers": [
+   "light_fog"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1light_fog_s123": {
+  "train_weathers": [
+   "light_fog"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ },
+ "O1light_fog_s2024": {
+  "train_weathers": [
+   "light_fog"
+  ],
+  "test_weathers": [
+   "dense_fog"
+  ]
+ }
+}

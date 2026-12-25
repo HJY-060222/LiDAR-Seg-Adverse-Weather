@@ -1,0 +1,68 @@
+{
+ "_meta": {
+  "title": "第二轮统一口径冻结配置 v2（补记）",
+  "supersedes": "06_archive/frozen_config.json (v1, 第一轮单天气口径)",
+  "v1_scope": "第一轮（无预训练 + lr=1e-3 + batch=4 + 仅 train_weather=dense_fog）的预训练敏感性分析对照组，继续按 v1 执行，不被本文件覆盖",
+  "v2_scope": "第二轮 leave-one-out 泛化矩阵 + 四天气联合主实验，共 18 个 run",
+  "revision_decided_on": "2026-11-24",
+  "revision_recorded_on": "2026-12-02",
+  "recorded_late_reason": "修订当日仅写入 s14_joint_train.py 的模块 docstring，未同步更新 frozen_config.json；2026-12-02 核对 run_signature 时发现执行参数与 v1 不一致，故补记本文件，不修改 v1、不改动任何已有结果",
+  "is_retroactive_bias_risk": false,
+  "evidence_no_result_seen": "修订日 2026-11-24 之前，第二轮尚无任何 run 产出；第二轮最早 run 目录时间为 2026-11-25 12:06（B1pt_s2024），早于该时刻不存在本轮 val/test 数值可供调参"
+ },
+ "resolution": [64, 2048],
+ "num_classes": 20,
+ "batch": 32,
+ "amp": true,
+ "params_M": 0.118,
+ "optimizer": "AdamW",
+ "weight_decay": 0.0001,
+ "lr": 0.0001,
+ "scheduler": "cosine",
+ "epochs": 50,
+ "patience": 10,
+ "seeds": [42, 123, 2024],
+ "pretrain": {
+  "enabled": true,
+  "source": "s13_pretrain.py on SemanticKITTI range-view",
+  "load_policy": "encoder + seg_head, load_state_dict(strict=False)",
+  "note": "第二轮全部 18 个 run 一律走 KITTI 预训练，保证留一矩阵每格同协议"
+ },
+ "train_modes": {
+  "joint": {
+   "weathers": ["dense_fog", "snow", "rain", "light_fog"],
+   "runs": ["O1joint", "B1joint", "A3joint"]
+  },
+  "single_weather_direction_dense_fog": {
+   "train_weather": "dense_fog",
+   "runs": ["B1pt", "O1pt"]
+  },
+  "single_weather_direction_light_fog": {
+   "train_weather": "light_fog",
+   "runs": ["O1lightfog"]
+  }
+ },
+ "test_weathers_policy": "每个 run 在其未参与训练的全部天气上评测；evaluation_discipline.test_eval_per_config = 1，每配置只评一次，禁止据 test 结果回调超参",
+ "loss_spec_20261130_P13": {
+  "valid_mask": "valid = mask.bool() & (label > 0)",
+  "normalization": "按有效点数归一（sum(ce*valid)/sum(valid)）",
+  "val_miou": "全局每类 inter/union 累计（非逐 batch 平均）",
+  "wads_sampling": "seed 控制的无放回均匀抽样（替代旧 range() 截断）",
+  "note": "本修订只统一口径与统计方式，不改变优化目标形式"
+ },
+ "method_configs": {
+  "O1": {"lambda1": 0.5, "wads_ratio": 0.6666666666666666, "wads_ratio_name": "2:1",
+         "use_uncertainty_head": true, "use_conf_weight": true, "use_wads": true,
+         "use_denoise_head": false, "sim_aug": false},
+  "A3": {"lambda1": 0.5, "wads_ratio": 0.6666666666666666, "wads_ratio_name": "2:1",
+         "use_uncertainty_head": true, "use_conf_weight": true, "use_wads": true,
+         "use_denoise_head": false, "sim_aug": true},
+  "B1": {"lambda1": 1.0, "wads_ratio": 0, "use_uncertainty_head": false,
+         "use_conf_weight": false, "use_wads": false, "use_denoise_head": false,
+         "sim_aug": false}
+ },
+ "hardware": {
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop 8GB",
+  "note": "batch=32 下显存溢出（WDDM 共享显存换页），仅影响耗时，不影响数值；batch 未因显存不足下调，避免破坏 BatchNorm 统计与预注册参数"
+ }
+}

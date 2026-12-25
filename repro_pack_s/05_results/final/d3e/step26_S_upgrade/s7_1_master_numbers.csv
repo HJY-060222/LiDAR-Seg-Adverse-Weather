@@ -1,0 +1,26 @@
+﻿quantity,value_from_cache,source_json,field_path,estimand_or_note
+T1 head params,1602,s_paper_final_verified_numbers.json,parameter_counts.head_params,"1,602-parameter decidability head"
+T1 head parameter share,0.00022837123411985984,s_paper_final_verified_numbers.json,parameter_counts.head_share_of_backbone_plus_head,0.022837% of backbone+head
+T1 no-reject mIoUOF (seed42 base),0.27021569287059516,s_paper_final_verified_numbers.json,T1.closed_loop_seed42base.no_reject_miou_of,seed-42 T2 semantic base
+T1 gated mIoUOF (seed42 base),0.2880350581742451,s_paper_final_verified_numbers.json,T1.closed_loop_seed42base.gated_miou_of,tau=0.40 frozen on validation
+T1 paired mIoUOF gain,0.017819365303649914,s_paper_final_verified_numbers.json,T1.closed_loop_seed42base.delta_point,"10,000 x 74-seq block paired CI [0.012147, 0.022876]"
+T1 hallucination suppression (pooled),0.46028807947863803,s_paper_final_verified_numbers.json,T1.closed_loop_seed42base.hallucination_suppression,"46.03%; 722,389 hallucinations removed"
+T1 valid retention (pooled),0.9627871990605916,s_paper_final_verified_numbers.json,T1.closed_loop_seed42base.valid_retention,96.28%
+T1 hallucination rate no->gated,1.0 -> 0.5541603585658926,s27_01_safety_gate_eval.json,results.T1.per_metric.hallucination_rate,"delta [-0.4793, -0.4110]"
+T1 safety-critical hallucination delta,-0.04440127125489058,s27_01_safety_gate_eval.json,results.T1.per_metric.safety_hallucination_rate.paired.mean,"CI [-0.0537, -0.0355] (classes 1-8)"
+T1 valid safety-class misclass delta,-0.00029598203682430535,s27_01_safety_gate_eval.json,results.T1.per_metric.safety_valid_misclass.paired.mean,"CI [-0.0024, 0.0029] (spans 0, insufficient)"
+T1 valid-only selective risk delta,-0.008452242672468985,s27_01_safety_gate_eval.json,results.T1.per_metric.selective_risk_valid.paired.mean,"CI [-0.0109, -0.0063]"
+LiteUNet hallucination suppression (seq-mean),0.44583964143410737,s27_01_safety_gate_eval.json,results.T1.hallucination_suppression,T1 per-sequence mean 0.4458
+Uplift new_Spre - old_S semantic mIoU,0.10547813423515687,s2_3_arms_table.json,paired_delta_miou.new_Spre_minus_old_S.mean,"CI [0.097337, 0.113533]"
+Learned AUARC (0.80-1.00) vs MSP,0.3445713382688185 vs 0.3272996429940333,s27_03_coverage_risk_audit.json,auarc_080_100,learned worse on valid-only selective risk
+WADS T1 confirmation split SHA-256,aef00af7b8ea565446ccee9bb63b435886fc64b9ffafda635c3d6dec117d2a93,s3_4_wads_confirm.json,lock_sha256,"locally hash-locked, 5 conf sequences"
+WADS T1 confirmation points,9770621,s3_4_wads_confirm.json,n_conf,"1,432,124 active-snow positives (14.66%)"
+Snowy Scenes T1 AUPRC,0.16462483408508785,s3_5_snowyscenes_T1.json,auprc,non-equivalent class-28 physical snow; 1006 frames
+GPU inference fps (batch 4),249.25457303974133,s27_06_gpu_profile.json,rows[0].frames_per_sec,model-forward timing on random input only
+Forest row 2: WADS active-snow (lightweight),learned 0.7837250779674013 / base 0.3960696904217147,s27_02_forest.json,rows[1],positive (stress test)
+Forest row 3: WADS active-snow (T1 confirmation),learned 0.7276606194190863 / base 0.5348416439017515,s27_02_forest.json,rows[2],"positive (stress test, local hash lock)"
+Forest row 4: Snowy Scenes (LiteUNet),learned 0.30330901011634936 / base 0.22385825796466433,s27_02_forest.json,rows[3],"positive (stress test, absolute low)"
+Forest row 5: Snowy Scenes (T1),learned 0.16462483408508785 / base 0.2239,s27_02_forest.json,rows[4],limited/negative (below LiteUNet 0.3033 & DSOR 0.2239)
+Forest row 6: Cross-weather dense_fog (T1 zero-shot),learned 0.3991667138998801 / base 0.08342904342927693,s27_02_forest.json,rows[5],weak positive
+Forest row 7: Cross-weather light_fog (T1 zero-shot),learned 0.16167509660361504 / base 0.017663470657780202,s27_02_forest.json,rows[6],limited/negative
+Forest row 8: Cross-weather rain (T1 zero-shot),learned 1.247875274015214e-05 / base 1.4134685174623434e-05,s27_02_forest.json,rows[7],limited/negative

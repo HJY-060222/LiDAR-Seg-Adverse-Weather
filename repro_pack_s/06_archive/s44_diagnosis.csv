@@ -1,0 +1,7 @@
+﻿head,seed,epochs,best_val_auprc,best_epoch,final_val_auprc,pos_definition,note
+D-correctness,123,20,0.8984,9,0.8963,B1 预测正确为 1（注意：正类是“正确”，不是“误分”）,best 按验证集 AUPRC 选；测试集未参与选择。
+D-correctness,42,13,0.8989,2,0.8966,B1 预测正确为 1（注意：正类是“正确”，不是“误分”）,best 按验证集 AUPRC 选；测试集未参与选择。
+D-invalid,123,21,0.3598,10,0.3473,invalid（label=20）为 1,best 按验证集 AUPRC 选；测试集未参与选择。
+D-invalid,42,15,0.1897,4,0.1896,invalid（label=20）为 1,best 按验证集 AUPRC 选；测试集未参与选择。
+invalid20,123,50,0.2556,42,0.252,第 20 类（invalid）为 1，其余 19 类为 0,best 按验证集 AUPRC 选；测试集未参与选择。
+invalid20,42,11,0.2109,0,0.1937,第 20 类（invalid）为 1，其余 19 类为 0,best 按验证集 AUPRC 选；测试集未参与选择。

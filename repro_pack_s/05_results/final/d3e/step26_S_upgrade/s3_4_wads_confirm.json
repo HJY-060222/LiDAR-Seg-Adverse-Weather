@@ -1,0 +1,42 @@
+{
+  "experiment": "s3_4_wads_blind_confirm",
+  "model": "T1",
+  "lock_sha256": "aef00af7b8ea565446ccee9bb63b435886fc64b9ffafda635c3d6dec117d2a93",
+  "split_seed": 20261224,
+  "n_cal": 2235025,
+  "n_conf": 9770621,
+  "n_conf_positive": 1432124,
+  "n_conf_seq": 5,
+  "tau_frozen_on_calibration": 0.41605045087635517,
+  "best_zt_calibration": "energy",
+  "calibration_auprc": {
+    "msp": 0.1788914950140708,
+    "entropy": 0.20106011354383516,
+    "maxlogit": 0.41693754842403313,
+    "energy": 0.48986799210701304,
+    "dsor": 0.2560927600031773
+  },
+  "main_endpoint": {
+    "learned_auprc": 0.7276606194190863,
+    "best_zt_auprc": 0.5348416439017515,
+    "delta_auprc": 0.19281897551733485,
+    "paired_seq": {
+      "mean": 0.17503047500095134,
+      "ci95": [
+        0.14508396792941836,
+        0.20583025180975367
+      ],
+      "n": 5
+    },
+    "recall_at_fpr005": 0.6320262770542215,
+    "precision_at_fpr005": 0.6846410728670678,
+    "best_zt_recall_at_fpr005": 0.4233976946130363
+  },
+  "accumulated_recall_separate": 0.03448510590020492,
+  "decision": {
+    "grade": "stat_and_engineering",
+    "rule": "CI下界>0且Δ>=0.05→统计+工程; CI下界>0→仅统计; 否则阴性(收窄,不追增益)"
+  },
+  "boundary": "WADS active-snow110 != STF invalid20; 外部标签映射压力测试; 无论结果正负如实报",
+  "generated": "2026-12-24 21:30:41"
+}

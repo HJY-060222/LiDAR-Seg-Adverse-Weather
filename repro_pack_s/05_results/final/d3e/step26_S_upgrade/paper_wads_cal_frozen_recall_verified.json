@@ -1,0 +1,40 @@
+{
+  "tau_q_cal_fpr005": 0.41605045087635517,
+  "tau_q_from_s3_4_json": 0.41605045087635517,
+  "tau_energy_cal_fpr005": -1.6636155843734741,
+  "learned_confirmation_at_cal_frozen_tau": {
+    "recall": 0.6608100974496621,
+    "fpr": 0.05980598182142417,
+    "precision": 0.6548973256362738,
+    "tp": 946362,
+    "fp": 498692,
+    "fn": 485762
+  },
+  "learned_confirmation_at_s3_4_json_tau": {
+    "recall": 0.6608100974496621,
+    "fpr": 0.05980598182142417,
+    "precision": 0.6548973256362738,
+    "tp": 946362,
+    "fp": 498692,
+    "fn": 485762
+  },
+  "energy_confirmation_at_cal_frozen_tau": {
+    "recall": 0.44369202666808183,
+    "fpr": 0.0552554015429879,
+    "precision": 0.579675214314581,
+    "tp": 635422,
+    "fp": 460747,
+    "fn": 796702
+  },
+  "learned_accum_at_cal_frozen_tau": {
+    "recall": 0.04273589119968234,
+    "fpr": 0.1905764296930047,
+    "precision": 0.08341556786113183,
+    "tp": 120540,
+    "fp": 1324514,
+    "fn": 2700040
+  },
+  "learned_confirmation_auprc": 0.7276606194190863,
+  "energy_confirmation_auprc": 0.5348416439017515,
+  "note": "All thresholds frozen on calibration half only (FPR=0.05 on calibration negatives); applied once to confirmation; no confirmation labels used for threshold selection."
+}

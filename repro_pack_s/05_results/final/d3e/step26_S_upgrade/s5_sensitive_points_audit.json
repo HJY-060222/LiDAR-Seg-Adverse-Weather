@@ -1,0 +1,475 @@
+{
+  "experiment": "s5_sensitive_points_audit",
+  "prereg_sha": "d56772e2d160d5e3db700d5eeeb80075f7b0669fda6584111ef8fb74e0946871",
+  "rules": [
+    "建议5 敏感问题: 三层选择严格区分 L1 全数据 label-informed / L2 train+val test-label-free / L3 真 label-free 几何",
+    "L3 只读 rangeview 的 range/intensity/mask, 绝不读 label/snow; 8 个无标签传感器统计量预先固定, 不事后挑有利指标",
+    "术语: label-free audit 应改为 test-label-free retrospective audit; L2 仍用 train/val invalid labels",
+    "5.2 C-frozen 反超收窄: 系统级(原生底图) vs 同语义底图配对, 并查全阈值网格是否依赖单一阈值",
+    "阴性/CI 跨零如实报; 若雪在无标签指标上不稳定居首则保留 exploratory label-informed framing"
+  ],
+  "s5_1": {
+    "L1": {
+      "description": "full-audit exploratory label-informed selection (included nominal test labels)",
+      "status": "disclosed exploratory, not pre-registered"
+    },
+    "L2": {
+      "description": "train+val-only test-label-free retrospective audit (still uses train/val invalid labels)",
+      "source": "label_audit_trainval.json",
+      "rows": {
+        "snow": {
+          "weather": "snow",
+          "train_invalid": 2866362,
+          "val_invalid": 496706,
+          "trainval_invalid": 3363068,
+          "trainval_frames_with_invalid": 528,
+          "trainval_total_frames": 538,
+          "invalid_frame_ratio": 0.981413,
+          "matches_checklist": true,
+          "source_fields": {
+            "train": "by_weather_split[snow][train].n_invalid",
+            "val": "by_weather_split[snow][val].n_invalid"
+          }
+        },
+        "dense_fog": {
+          "weather": "dense_fog",
+          "train_invalid": 553155,
+          "val_invalid": 125883,
+          "trainval_invalid": 679038,
+          "trainval_frames_with_invalid": 167,
+          "trainval_total_frames": 481,
+          "invalid_frame_ratio": 0.347193,
+          "matches_checklist": true,
+          "source_fields": {
+            "train": "by_weather_split[dense_fog][train].n_invalid",
+            "val": "by_weather_split[dense_fog][val].n_invalid"
+          }
+        },
+        "light_fog": {
+          "weather": "light_fog",
+          "train_invalid": 819475,
+          "val_invalid": 82283,
+          "trainval_invalid": 901758,
+          "trainval_frames_with_invalid": 250,
+          "trainval_total_frames": 475,
+          "invalid_frame_ratio": 0.526316,
+          "matches_checklist": true,
+          "source_fields": {
+            "train": "by_weather_split[light_fog][train].n_invalid",
+            "val": "by_weather_split[light_fog][val].n_invalid"
+          }
+        },
+        "rain": {
+          "weather": "rain",
+          "train_invalid": 19810,
+          "val_invalid": 24839,
+          "trainval_invalid": 44649,
+          "trainval_frames_with_invalid": 45,
+          "trainval_total_frames": 82,
+          "invalid_frame_ratio": 0.54878,
+          "matches_checklist": true,
+          "source_fields": {
+            "train": "by_weather_split[rain][train].n_invalid",
+            "val": "by_weather_split[rain][val].n_invalid"
+          }
+        }
+      },
+      "terminology": "test-label-free retrospective audit (NOT label-free)"
+    },
+    "L3": {
+      "description": "truly label-free geometric selection (range/intensity/mask only, no label/snow)",
+      "per_weather": {
+        "snow": {
+          "n_frames": 538,
+          "stats": {
+            "occupancy": 0.40555084682308606,
+            "range_mean": 12.929232992313201,
+            "range_median": 8.889203398865838,
+            "near_range_frac": 0.4750799603778659,
+            "intensity_mean": 0.7247465669531596,
+            "low_intensity_frac": 0.15685963974335776,
+            "range_discontinuity_frac": 0.8106009826668296,
+            "local_sparse_frac": 0.09057429375767606
+          }
+        },
+        "dense_fog": {
+          "n_frames": 481,
+          "stats": {
+            "occupancy": 0.29567851742686946,
+            "range_mean": 11.463566981706027,
+            "range_median": 8.52162950673371,
+            "near_range_frac": 0.4792257226425389,
+            "intensity_mean": 0.41872355395760813,
+            "low_intensity_frac": 0.3718946963104962,
+            "range_discontinuity_frac": 0.5559564757619511,
+            "local_sparse_frac": 0.21381985994043143
+          }
+        },
+        "light_fog": {
+          "n_frames": 475,
+          "stats": {
+            "occupancy": 0.3722214548211349,
+            "range_mean": 13.356868237869241,
+            "range_median": 9.679649812296818,
+            "near_range_frac": 0.4364850004802133,
+            "intensity_mean": 0.611258993560908,
+            "low_intensity_frac": 0.20424024625939838,
+            "range_discontinuity_frac": 0.5999738894336957,
+            "local_sparse_frac": 0.12693229035445447
+          }
+        },
+        "rain": {
+          "n_frames": 82,
+          "stats": {
+            "occupancy": 0.3819253502822504,
+            "range_mean": 11.52717348886934,
+            "range_median": 7.3891735513035846,
+            "near_range_frac": 0.5475128057647084,
+            "intensity_mean": 0.5266499728013445,
+            "low_intensity_frac": 0.24925889024115455,
+            "range_discontinuity_frac": 0.7487408139660712,
+            "local_sparse_frac": 0.12236627289764465
+          }
+        }
+      },
+      "ranked": {
+        "occupancy": {
+          "values": {
+            "snow": 0.40555084682308606,
+            "dense_fog": 0.29567851742686946,
+            "light_fog": 0.3722214548211349,
+            "rain": 0.3819253502822504
+          },
+          "order_asc": [
+            "dense_fog",
+            "light_fog",
+            "rain",
+            "snow"
+          ],
+          "order_desc": [
+            "snow",
+            "rain",
+            "light_fog",
+            "dense_fog"
+          ],
+          "snow_rank_asc": 4,
+          "snow_rank_desc": 1,
+          "direction": "low",
+          "snow_rank_directed": 4
+        },
+        "range_mean": {
+          "values": {
+            "snow": 12.929232992313201,
+            "dense_fog": 11.463566981706027,
+            "light_fog": 13.356868237869241,
+            "rain": 11.52717348886934
+          },
+          "order_asc": [
+            "dense_fog",
+            "rain",
+            "snow",
+            "light_fog"
+          ],
+          "order_desc": [
+            "light_fog",
+            "snow",
+            "rain",
+            "dense_fog"
+          ],
+          "snow_rank_asc": 3,
+          "snow_rank_desc": 2,
+          "direction": "none",
+          "snow_rank_directed": null
+        },
+        "range_median": {
+          "values": {
+            "snow": 8.889203398865838,
+            "dense_fog": 8.52162950673371,
+            "light_fog": 9.679649812296818,
+            "rain": 7.3891735513035846
+          },
+          "order_asc": [
+            "rain",
+            "dense_fog",
+            "snow",
+            "light_fog"
+          ],
+          "order_desc": [
+            "light_fog",
+            "snow",
+            "dense_fog",
+            "rain"
+          ],
+          "snow_rank_asc": 3,
+          "snow_rank_desc": 2,
+          "direction": "none",
+          "snow_rank_directed": null
+        },
+        "near_range_frac": {
+          "values": {
+            "snow": 0.4750799603778659,
+            "dense_fog": 0.4792257226425389,
+            "light_fog": 0.4364850004802133,
+            "rain": 0.5475128057647084
+          },
+          "order_asc": [
+            "light_fog",
+            "snow",
+            "dense_fog",
+            "rain"
+          ],
+          "order_desc": [
+            "rain",
+            "dense_fog",
+            "snow",
+            "light_fog"
+          ],
+          "snow_rank_asc": 2,
+          "snow_rank_desc": 3,
+          "direction": "none",
+          "snow_rank_directed": null
+        },
+        "intensity_mean": {
+          "values": {
+            "snow": 0.7247465669531596,
+            "dense_fog": 0.41872355395760813,
+            "light_fog": 0.611258993560908,
+            "rain": 0.5266499728013445
+          },
+          "order_asc": [
+            "dense_fog",
+            "rain",
+            "light_fog",
+            "snow"
+          ],
+          "order_desc": [
+            "snow",
+            "light_fog",
+            "rain",
+            "dense_fog"
+          ],
+          "snow_rank_asc": 4,
+          "snow_rank_desc": 1,
+          "direction": "none",
+          "snow_rank_directed": null
+        },
+        "low_intensity_frac": {
+          "values": {
+            "snow": 0.15685963974335776,
+            "dense_fog": 0.3718946963104962,
+            "light_fog": 0.20424024625939838,
+            "rain": 0.24925889024115455
+          },
+          "order_asc": [
+            "snow",
+            "light_fog",
+            "rain",
+            "dense_fog"
+          ],
+          "order_desc": [
+            "dense_fog",
+            "rain",
+            "light_fog",
+            "snow"
+          ],
+          "snow_rank_asc": 1,
+          "snow_rank_desc": 4,
+          "direction": "high",
+          "snow_rank_directed": 4
+        },
+        "range_discontinuity_frac": {
+          "values": {
+            "snow": 0.8106009826668296,
+            "dense_fog": 0.5559564757619511,
+            "light_fog": 0.5999738894336957,
+            "rain": 0.7487408139660712
+          },
+          "order_asc": [
+            "dense_fog",
+            "light_fog",
+            "rain",
+            "snow"
+          ],
+          "order_desc": [
+            "snow",
+            "rain",
+            "light_fog",
+            "dense_fog"
+          ],
+          "snow_rank_asc": 4,
+          "snow_rank_desc": 1,
+          "direction": "high",
+          "snow_rank_directed": 1
+        },
+        "local_sparse_frac": {
+          "values": {
+            "snow": 0.09057429375767606,
+            "dense_fog": 0.21381985994043143,
+            "light_fog": 0.12693229035445447,
+            "rain": 0.12236627289764465
+          },
+          "order_asc": [
+            "snow",
+            "rain",
+            "light_fog",
+            "dense_fog"
+          ],
+          "order_desc": [
+            "dense_fog",
+            "light_fog",
+            "rain",
+            "snow"
+          ],
+          "snow_rank_asc": 1,
+          "snow_rank_desc": 4,
+          "direction": "high",
+          "snow_rank_directed": 4
+        }
+      },
+      "snow_first_any_direction": 5,
+      "snow_first_directed": 1,
+      "n_directed": 4,
+      "stable_support": false,
+      "framing": "label-free geometric statistics do not stably single out snow; retain exploratory label-informed framing for the primary snow selection"
+    },
+    "terminology_rule": "replace 'label-free audit' with 'test-label-free retrospective audit'"
+  },
+  "s5_2": {
+    "system_level_C_minus_B": 0.003304930007557383,
+    "same_base": {
+      "pred_s42": {
+        "B_joint": [
+          0.1482913808892976,
+          [
+            0.13894380385199906,
+            0.15776845379670953
+          ]
+        ],
+        "C_frozen": [
+          0.14529743105416,
+          [
+            0.1359340903286646,
+            0.154756147441906
+          ]
+        ],
+        "C_minus_B": {
+          "point": -0.0029939498351376215,
+          "ci95": [
+            -0.003855001576202194,
+            -0.0021233577657752693
+          ]
+        }
+      },
+      "sem_pred_s42": {
+        "B_joint": [
+          0.15533648140475495,
+          [
+            0.14506982005223953,
+            0.1656230863585835
+          ]
+        ],
+        "C_frozen": [
+          0.151596310896855,
+          [
+            0.1414685099744737,
+            0.16183621527497882
+          ]
+        ],
+        "C_minus_B": {
+          "point": -0.003740170507899959,
+          "ci95": [
+            -0.004762666059280022,
+            -0.0027353957799929503
+          ]
+        }
+      }
+    },
+    "native_full_grid": {
+      "0.3": {
+        "B_joint": 0.14690629675661854,
+        "C_frozen": 0.1496304058373469,
+        "C_minus_B": 0.0027241090807283708
+      },
+      "0.35": {
+        "B_joint": 0.14769438579772695,
+        "C_frozen": 0.15057512703217685,
+        "C_minus_B": 0.002880741234449896
+      },
+      "0.4": {
+        "B_joint": 0.1481933660435308,
+        "C_frozen": 0.1512246088377609,
+        "C_minus_B": 0.003031242794230088
+      },
+      "0.45": {
+        "B_joint": 0.14851073137291335,
+        "C_frozen": 0.1515558948893509,
+        "C_minus_B": 0.003045163516437549
+      },
+      "0.5": {
+        "B_joint": 0.1485975790315408,
+        "C_frozen": 0.151596310896855,
+        "C_minus_B": 0.002998731865314186
+      },
+      "0.55": {
+        "B_joint": 0.14852601204421575,
+        "C_frozen": 0.151346942690972,
+        "C_minus_B": 0.002820930646756231
+      },
+      "0.6": {
+        "B_joint": 0.1482913808892976,
+        "C_frozen": 0.15080154440136978,
+        "C_minus_B": 0.002510163512072172
+      },
+      "0.65": {
+        "B_joint": 0.14791510948599915,
+        "C_frozen": 0.15020845100906885,
+        "C_minus_B": 0.002293341523069703
+      },
+      "0.7": {
+        "B_joint": 0.14736584862465332,
+        "C_frozen": 0.14954295578957708,
+        "C_minus_B": 0.0021771071649237528
+      },
+      "0.75": {
+        "B_joint": 0.1466476079232863,
+        "C_frozen": 0.1489133440911382,
+        "C_minus_B": 0.0022657361678519172
+      },
+      "0.8": {
+        "B_joint": 0.14574069606344364,
+        "C_frozen": 0.14849639433019554,
+        "C_minus_B": 0.0027556982667518992
+      },
+      "0.85": {
+        "B_joint": 0.14469363263549678,
+        "C_frozen": 0.14836957985682708,
+        "C_minus_B": 0.0036759472213303
+      },
+      "0.9": {
+        "B_joint": 0.14356910420402047,
+        "C_frozen": 0.14834103532213214,
+        "C_minus_B": 0.004771931118111666
+      },
+      "0.95": {
+        "B_joint": 0.1426511373298135,
+        "C_frozen": 0.14832955511290713,
+        "C_minus_B": 0.005678417783093637
+      },
+      "0.99": {
+        "B_joint": 0.14235381443633252,
+        "C_frozen": 0.14832925392327248,
+        "C_minus_B": 0.00597543948693996
+      }
+    },
+    "n_grid_points_C_above_B": 15,
+    "n_grid_points": 15,
+    "native_grid_note": "C>B at all 15 grid points is a system-level (different native semantic bases) observation robust to threshold choice, NOT evidence that C-frozen's head is better: on either fixed semantic base B-joint q strictly outperforms C-frozen q (see same_base). The system-level gap is driven by the cleaner semantic-only base, not by rejection-head quality.",
+    "replacement_sentence": "The cosine-matched C-frozen configuration achieved a higher observed mIoU_OF at its own validation-selected operating point (0.151596 vs 0.148291). Because the primary B-joint and C-frozen rows use different semantic bases, this is a system-level comparison rather than a same-base causal contrast; on either fixed semantic base, B-joint q outperformed C-frozen q (C-minus-B = -0.002994 on pred_s42 and -0.003740 on sem_pred_s42), consistent with the lower C-frozen AUPRC (0.6662 vs 0.7510). We therefore avoid a general superiority claim for the decoupled head and attribute the system-level difference primarily to semantic-base preservation.",
+    "forbidden_statements": [
+      "decoupled rejection uniformly outperforms joint training",
+      "C-frozen's rejection head is better than B-joint's",
+      "label-free weather selection"
+    ]
+  },
+  "generated": "2026-12-25 09:22:06"
+}

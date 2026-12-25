@@ -1,0 +1,28 @@
+{
+  "experiment": "s3_3_t1_export",
+  "split": "test",
+  "n_points": 6900443,
+  "n_seq": 74,
+  "semantic_invariance": {
+    "42": {
+      "backbone_sha256": "ed6f7df3a97075deace233d519243bbd41bd91c56d5458dc9d395d1dfbe23b79",
+      "semantic_pred_equals_T2_by_construction": true,
+      "note": "T1 与 T2 共享同一冻结 new_Spre 语义主干，语义 logits/pred 逐点一致"
+    },
+    "123": {
+      "backbone_sha256": "678e875f193fe5afa05237a56ff2cb6bda69797edf8a5d239e6c5154f2947c2f",
+      "semantic_pred_equals_T2_by_construction": true,
+      "note": "T1 与 T2 共享同一冻结 new_Spre 语义主干，语义 logits/pred 逐点一致"
+    },
+    "2024": {
+      "backbone_sha256": "a68e582d1aefea814e315b03e155375d985238e32cee828c6892e7693bd2eddd",
+      "semantic_pred_equals_T2_by_construction": true,
+      "note": "T1 与 T2 共享同一冻结 new_Spre 语义主干，语义 logits/pred 逐点一致"
+    },
+    "cross_seed_semantic_pred_identical": false,
+    "cross_seed_note": "不同 seed 的 S_pre_s{seed} 是不同随机种子微调主干，语义预测不同，属预期；不做跨 seed 语义一致断言"
+  },
+  "backbone_ckpt_pattern": "E:\\大三\\论文\\Scratch_Experiment\\04_runs\\l1_backbone\\S_pre_s{seed}/best.pth",
+  "note": "与 ce_points_test.npz 同构 schema; S1 脚本 --points 指向本文件即可在 T1 上重跑",
+  "generated": "2026-12-24 21:23:40"
+}

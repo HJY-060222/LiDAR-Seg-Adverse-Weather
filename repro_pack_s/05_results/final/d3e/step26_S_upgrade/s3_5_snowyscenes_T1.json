@@ -1,0 +1,14 @@
+{
+  "experiment": "s3_5_external_forward",
+  "target": "SnowyScenes",
+  "model": "T1",
+  "n_points": 57516405,
+  "n_frames": 1006,
+  "positive_prevalence": 0.010696722091723222,
+  "auprc": 0.16462483408508785,
+  "miou_of_at_tau": null,
+  "tau": null,
+  "missing_classes": "见 l2 标签映射（Snowy Scenes 缺 4 类）",
+  "boundary": "物理雪花真值 != STF invalid20; label-mapping stress test, 非语义可判定性终测",
+  "generated": "2026-12-24 21:33:47"
+}

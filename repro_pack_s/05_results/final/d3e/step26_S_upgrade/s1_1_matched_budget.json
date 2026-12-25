@@ -1,0 +1,123 @@
+{
+  "experiment": "s1_1_matched_budget",
+  "model_tag": "LiteUNet-B-mask-CE",
+  "prereg_sha": "cc0c2f0f8c6c8496e906d17d23922864d8be3aecc634236b303cccb6bc022c1f",
+  "points_source": "ce_points_test.npz",
+  "n_rej": 830701,
+  "budget_frac": 0.12038372029158129,
+  "tau_learned": 0.6,
+  "n_points": 6900443,
+  "n_seq": 74,
+  "n_invalid": 1569428,
+  "no_reject_miou_of": 0.14235070687597404,
+  "learned_pooled_ci": [
+    0.005847895851526064,
+    0.0058882693862806834
+  ],
+  "table": {
+    "Learned q (val-frozen tau=0.60)": {
+      "miou_of": 0.1482913808892976,
+      "fp_invalid": 865184.0,
+      "fi": 126457.0,
+      "invalid_suppression": 0.4487265424090815,
+      "rejected": 830701,
+      "budget_frac": 0.12038372029158129,
+      "delta_vs_no_reject": 0.005940674013323571
+    },
+    "msp (top-N post-hoc)": {
+      "miou_of": 0.13636190625137207,
+      "fp_invalid": 1204330.0,
+      "fi": 465603.0,
+      "invalid_suppression": 0.23263125164072518,
+      "rejected": 830701,
+      "budget_frac": 0.12038372029158129,
+      "delta_vs_no_reject": -0.00598880062460197
+    },
+    "entropy (top-N post-hoc)": {
+      "miou_of": 0.13711457039412733,
+      "fp_invalid": 1209852.0,
+      "fi": 471125.0,
+      "invalid_suppression": 0.22911277229665838,
+      "rejected": 830701,
+      "budget_frac": 0.12038372029158129,
+      "delta_vs_no_reject": -0.005236136481846704
+    },
+    "maxlogit (top-N post-hoc)": {
+      "miou_of": 0.1358014116458966,
+      "fp_invalid": 1267941.0,
+      "fi": 529214.0,
+      "invalid_suppression": 0.19209992430363165,
+      "rejected": 830701,
+      "budget_frac": 0.12038372029158129,
+      "delta_vs_no_reject": -0.00654929523007744
+    },
+    "energy (top-N post-hoc)": {
+      "miou_of": 0.13467065238123374,
+      "fp_invalid": 1308451.0,
+      "fi": 569724.0,
+      "invalid_suppression": 0.16628797243326865,
+      "rejected": 830701,
+      "budget_frac": 0.12038372029158129,
+      "delta_vs_no_reject": -0.007680054494740296
+    },
+    "density (top-N post-hoc)": {
+      "miou_of": 0.13165562803624997,
+      "fp_invalid": 1348957.0,
+      "fi": 610230.0,
+      "invalid_suppression": 0.14047856926217706,
+      "rejected": 830701,
+      "budget_frac": 0.12038372029158129,
+      "delta_vs_no_reject": -0.010695078839724065
+    }
+  },
+  "paired_ci_learned_minus_score": {
+    "msp": {
+      "mean": 0.011870199550303885,
+      "ci95": [
+        0.011852420072897387,
+        0.011887286553121611
+      ],
+      "learned_minus_score": 0.011870199550303885,
+      "significant_positive": true
+    },
+    "entropy": {
+      "mean": 0.011112510450059294,
+      "ci95": [
+        0.01109398229282423,
+        0.01113063386027326
+      ],
+      "learned_minus_score": 0.011112510450059294,
+      "significant_positive": true
+    },
+    "maxlogit": {
+      "mean": 0.012419199398866425,
+      "ci95": [
+        0.012399072289390408,
+        0.012438997523147454
+      ],
+      "learned_minus_score": 0.012419199398866425,
+      "significant_positive": true
+    },
+    "energy": {
+      "mean": 0.013533943550906986,
+      "ci95": [
+        0.013511794470111577,
+        0.013555474471641179
+      ],
+      "learned_minus_score": 0.013533943550906986,
+      "significant_positive": true
+    },
+    "density": {
+      "mean": 0.016583013686725583,
+      "ci95": [
+        0.016552403936374735,
+        0.016613300123935394
+      ],
+      "learned_minus_score": 0.016583013686725583,
+      "significant_positive": true
+    }
+  },
+  "note": "post-hoc top-N 诊断; 基线按相同拒点预算排序取 top-N; 学习分数在验证集冻结 tau",
+  "boundary": "WADS/跨天气标签语义不等价; 本表仅 SemanticSTF snow test, 不改测试冻结阈值",
+  "generated": "2026-12-24 20:25:44"
+}

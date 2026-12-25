@@ -1,0 +1,52 @@
+{
+  "42": {
+    "rows": {
+      "baseline": {
+        "best_val_auprc": 0.5748,
+        "test_auprc": 0.712,
+        "best_epoch": 13
+      },
+      "occ_only": {
+        "best_val_auprc": 0.232,
+        "test_auprc": 0.4123,
+        "best_epoch": 45
+      },
+      "mtl": {
+        "best_val_auprc": 0.5395,
+        "test_auprc": 0.6875,
+        "best_epoch": 13
+      },
+      "ray_joint": {
+        "best_val_auprc": 0.6269,
+        "test_auprc": 0.7591,
+        "best_epoch": 40
+      }
+    },
+    "protocol": "460/78/156帧,50ep,patience10,池化AUPRC选模,test只评一次"
+  },
+  "123": {
+    "rows": {
+      "baseline": {
+        "best_val_auprc": 0.6156,
+        "test_auprc": 0.7567,
+        "best_epoch": 26
+      },
+      "occ_only": {
+        "best_val_auprc": 0.1827,
+        "test_auprc": 0.3644,
+        "best_epoch": 0
+      },
+      "mtl": {
+        "best_val_auprc": 0.5552,
+        "test_auprc": 0.6862,
+        "best_epoch": 12
+      },
+      "ray_joint": {
+        "best_val_auprc": 0.6289,
+        "test_auprc": 0.7429,
+        "best_epoch": 32
+      }
+    },
+    "protocol": "460/78/156帧,50ep,patience10,池化AUPRC选模,test只评一次"
+  }
+}

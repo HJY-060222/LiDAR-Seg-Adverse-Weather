@@ -1,0 +1,196 @@
+{
+  "experiment": "s2_3_arms_table",
+  "prereg_sha": "51d5fe63c35dc284958deef21a8748dcc3e5af2618b0fb7d6d2e81cf5cbb5046",
+  "source": "E:\\大三\\论文\\Scratch_Experiment\\05_results\\final\\d3e\\step22_l1_backbone\\l1_01_eval_compare.json",
+  "arms": {
+    "old_S": {
+      "model_backbone": "LiteUNet",
+      "head": "semantic-only",
+      "pretraining": "none",
+      "checkpoint_selection": "val mIoU",
+      "semantic_miou_valid": 0.1877074839242133,
+      "decidability_auprc": "not_evaluated",
+      "miou_of": "not_evaluated",
+      "recall_at_fpr005": "not_evaluated"
+    },
+    "old_B": {
+      "model_backbone": "LiteUNet",
+      "head": "joint B-mask head",
+      "pretraining": "none",
+      "checkpoint_selection": "val AUPRC",
+      "semantic_miou_valid": 0.18498535251955983,
+      "decidability_auprc": 0.7410511550406591,
+      "miou_of": 0.15137946901084445,
+      "recall_at_fpr005": 0.5538395729739327
+    },
+    "new_S": {
+      "model_backbone": "ResASPPNet",
+      "head": "semantic-only",
+      "pretraining": "none (scratch)",
+      "checkpoint_selection": "val mIoU",
+      "semantic_miou_valid": 0.32419350184393214,
+      "decidability_auprc": "not_evaluated",
+      "miou_of": "not_evaluated",
+      "recall_at_fpr005": "not_evaluated"
+    },
+    "new_B": {
+      "model_backbone": "ResASPPNet",
+      "head": "joint B-mask head",
+      "pretraining": "none (scratch)",
+      "checkpoint_selection": "val AUPRC (pre-dec-fix)",
+      "semantic_miou_valid": 0.2971006054351628,
+      "decidability_auprc": 0.8035948240134752,
+      "miou_of": 0.2556184744549022,
+      "recall_at_fpr005": 0.6546837446509174
+    },
+    "new_Spre": {
+      "model_backbone": "ResASPPNet",
+      "head": "semantic-only",
+      "pretraining": "KITTI",
+      "checkpoint_selection": "val mIoU",
+      "semantic_miou_valid": 0.35807898557267887,
+      "decidability_auprc": "not_evaluated",
+      "miou_of": "not_evaluated",
+      "recall_at_fpr005": "not_evaluated"
+    }
+  },
+  "markdown_table": "| Arm | Backbone | Pre-training | Head | Semantic mIoU (valid) | Decidability AUPRC | mIoU_OF | Recall@FPR5% |\n|---|---|---|---|---|---|---|---|\n| old_S | LiteUNet | none | semantic-only | 0.1877 | — | — | — |\n| old_B | LiteUNet | none | joint B-mask head | 0.1850 | 0.7411 | 0.1514 | 0.5538 |\n| new_S | ResASPPNet | none (scratch) | semantic-only | 0.3242 | — | — | — |\n| new_B | ResASPPNet | none (scratch) | joint B-mask head | 0.2971 | 0.8036 | 0.2556 | 0.6547 |\n| new_Spre | ResASPPNet | KITTI | semantic-only | 0.3581 | — | — | — |\n\nNote: dec_metrics covers old_B/new_B only; other arms' AUPRC/mIoU_OF are not evaluated (not fabricated).\n",
+  "paired_delta_miou": {
+    "new_S_minus_old_S": {
+      "mean": 0.06984944879315194,
+      "ci95": [
+        0.06160641416103618,
+        0.07825900657723148
+      ],
+      "n_seq": 74,
+      "n_pos": 72,
+      "evidence": "CI lower>0"
+    },
+    "new_Spre_minus_old_S": {
+      "mean": 0.10547813423515687,
+      "ci95": [
+        0.09733670248531376,
+        0.11353328818413554
+      ],
+      "n_seq": 74,
+      "n_pos": 74,
+      "evidence": "CI lower>0"
+    },
+    "new_Spre_minus_new_S": {
+      "mean": 0.035628685442004926,
+      "ci95": [
+        0.029272561885177288,
+        0.04190974583616199
+      ],
+      "n_seq": 74,
+      "n_pos": 67,
+      "evidence": "CI lower>0"
+    },
+    "new_B_minus_old_B": {
+      "mean": 0.05970504774136889,
+      "ci95": [
+        0.0525373541603525,
+        0.06686079883732417
+      ],
+      "n_seq": 74,
+      "n_pos": 71,
+      "evidence": "CI lower>0"
+    }
+  },
+  "second_backbone_boundary": {
+    "paired": {
+      "n_frames": 48,
+      "lite_B": {
+        "auprc": 0.42542,
+        "recall": 0.4834,
+        "fpr": 0.04482,
+        "threshold": 0.32217
+      },
+      "salsa_full_B": {
+        "auprc": 0.45752,
+        "recall": 0.55364,
+        "fpr": 0.03858,
+        "threshold": 0.3341897130012512
+      },
+      "paired": [
+        {
+          "comparison": "AUPRC: SALSA-full B - LiteUNet B",
+          "n_frames": 48,
+          "delta": -0.0321,
+          "ci": [
+            -0.06778,
+            0.00388
+          ],
+          "p_report": 0.0828,
+          "verdict": "证据不足"
+        },
+        {
+          "comparison": "recall@val-FPR: SALSA-full B - LiteUNet B",
+          "n_frames": 48,
+          "delta": -0.07024,
+          "ci": [
+            -0.1057,
+            -0.03665
+          ],
+          "p_report": "p<1e-3 (resampling bound)",
+          "verdict": "显著"
+        }
+      ],
+      "caveat": "参数量 477K vs 118K，非控制变量；阈值各自在val冻结，test未用于调参"
+    },
+    "ledger": {
+      "seed_summary": {
+        "lite_B_global_pooled": {
+          "mean": 0.7505,
+          "sd": 0.0083
+        },
+        "salsa_full_B_global_pooled": 0.8128,
+        "note": "全局像素池化口径；参数477K vs 118K非控制变量"
+      },
+      "frame_paired": {
+        "n_frames": 48,
+        "lite_B": {
+          "auprc": 0.42542,
+          "recall": 0.4834,
+          "fpr": 0.04482,
+          "threshold": 0.32217
+        },
+        "salsa_full_B": {
+          "auprc": 0.45752,
+          "recall": 0.55364,
+          "fpr": 0.03858,
+          "threshold": 0.3341897130012512
+        },
+        "paired": [
+          {
+            "comparison": "AUPRC: SALSA-full B - LiteUNet B",
+            "n_frames": 48,
+            "delta": -0.0321,
+            "ci": [
+              -0.06778,
+              0.00388
+            ],
+            "p_report": 0.0828,
+            "verdict": "证据不足"
+          },
+          {
+            "comparison": "recall@val-FPR: SALSA-full B - LiteUNet B",
+            "n_frames": 48,
+            "delta": -0.07024,
+            "ci": [
+              -0.1057,
+              -0.03665
+            ],
+            "p_report": "p<1e-3 (resampling bound)",
+            "verdict": "显著"
+          }
+        ],
+        "caveat": "参数量 477K vs 118K，非控制变量；阈值各自在val冻结，test未用于调参"
+      },
+      "caliber_warning": "逐帧AUPRC均值(约0.42-0.46)与全局池化AUPRC(约0.75-0.81)口径不同，不可跨口径比较；论文正文只在同一口径内比较。逐帧配对下SALSA相对LiteUNet AUPRC差-0.032(CI[-0.068,0.004],证据不足)，recall差-0.070(CI[-0.106,-0.037],显著)；故不能声称第二骨干稳定优于LiteUNet。",
+      "conclusion": "第二骨干成功复现invalid可学习性(test AUPRC~0.81)，支持架构泛化性；但在同帧配对口径下没有优于LiteUNet的证据，且参数量更大——如实报告为边界，不写成阳性替代。"
+    }
+  },
+  "note": "new_B checkpoint selection used pre-dec-fix validation AUPRC; state neutrally in text",
+  "generated": "2026-12-24 20:57:33"
+}
